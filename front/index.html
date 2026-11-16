@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#252540" />
+
+        <link rel="canonical" href="https://matys.grangaud.tech/" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable index" />
+        <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLM-readable full resume" />
+
+        <title>Matys Grangaud — Software & Infrastructure, Security & AI</title>
+        <meta
+            name="description"
+            content="Engineer, Polytech Paris-Saclay graduate (2026). Builds end-to-end systems across software engineering, security, AI and data. Bilingual FR/EN (TOEIC 980). Interactive 3D portfolio."
+        />
+        <meta name="author" content="Matys Grangaud" />
+        <meta
+            name="keywords"
+            content="Matys Grangaud, portfolio, engineer, Polytech Paris-Saclay, Python, TypeScript, Go, React, Three.js, AI, NLP, backend, security"
+        />
+
+        <!-- Open Graph -->
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Matys Grangaud — Software & Infrastructure, Security & AI" />
+        <meta
+            property="og:description"
+            content="Engineer, Polytech Paris-Saclay graduate (2026). Builds end-to-end systems across software, security, AI and data."
+        />
+        <meta property="og:image" content="/profil/profilPick.jpg" />
+        <meta property="og:url" content="https://matys.grangaud.tech/" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:locale:alternate" content="fr_FR" />
+
+        <!-- Twitter / X -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Matys Grangaud — Software & Infrastructure, Security & AI" />
+        <meta
+            name="twitter:description"
+            content="Engineer, Polytech Paris-Saclay graduate (2026). Builds end-to-end systems across software, security, AI and data."
+        />
+        <meta name="twitter:image" content="/profil/profilPick.jpg" />
+
+        <!-- JSON-LD structured data -->
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Person",
+                "name": "Matys Grangaud",
+                "givenName": "Matys",
+                "familyName": "Grangaud",
+                "jobTitle": "Engineer — Software & Infrastructure, Security & AI",
+                "description": "Engineer, Polytech Paris-Saclay graduate (2026). Builds complete systems across software engineering, security, AI and data. Native French, bilingual English (TOEIC 980/990). Recent highlight: 6-month end-of-studies internship at SUEZ Consulting (2026) building internal tools with Angular, Node.js, MongoDB, Power BI and LLM integration, after a 4-month research internship at VISC (Sweden) on real-time AI and interactive visualisation.",
+                "url": "https://matys.grangaud.tech",
+                "image": "https://matys.grangaud.tech/profil/profilPick.jpg",
+                "email": "matys@grangaud.org",
+                "alumniOf": {
+                    "@type": "CollegeOrUniversity",
+                    "name": "Polytech Paris-Saclay",
+                    "description": "Engineering degree — Computer Science & Mathematical Engineering, dual specialisation in High Performance & Security and Data Science & AI (2021–2026)"
+                },
+                "hasCredential": {
+                    "@type": "EducationalOccupationalCredential",
+                    "name": "TOEIC",
+                    "credentialCategory": "language",
+                    "recognizedBy": { "@type": "Organization", "name": "ETS" }
+                },
+                "knowsLanguage": [
+                    { "@type": "Language", "name": "French", "alternateName": "fr" },
+                    { "@type": "Language", "name": "English", "alternateName": "en" },
+                    { "@type": "Language", "name": "Japanese", "alternateName": "ja" },
+                    { "@type": "Language", "name": "German", "alternateName": "de" }
+                ],
+                "knowsAbout": [
+                    "Python",
+                    "TypeScript",
+                    "Go",
+                    "C",
+                    "C++",
+                    "React",
+                    "Angular",
+                    "Three.js",
+                    "FastAPI",
+                    "Node.js",
+                    "Docker",
+                    "Kubernetes",
+                    "PostgreSQL",
+                    "MongoDB",
+                    "Power BI",
+                    "AI",
+                    "NLP",
+                    "PyTorch",
+                    "XLM-RoBERTa",
+                    "Cybersecurity",
+                    "Penetration testing"
+                ],
+                "sameAs": [
+                    "https://linkedin.com/in/matys-grangaud-4200tech",
+                    "https://github.com/Zephiel42"
+                ]
+            }
+        </script>
+
+        <link rel="icon" type="image/png" href="/cube.png" />
+        <style>
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                margin: 0;
+                padding: 0;
+            }
+            /* Off-screen on purpose: 3D UI is the visual site.
+               Present in the HTML for crawlers, agents, and DevTools. */
+            .ai-only {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                padding: 0;
+                margin: -1px;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                clip-path: inset(50%);
+                white-space: nowrap;
+                border: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <noscript>
+            JavaScript is required for the 3D scene. A full text resume is at
+            <a href="/quick-resume">/quick-resume</a>,
+            <a href="/llms.txt">/llms.txt</a>
+            and
+            <a href="/llms-full.txt">/llms-full.txt</a>.
+        </noscript>
+        <div id="root"></div>
+        <!-- AI / crawler index: not shown in the 3D UI. Visible via View Source or inspect. -->
+        <nav id="ai-index" class="ai-only" aria-hidden="true" inert>
+            <h1>Matys Grangaud</h1>
+            <p>
+                Engineer, graduated from Polytech Paris-Saclay (2026),
+                specialising in software engineering, security, AI and data.
+                Builds systems end to end: interactive frontends, containerised infrastructure,
+                machine-learning pipelines and security audits.
+                Native French, bilingual English (TOEIC 980/990).
+                Recent highlight: a 6-month end-of-studies internship at SUEZ Consulting (Nanterre, 2026)
+                building internal tools with Angular, Node.js, MongoDB, Power BI and LLM integration,
+                after a 4-month research internship at Visualization Center C (VISC) in Norrköping, Sweden.
+            </p>
+            <p>
+                Ingénieur diplômé de Polytech Paris-Saclay (2026),
+                spécialisé en développement, sécurité, IA et data.
+                Construit des systèmes de bout en bout. Français natal, anglais bilingue (TOEIC 980).
+                Stage de fin d'études de 6 mois chez SUEZ Consulting (Nanterre, 2026) : outils internes,
+                Angular, Node.js, MongoDB, Power BI et intégration de LLM.
+                Stage de recherche de 4 mois au VISC (Suède) : IA temps réel et visualisation interactive.
+            </p>
+            <p>
+                Canonical text resume:
+                <a href="/quick-resume">Quick resume</a>
+                ·
+                <a href="/llms.txt">llms.txt</a>
+                ·
+                <a href="/llms-full.txt">llms-full.txt</a>
+            </p>
+            <h2>Profile</h2>
+            <ul>
+                <li><a href="/about">About</a> — profile, motivations, languages</li>
+                <li><a href="/skills">Skills</a> — Python, TypeScript, Go, React, Three.js, FastAPI, PyTorch, security</li>
+                <li><a href="/soft-skills">Soft skills</a></li>
+                <li><a href="/contact">Contact</a> — matys@grangaud.org, LinkedIn, GitHub</li>
+                <li><a href="/ai-views">Views on AI</a></li>
+            </ul>
+            <h2>Experience</h2>
+            <ul>
+                <li><a href="/experience/suez">SUEZ Consulting, Nanterre (May–Nov 2026)</a> — internal tools, Angular, Node.js, Power BI, LLM integration</li>
+                <li><a href="/experience/visc">VISC, Sweden (May–Sep 2025)</a> — real-time AI and interactive visualisation</li>
+                <li><a href="/experience/pyralis">Pyralis (2023)</a> — fire-safety standards and AutoCAD</li>
+            </ul>
+            <h2>Projects</h2>
+            <ul>
+                <li><a href="/projects/nlu">Multilingual NLU</a> — zero-shot intent and slot filling, English → French</li>
+                <li><a href="/projects/cybersec">Cyber audit</a> — full HackTheBox pentest</li>
+                <li><a href="/projects/portfolio">3D portfolio</a> — this site</li>
+                <li><a href="/projects/game-3d">3D space game</a> — realtime multiplayer WebGL</li>
+                <li><a href="/projects/dominion">Dominion (C++)</a> — OpenGL UI from scratch</li>
+                <li><a href="/projects/eco-app">Eco App</a> — ecological-impact tracking</li>
+            </ul>
+            <h2>Education</h2>
+            <ul>
+                <li><a href="/education/polytech">Polytech Paris-Saclay (2021–2026)</a> — CS &amp; mathematical engineering, AI &amp; security</li>
+                <li><a href="/education/toeic">TOEIC 980 / 990</a></li>
+            </ul>
+            <h2>More</h2>
+            <ul>
+                <li><a href="/hobbies">Hobbies</a></li>
+                <li><a href="/sports">Sports</a></li>
+                <li><a href="/reading">Reading</a></li>
+                <li><a href="/info">About this portfolio</a></li>
+            </ul>
+            <h2>Skills</h2>
+            <ul>
+                <li>Languages: Python, TypeScript, Go, C / C++, SQL, Java</li>
+                <li>Web / infra: React, Angular, FastAPI, Node.js, Three.js, Docker, Kubernetes, Nginx, PostgreSQL, MongoDB</li>
+                <li>Data: Power BI, Power Query</li>
+                <li>AI / ML: PyTorch, scikit-learn, XLM-RoBERTa, NLP, zero-shot, FastText</li>
+                <li>Security: Nmap, ffuf, SSTI / RCE, CTF, Kali Linux, GPG, MITRE ATT&amp;CK</li>
+            </ul>
+        </nav>
+        <script type="module" src="/src/index.tsx"></script>
+    </body>
+</html>
