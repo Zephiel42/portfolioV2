@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import "flag-icons/css/flag-icons.min.css";
+import "./flags.css"; // only the flags in use (see the file)
 import "./index.css";
 import App from "./App";
 

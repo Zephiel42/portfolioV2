@@ -1,3 +1,7 @@
+# LEGACY: the front end no longer reads this data. Since the "Cube World" rebuild the
+# scene layout (terrain shapes + content pads per face) is static, in
+# front/src/world/layout/worldLayout.ts, and the front never calls /api/objects.
+# Kept so the API and database keep working unchanged; safe to remove later.
 """
 Face seed data — edit this file to add/change objects on any face.
 

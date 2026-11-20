@@ -1,3 +1,6 @@
+import { useEffect, useRef } from "react";
+import { useLang } from "../context/LangContext";
+
 interface Props {
     label: string;
     path:  string;
@@ -5,7 +8,15 @@ interface Props {
 }
 
 export default function EmbeddedPanel({ label, path, onClose }: Props) {
+    const { t } = useLang();
     const isExternal = path.startsWith("http");
+    const closeRef = useRef<HTMLButtonElement>(null);
+
+    // Move focus into the dialog when it opens (the opener restores it on close).
+    useEffect(() => {
+        const id = requestAnimationFrame(() => closeRef.current?.focus({ preventScroll: true }));
+        return () => cancelAnimationFrame(id);
+    }, []);
 
     return (
         <div
@@ -26,7 +37,13 @@ export default function EmbeddedPanel({ label, path, onClose }: Props) {
                 }
             `}</style>
 
-            <div className="embedded-frame" onClick={e => e.stopPropagation()} style={{
+            <div
+                className="embedded-frame"
+                role="dialog"
+                aria-modal="true"
+                aria-label={label}
+                onClick={e => e.stopPropagation()}
+                style={{
                 position: "relative",
                 width: "78vw", height: "82vh",
                 borderRadius: 12, overflow: "hidden",
@@ -52,7 +69,10 @@ export default function EmbeddedPanel({ label, path, onClose }: Props) {
                         )}
                     </span>
                     <button
+                        ref={closeRef}
+                        type="button"
                         className="embedded-close"
+                        aria-label={t.ui.close}
                         onClick={onClose}
                         style={{
                             background: "rgba(255,255,255,0.08)", border: "none", color: "#aaa",

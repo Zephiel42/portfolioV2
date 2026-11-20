@@ -1,0 +1,18 @@
+/* The four flags the site shows (language button, About, Skills, Quick Resume), with flag-icons'
+   own class names and rules. Importing the whole flag-icons stylesheet put ~270 inlined country
+   flags (~85 KB gzipped) into the render-blocking entry CSS. Add a rule here for a new flag. */
+.fi {
+    background-size: contain;
+    background-position: 50%;
+    background-repeat: no-repeat;
+    position: relative;
+    display: inline-block;
+    width: 1.333333em;
+    line-height: 1em;
+}
+/* A non-breaking space (as in flag-icons) gives the box its line height; a plain space collapses. */
+.fi::before { content: "\00a0"; }
+.fi-fr { background-image: url("../node_modules/flag-icons/flags/4x3/fr.svg"); }
+.fi-gb { background-image: url("../node_modules/flag-icons/flags/4x3/gb.svg"); }
+.fi-jp { background-image: url("../node_modules/flag-icons/flags/4x3/jp.svg"); }
+.fi-de { background-image: url("../node_modules/flag-icons/flags/4x3/de.svg"); }

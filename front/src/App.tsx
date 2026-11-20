@@ -1,13 +1,13 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { LangProvider } from './context/LangContext';
 import { usePageMeta } from './hooks/usePageMeta';
-import Home from './pages/Home';
+import HomeGate from './pages/HomeGate';
+import Welcome  from './pages/Welcome';
 import About    from './pages/profile/About';
 import Contact   from './pages/profile/Contact';
 import Reading   from './pages/profile/Reading';
 import AIViews  from './pages/profile/AIViews';
 import Hobbies  from './pages/profile/Hobbies';
-import Sports   from './pages/profile/Sports';
 import Skills     from './pages/profile/Skills';
 import SoftSkills from './pages/profile/SoftSkills';
 import EcoApp    from './pages/projects/EcoApp';
@@ -30,7 +30,8 @@ export default function App() {
   return (
     <LangProvider>
       <Routes>
-        <Route path="/"                    element={<Home />} />
+        <Route path="/"                    element={<HomeGate />} />
+        <Route path="/welcome"             element={<Welcome />} />
         <Route path="/about"               element={<About />} />
         <Route path="/projects/eco-app"    element={<EcoApp />} />
         <Route path="/projects/game-3d"    element={<Game3D />} />
@@ -47,7 +48,7 @@ export default function App() {
         <Route path="/reading"             element={<Reading />} />
         <Route path="/ai-views"            element={<AIViews />} />
         <Route path="/hobbies"             element={<Hobbies />} />
-        <Route path="/sports"              element={<Sports />} />
+        <Route path="/sports"              element={<Navigate to="/hobbies" replace />} />
         <Route path="/skills"              element={<Skills />} />
         <Route path="/soft-skills"         element={<SoftSkills />} />
         <Route path="/info"                element={<Info />} />

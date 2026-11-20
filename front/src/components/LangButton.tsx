@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useLang } from "../context/LangContext";
 import { Lang } from "../i18n/translations";
+import { iconButton } from "./ui/styles";
 
 const LANGS: { code: Lang; fi: string; label: string }[] = [
     { code: "fr", fi: "fr", label: "Français" },
@@ -9,6 +10,9 @@ const LANGS: { code: Lang; fi: string; label: string }[] = [
 
 interface Props {
     menuSide?: "left" | "right";
+    /** "icon": compact glass icon button matching the cube-world top bar. */
+    variant?: "default" | "icon";
+    size?: number;
 }
 
 const BTN: React.CSSProperties = {
@@ -19,8 +23,8 @@ const BTN: React.CSSProperties = {
     userSelect: "none",
 };
 
-export default function LangButton({ menuSide = "left" }: Props) {
-    const { lang, setLang } = useLang();
+export default function LangButton({ menuSide = "left", variant = "default", size = 36 }: Props) {
+    const { lang, setLang, t } = useLang();
     const [open, setOpen]   = useState(false);
     const cur = LANGS.find(l => l.code === lang) ?? LANGS[0];
     const Flag = ({ fi }: { fi: string }) => <span className={`fi fi-${fi}`} style={{ fontSize: 18, borderRadius: 2 }} />;
@@ -28,8 +32,12 @@ export default function LangButton({ menuSide = "left" }: Props) {
     return (
         <div style={{ position: "relative" }}>
             <button
-                style={BTN as React.CSSProperties}
-                title="Language"
+                type="button"
+                style={variant === "icon" ? iconButton(size) : BTN}
+                title={t.ui.language}
+                aria-label={t.ui.language}
+                aria-haspopup="menu"
+                aria-expanded={open}
                 onPointerDown={e => e.stopPropagation()}
                 onClick={e => { e.stopPropagation(); setOpen(o => !o); }}
             >
@@ -38,7 +46,7 @@ export default function LangButton({ menuSide = "left" }: Props) {
 
             {open && (
                 <div style={{
-                    position: "absolute", top: 52, zIndex: 100,
+                    position: "absolute", top: (variant === "icon" ? size : 48) + 6, zIndex: 100,
                     ...(menuSide === "right" ? { right: 0 } : { left: 0 }),
                     background: "rgba(16,16,36,0.95)", backdropFilter: "blur(6px)",
                     borderRadius: 8, boxShadow: "0 4px 20px rgba(0,0,0,0.6)",
@@ -46,6 +54,7 @@ export default function LangButton({ menuSide = "left" }: Props) {
                 }}>
                     {LANGS.map(l => (
                         <button key={l.code}
+                            type="button"
                             onPointerDown={e => e.stopPropagation()}
                             onClick={e => { e.stopPropagation(); setLang(l.code); setOpen(false); }}
                             style={{

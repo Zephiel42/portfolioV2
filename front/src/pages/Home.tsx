@@ -1,913 +1,662 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import * as THREE from "three";
-import ThreeEngine, {
-    ThreeEngineHandle,
-    SceneObject,
-} from "../engine/ThreeEngine";
-import OrientationGizmo, { GizmoFace, GizmoHandle } from "../engine/OrientationGizmo";
-import LangButton from "../components/LangButton";
-import InfoButton from "../components/InfoButton";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+// Type-only: the 3D world (and three.js) is a separate chunk, loaded only in cube mode (loadWorld).
+import type { GameBridge, ShipPhase, WorldCanvasHandle } from "../world/react/WorldCanvas";
+import { START, type PadLayout } from "../world/layout/worldLayout";
+import type { FaceId } from "../world/layout/faceFrames";
 import EmbeddedPanel from "../components/EmbeddedPanel";
-import GameHUD from "../components/game/GameHUD";
+import FaceHud, { FaceList, padLabel } from "../components/FaceHud";
+import TopBar from "../components/TopBar";
+import ShipControls from "../components/ShipControls";
+import { CardsIcon } from "../components/ModeSwitch";
+import { glassPanel, iconButton, tokens } from "../components/ui/styles";
+import CardMode from "../cards/CardMode";
+import CubeLoading from "../cards/CubeLoading";
+import { parseSection } from "../cards/cardModel";
+import { useViewMode } from "../cards/useViewMode";
+import { hasWebGL } from "../cards/webgl";
+import type { ViewMode } from "../cards/viewMode";
 import { useLang } from "../context/LangContext";
-import {
-    ApiObject,
-    buildObject,
-    makeCrossMarker,
-    makeLabel,
-} from "./sceneHelpers";
-import { useGame } from "./game/useGame";
 import { useToast } from "../hooks/useToast";
-import { useDust } from "../hooks/useDust";
-import SplashScreen from "../components/SplashScreen";
 import { useNarrow } from "../hooks/useNarrow";
+// Only the launcher button is part of this chunk; the drawer and the AI engine load on first open.
+import ChatLauncher, { type ChatOpenState } from "../assistant/ui/ChatLauncher";
 
-// ---------------------------------------------------------------------------
-// Constants
-// ---------------------------------------------------------------------------
-const MAX_JUMP_RANGE = 20;
-const MAX_ARC_HEIGHT = 6;
-const JUMP_DURATION_MS = 900;
-const BLOCK_RADIUS = 2.0; // units: can't land within this of a non-movable object
-const INTERACT_RANGE = 5.0; // units: max 2D distance to interact with an object
-const WORLD_BOUNDS = 24; // must stay inside the visible boundary (pillars at 25)
+const HINT_KEY = "cw.hintSeen";
+let hintShownThisSession = false; // survives StrictMode remounts and blocked storage
 
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-interface LoadedEntry {
-    label: string;
-    movable: boolean;
-    apiId: number;
-    mesh: THREE.Mesh;
-    path?: string;
+function shouldShowHint(): boolean {
+    if (hintShownThisSession) return false;
+    try {
+        if (localStorage.getItem(HINT_KEY) === "1") return false;
+    } catch {}
+    return true;
+}
+function markHintSeen(): void {
+    hintShownThisSession = true;
+    try {
+        localStorage.setItem(HINT_KEY, "1");
+    } catch {}
 }
 
-interface JumpState {
-    from: THREE.Vector3; // XZ current pos, Y = baseY
-    to: THREE.Vector3; // XZ destination, Y = baseY
-    startTime: number;
-    duration: number;
-    arcHeight: number;
-    baseY: number; // fixed ground Y for the movable object
-    targetId: number;
+// The 3D world (WorldCanvas + WorldEngine + three.js): its own chunk, so the card view never downloads
+// it. Kept in state rather than React.lazy: a failed chunk shows a retry instead of needing an error
+// boundary. HomeGate / Welcome prefetch it when the visit will likely start in the cube.
+type WorldModule = typeof import("../world/react/WorldCanvas");
+type WorldComponent = WorldModule["default"];
+let worldModule: Promise<WorldModule> | null = null;
+let worldCached: WorldComponent | null = null;
+function loadWorld(): Promise<WorldModule> {
+    if (!worldModule) {
+        worldModule = import("../world/react/WorldCanvas")
+            .then((m) => {
+                worldCached = m.default;
+                return m;
+            })
+            .catch((err: unknown) => {
+                worldModule = null; // allow a retry
+                throw err;
+            });
+    }
+    return worldModule;
 }
+// Cube control hover / focus: warm the 3D chunk, unless this device cannot run it.
+const prefetchWorld = () => {
+    if (hasWebGL()) void loadWorld().catch(() => {});
+};
 
-// ---------------------------------------------------------------------------
-// Home
-// ---------------------------------------------------------------------------
-export default function Home() {
-    const engineRef = useRef<ThreeEngineHandle | null>(null);
-    const gizmoRef  = useRef<GizmoHandle>(null);
-    const loadedIdsRef = useRef<string[]>([]);
-    // sceneId → entry (for mesh click lookups)
-    const meshMapRef = useRef<Map<string, LoadedEntry>>(new Map());
-    // movable object refs
-    const movableRef = useRef<{
-        id: number;
-        sceneId: string;
-        mesh: THREE.Mesh;
-    } | null>(null);
-    const movableBaseYRef = useRef<number>(1);
-    const jumpRef = useRef<JumpState | null>(null);
-    const pendingDestRef = useRef<THREE.Vector3 | null>(null);
-    const pendingInteractRef = useRef<string | null>(null);
-    // non-movable objects (for obstruction)
-    const nonMovablesRef = useRef<{ mesh: THREE.Mesh; pos: THREE.Vector2 }[]>(
-        [],
-    );
+// Space shooter: its own chunk (three is already shared), fetched when the cube boards the ship
+// (prefetch) or on Launch. Never rendered on the server (client state gated).
+type GameModule = typeof import("../game/ui/SpaceGame");
+type GameDebug = NonNullable<import("../game/ui/SpaceGame").SpaceGameProps["debug"]>;
+let gameModule: Promise<GameModule> | null = null;
+function loadGame(): Promise<GameModule> {
+    if (!gameModule) {
+        gameModule = import("../game/ui/SpaceGame").catch((err: unknown) => {
+            gameModule = null; // allow a retry
+            throw err;
+        });
+    }
+    return gameModule;
+}
+const SpaceGame = lazy(loadGame);
 
-    const activeFaceRef = useRef<GizmoFace>("front");
-    const [activeFace, setActiveFace] = useState<GizmoFace>("front");
-    const [showSplash, setShowSplash] = useState(true);
-    const narrow = useNarrow();
-    const gizmoSize = narrow ? 104 : 180;
-
-    const game = useGame(engineRef, movableRef, activeFaceRef);
-    const { spawnDust, tickDust } = useDust(engineRef);
-
-    const { msg: toast, show: showToast } = useToast();
-    const { t } = useLang();
-    const tRef = useRef(t);
-    tRef.current = t; // always current without adding t to every dep array
-
-    // Stable ref for interaction logic — re-assigned each render so always captures fresh values
-    const tryInteractRef = useRef<(sceneId: string) => void>(() => {});
-    tryInteractRef.current = (sceneId: string) => {
-        const entry = meshMapRef.current.get(sceneId);
-        const movable = movableRef.current;
-        if (!entry || entry.movable || !movable) return;
-        const mx = movable.mesh.position.x, mz = movable.mesh.position.z;
-        const dist = Math.sqrt((entry.mesh.position.x - mx) ** 2 + (entry.mesh.position.z - mz) ** 2);
-        if (dist <= INTERACT_RANGE) {
-            const mat = entry.mesh.material as THREE.MeshStandardMaterial;
-            const orig = mat.emissiveIntensity;
-            mat.emissive.set(0xffffff);
-            mat.emissiveIntensity = 0.5;
-            setTimeout(() => { mat.emissiveIntensity = orig; mat.emissive.set(0x000000); }, 400);
-            if (entry.label === "Start Game") { game.startGame(); return; }
-            if (entry.path) { setPanel({ label: entry.label, path: entry.path }); }
-            else { showToast(`${tRef.current.ui.interactedWith} ${entry.label}`); }
-        } else {
-            showToast(`${tRef.current.ui.tooFar} (${dist.toFixed(1)} u)`);
-        }
+/**
+ * Debug entries (harmless; for screenshots and testing):
+ *   ?launch        board the ship and launch at once (with the take-off)
+ *   ?launch=arena  ... and skip the take-off, straight into the arena
+ *   &wave=N        start at wave N (5 = Warden, 10 = Hive)
+ *   &demo=S        pre-simulate S seconds with an auto-pilot (headless browsers deliver few frames)
+ * View entries:
+ *   ?mode=cards|cube    view override for this visit (not remembered; dropped on the first switch)
+ *   ?section=projects   section shown first (face id or slug: profile, experience, projects,
+ *                       education, skills, game); in the cube, the face it turns to
+ */
+function debugParams(): { launch: boolean; game: GameDebug } {
+    if (typeof location === "undefined") return { launch: false, game: {} };
+    const q = new URLSearchParams(location.search);
+    const num = (k: string, max: number) => {
+        const v = Number(q.get(k));
+        return q.has(k) && Number.isFinite(v) && v >= 0 ? Math.min(max, Math.floor(v)) : undefined;
     };
-    const [panel, setPanel] = useState<{ label: string; path: string } | null>(
-        null,
-    );
-    const [faceOverlay, setFaceOverlay] = useState<{
-        clipPath: string;
-        transition: string;
-        label: string;
-    } | null>(null);
+    const wave = num("wave", 99);
+    return {
+        launch: q.has("launch"),
+        game: { startWave: wave && wave >= 1 ? wave : undefined, skipTakeoff: q.get("launch") === "arena", demoSeconds: num("demo", 120) },
+    };
+}
 
-    // -------------------------------------------------------------------------
-    // Per-frame animation + mini-game tick
-    // -------------------------------------------------------------------------
-    const onFrame = useCallback(() => {
-        // ── Dust particles ──────────────────────────────────────────────────────
-        tickDust();
+const initialSection = (): FaceId =>
+    (typeof location !== "undefined" && parseSection(new URLSearchParams(location.search).get("section"))) || START.face;
 
-        // ── Jump animation ──────────────────────────────────────────────────────
-        const jump = jumpRef.current;
-        const movable = movableRef.current;
-        if (jump && movable) {
-            const t = Math.min(
-                (performance.now() - jump.startTime) / jump.duration,
-                1,
-            );
-            const te = 1 - (1 - t) * (1 - t);
-            movable.mesh.position.x =
-                jump.from.x + (jump.to.x - jump.from.x) * te;
-            movable.mesh.position.z =
-                jump.from.z + (jump.to.z - jump.from.z) * te;
-            movable.mesh.position.y =
-                jump.baseY + Math.sin(t * Math.PI) * jump.arcHeight;
-            if (t >= 1) {
-                movable.mesh.position.set(jump.to.x, jump.baseY, jump.to.z);
-                // Landing dust
-                spawnDust(new THREE.Vector3(jump.to.x, 0, jump.to.z));
-                const landed = jump;
-                jumpRef.current = null;
-                const pendingInteract = pendingInteractRef.current;
-                if (pendingInteract) {
-                    pendingInteractRef.current = null;
-                    tryInteractRef.current(pendingInteract);
-                }
-                fetch(`/api/objects/${landed.targetId}/position`, {
-                    method: "PATCH",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ x: landed.to.x, z: landed.to.z }),
-                }).catch(() => {});
-                const pending = pendingDestRef.current;
-                if (pending) {
-                    pendingDestRef.current = null;
-                    const fromX = landed.to.x,
-                        fromZ = landed.to.z,
-                        baseY = landed.baseY;
-                    const dx = pending.x - fromX,
-                        dz = pending.z - fromZ;
-                    const dist2D = Math.sqrt(dx * dx + dz * dz);
-                    if (dist2D >= 0.1) {
-                        const jumpRatio =
-                            Math.min(dist2D, MAX_JUMP_RANGE) / dist2D;
-                        const destX = Math.max(
-                            -WORLD_BOUNDS,
-                            Math.min(WORLD_BOUNDS, fromX + dx * jumpRatio),
-                        );
-                        const destZ = Math.max(
-                            -WORLD_BOUNDS,
-                            Math.min(WORLD_BOUNDS, fromZ + dz * jumpRatio),
-                        );
-                        const clampedDist = Math.sqrt(
-                            (destX - fromX) ** 2 + (destZ - fromZ) ** 2,
-                        );
-                        if (clampedDist >= 0.1) {
-                            let blocked = false;
-                            for (const nm of nonMovablesRef.current) {
-                                if (
-                                    Math.sqrt(
-                                        (nm.pos.x - destX) ** 2 +
-                                            (nm.pos.y - destZ) ** 2,
-                                    ) < BLOCK_RADIUS
-                                ) {
-                                    blocked = true;
-                                    break;
-                                }
-                            }
-                            if (!blocked) {
-                                jumpRef.current = {
-                                    from: new THREE.Vector3(
-                                        fromX,
-                                        baseY,
-                                        fromZ,
-                                    ),
-                                    to: new THREE.Vector3(destX, baseY, destZ),
-                                    startTime: performance.now(),
-                                    duration:
-                                        JUMP_DURATION_MS *
-                                        Math.pow(
-                                            clampedDist / MAX_JUMP_RANGE,
-                                            0.6,
-                                        ),
-                                    arcHeight:
-                                        (clampedDist / MAX_JUMP_RANGE) *
-                                        MAX_ARC_HEIGHT,
-                                    baseY,
-                                    targetId: movable.id,
-                                };
-                                // Takeoff dust for queued jump
-                                spawnDust(new THREE.Vector3(fromX, 0, fromZ));
-                            }
-                        }
-                    }
-                }
-            }
-        }
+const isCoarsePointer = () => typeof window !== "undefined" && !!window.matchMedia?.("(pointer: coarse)").matches;
+const prefersReducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-        game.gameTick();
-    }, [game.gameTick, tickDust, spawnDust]);
+const stop = (e: { stopPropagation(): void }) => e.stopPropagation();
 
-    // -------------------------------------------------------------------------
-    // Show a temporary cross marker above a blocking object
-    // -------------------------------------------------------------------------
-    const showCross = useCallback((blockingMesh: THREE.Mesh) => {
-        const engine = engineRef.current;
-        if (!engine) return;
-        const crossId = `cross-${Date.now()}`;
-        const group = makeCrossMarker(blockingMesh.position);
-        engine.addObject({ id: crossId, mesh: group } as SceneObject);
-        setTimeout(() => engine.removeObject(crossId), 1800);
+/** Focus is on nothing (its control unmounted): <body>, or a detached element. */
+const focusLost = () => {
+    const a = document.activeElement;
+    return !a || a === document.body || !a.isConnected;
+};
+/** After a switch that removed the focused control: hand focus to the card view's selected tab. */
+const focusSectionTabIfLost = (face: FaceId) =>
+    requestAnimationFrame(() => {
+        if (focusLost()) document.getElementById(`cm-tab-${face}`)?.focus({ preventScroll: true });
+    });
+
+const srOnly: CSSProperties = { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", margin: -1, whiteSpace: "nowrap" };
+
+const zoomBtn = (narrow: boolean): CSSProperties => ({
+    ...iconButton(narrow ? 44 : 36),
+    ...glassPanel,
+    borderRadius: 10,
+    color: tokens.ink,
+    fontSize: 20,
+    lineHeight: 1,
+});
+
+/** Cube engine that never reports ready (hidden tab, stalled frame): stop covering it after this. */
+const LOADER_SAFETY_MS = 8000;
+/** Card view "Play": pause between the turn to the game face and the jump into the ship. */
+const BOARD_DELAY_MS = 650;
+
+export default function Home() {
+    const { t, lang } = useLang();
+    const narrow = useNarrow();
+    const view = useViewMode();
+    const cube = view.mode === "cube";
+    const worldRef = useRef<WorldCanvasHandle>(null);
+    const [World, setWorld] = useState<WorldComponent | null>(() => worldCached);
+    const [cubeReady, setCubeReady] = useState(false);
+    const [cubeError, setCubeError] = useState(false);
+    const [loadAttempt, setLoadAttempt] = useState(0);
+    // Card view section (also where the cube turns when switching to it).
+    const [section, setSection] = useState<FaceId>(initialSection);
+    // Sr-only announcement of a user switch.
+    const [announce, setAnnounce] = useState("");
+    // What the next cube engine does once ready: turn to a face, then maybe board the ship.
+    const pendingCube = useRef<{ face?: FaceId; board?: boolean } | null>(null);
+    // Face the engine is turning to after onReady, until its viewFace event reports it (or another face).
+    const turnTarget = useRef<FaceId | null>(null);
+    const pendingInit = useRef(false);
+    if (!pendingInit.current) {
+        pendingInit.current = true;
+        if (cube && section !== START.face) pendingCube.current = { face: section };
+    }
+    const boardPending = useRef(false);
+    const boardTimer = useRef<number | undefined>(undefined);
+    // The control that started this cube load unmounts (Play, the loader's Try again): focus the canvas once ready.
+    const focusCubeOnReady = useRef(false);
+    const [face, setFace] = useState<FaceId>(START.face);
+    const [cubeFace, setCubeFace] = useState<FaceId>(START.face);
+    const [panel, setPanel] = useState<{ label: string; path: string } | null>(null);
+    const [hint, setHint] = useState(false);
+    const { msg: toast, show: showToast } = useToast();
+    const tRef = useRef(t);
+    tRef.current = t;
+    const faceRef = useRef(face);
+    faceRef.current = face;
+    const sectionRef = useRef(section);
+    sectionRef.current = section;
+    const modeRef = useRef(view.mode);
+    modeRef.current = view.mode;
+    const returnFocus = useRef<HTMLElement | null>(null);
+    const [chat, setChat] = useState<ChatOpenState>({ open: false, sheet: false });
+    // Spaceship on the game face (engine "ship" events). "boarded" shows the Launch / Exit controls.
+    const [ship, setShip] = useState<ShipPhase>("none");
+    // Space arena running (take-off, game, landing). The world UI is hidden meanwhile.
+    const [game, setGame] = useState<{ bridge: GameBridge; debug: GameDebug } | null>(null);
+    const [launching, setLaunching] = useState(false);
+    const [loadFailed, setLoadFailed] = useState(false);
+    const debugLaunch = useRef(debugParams().launch);
+
+    const clearBoardTimer = useCallback(() => {
+        if (boardTimer.current !== undefined) window.clearTimeout(boardTimer.current);
+        boardTimer.current = undefined;
     }, []);
+    useEffect(() => clearBoardTimer, [clearBoardTimer]);
 
-    // -------------------------------------------------------------------------
-    // Load face objects into the scene
-    // -------------------------------------------------------------------------
-    const loadFace = useCallback(
-        (face: GizmoFace) => {
-            const engine = engineRef.current;
-            if (!engine) return;
-
-            // Persist current position before leaving this face
-            const movable = movableRef.current;
-            if (movable) {
-                // If mid-jump, save the intended destination; otherwise save current position
-                const saveX = jumpRef.current
-                    ? jumpRef.current.to.x
-                    : movable.mesh.position.x;
-                const saveZ = jumpRef.current
-                    ? jumpRef.current.to.z
-                    : movable.mesh.position.z;
-                fetch(`/api/objects/${movable.id}/position`, {
-                    method: "PATCH",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ x: saveX, z: saveZ }),
-                }).catch(() => {});
-            }
-
-            // Stop game when switching away from back face
-            game.stopGame(engine);
-
-            jumpRef.current = null;
-            pendingDestRef.current = null;
-            pendingInteractRef.current = null;
-            loadedIdsRef.current.forEach((id) => engine.removeObject(id));
-            loadedIdsRef.current = [];
-            meshMapRef.current = new Map();
-            movableRef.current = null;
-            nonMovablesRef.current = [];
-
-            fetch(`/api/objects?face=${face}`)
-                .then((r) => r.json())
-                .then(async (apiObjects: ApiObject[]) => {
-                    const built = await Promise.all(
-                        apiObjects.map(buildObject),
-                    );
-                    built.forEach((object3d, i) => {
-                        const obj = apiObjects[i];
-                        const sceneId = `${face}-${obj.id}`;
-                        const mesh = object3d as THREE.Mesh;
-                        loadedIdsRef.current.push(sceneId);
-                        meshMapRef.current.set(sceneId, {
-                            label: obj.label,
-                            movable: obj.movable,
-                            apiId: obj.id,
-                            mesh,
-                            path: obj.path,
-                        });
-                        engine.addObject({ id: sceneId, mesh: object3d });
-
-                        if (obj.movable) {
-                            movableRef.current = { id: obj.id, sceneId, mesh };
-                            movableBaseYRef.current = obj.y;
-                        } else {
-                            nonMovablesRef.current.push({
-                                mesh,
-                                pos: new THREE.Vector2(obj.x, obj.z),
-                            });
-                            if (obj.path || obj.subtitle) {
-                                const labelId = `${sceneId}-label`;
-                                const displayName =
-                                    tRef.current.labels[obj.label] ?? obj.label;
-                                const displaySub = obj.subtitle
-                                    ? (tRef.current.subtitles[obj.subtitle] ?? obj.subtitle)
-                                    : "";
-                                const sprite = makeLabel(
-                                    displayName,
-                                    displaySub,
-                                );
-                                sprite.position.set(obj.x, obj.y + 3, obj.z);
-                                engine.addObject({ id: labelId, mesh: sprite });
-                                loadedIdsRef.current.push(labelId);
-                                // Clicking the label behaves like clicking the cube
-                                meshMapRef.current.set(labelId, {
-                                    label: obj.label, movable: false,
-                                    apiId: obj.id, mesh, path: obj.path,
-                                });
-                                if (obj.label === "Start Game") {
-                                    game.startCubeRef.current = {
-                                        sceneId,
-                                        mesh,
-                                        labelId,
-                                        labelMesh: sprite,
-                                    };
-                                }
-                            } else if (obj.label === "Start Game") {
-                                game.startCubeRef.current = {
-                                    sceneId,
-                                    mesh,
-                                    labelId: null,
-                                    labelMesh: null,
-                                };
-                            }
-                        }
-                    });
-                })
-                .catch(() => showToast(tRef.current.ui.loadError));
-        },
-        [showToast, game.stopGame, game.startCubeRef],
-    );
-
-    // -------------------------------------------------------------------------
-    // Engine ready
-    // -------------------------------------------------------------------------
-    const handleReady = useCallback(
-        (engine: ThreeEngineHandle) => {
-            engineRef.current = engine;
-            activeFaceRef.current = "front";
-            engine.setFrameCallback(onFrame);
-            loadFace("front");
-        },
-        [onFrame, loadFace],
-    );
-
-    // -------------------------------------------------------------------------
-    // Ground click → jump (with obstruction check)
-    // -------------------------------------------------------------------------
-    const handleGroundClick = useCallback(
-        (point: THREE.Vector3) => {
-            const movable = movableRef.current;
-            if (!movable) return;
-
-            // Queue destination if currently mid-air
-            if (jumpRef.current) {
-                pendingDestRef.current = point.clone();
-                return;
-            }
-
-            // Use stored baseY (not current mesh Y which may be mid-arc)
-            const baseY = movableBaseYRef.current;
-            const fromX = movable.mesh.position.x;
-            const fromZ = movable.mesh.position.z;
-
-            const dx = point.x - fromX;
-            const dz = point.z - fromZ;
-            const dist2D = Math.sqrt(dx * dx + dz * dz);
-            if (dist2D < 0.1) return;
-
-            // Clamp to max jump range then to world boundary
-            const jumpRatio = Math.min(dist2D, MAX_JUMP_RANGE) / dist2D;
-            const destX = Math.max(
-                -WORLD_BOUNDS,
-                Math.min(WORLD_BOUNDS, fromX + dx * jumpRatio),
-            );
-            const destZ = Math.max(
-                -WORLD_BOUNDS,
-                Math.min(WORLD_BOUNDS, fromZ + dz * jumpRatio),
-            );
-
-            // Recalculate actual distance after both clamps (affects arc + duration)
-            const clampedDist = Math.sqrt(
-                (destX - fromX) ** 2 + (destZ - fromZ) ** 2,
-            );
-            if (clampedDist < 0.1) return;
-
-            // Obstruction check: is the landing spot blocked?
-            for (const nm of nonMovablesRef.current) {
-                const d = Math.sqrt(
-                    (nm.pos.x - destX) ** 2 + (nm.pos.y - destZ) ** 2,
-                );
-                if (d < BLOCK_RADIUS) {
-                    showCross(nm.mesh);
-                    showToast(tRef.current.ui.pathBlocked);
-                    return;
-                }
-            }
-
-            const to = new THREE.Vector3(destX, baseY, destZ);
-            const from = new THREE.Vector3(fromX, baseY, fromZ);
-            const arcHeight = (clampedDist / MAX_JUMP_RANGE) * MAX_ARC_HEIGHT;
-            const duration =
-                JUMP_DURATION_MS * Math.pow(clampedDist / MAX_JUMP_RANGE, 0.6);
-
-            jumpRef.current = {
-                from,
-                to,
-                startTime: performance.now(),
-                duration,
-                arcHeight,
-                baseY,
-                targetId: movable.id,
-            };
-            // Takeoff dust
-            spawnDust(new THREE.Vector3(fromX, 0, fromZ));
-        },
-        [showCross, showToast, spawnDust],
-    );
-
-    // -------------------------------------------------------------------------
-    // Mesh click → interact if nearby
-    // -------------------------------------------------------------------------
-    const handleMeshClick = useCallback(
-        (sceneId: string, point: THREE.Vector3) => {
-            const entry = meshMapRef.current.get(sceneId);
-            const movable = movableRef.current;
-            // Unregistered mesh (e.g. mystery box) → jump toward it
-            if (!entry && movable) { handleGroundClick(point); return; }
-            if (!entry || entry.movable || !movable) return;
-
-            const mx = movable.mesh.position.x, mz = movable.mesh.position.z;
-            const dist = Math.sqrt((entry.mesh.position.x - mx) ** 2 + (entry.mesh.position.z - mz) ** 2);
-
-            if (dist <= INTERACT_RANGE) {
-                tryInteractRef.current(sceneId);
-            } else {
-                // Jump toward the object; retry interaction on landing
-                const dx = entry.mesh.position.x - mx;
-                const dz = entry.mesh.position.z - mz;
-                const len = Math.sqrt(dx * dx + dz * dz);
-                const landX = entry.mesh.position.x - (dx / len) * (INTERACT_RANGE * 0.8);
-                const landZ = entry.mesh.position.z - (dz / len) * (INTERACT_RANGE * 0.8);
-                pendingInteractRef.current = sceneId;
-                handleGroundClick(new THREE.Vector3(landX, 0, landZ));
-            }
-        },
-        [handleGroundClick],
-    );
-
-    // -------------------------------------------------------------------------
-    // Keyboard → jump (arrows + ZQSD/WASD)
-    // -------------------------------------------------------------------------
+    // ── 3D chunk: loaded when the cube is shown ────────────────────────────
     useEffect(() => {
-        const STEP = 8;
+        if (!cube || World) return;
+        let alive = true;
+        setCubeError(false);
+        loadWorld()
+            .then((m) => {
+                if (alive) setWorld(() => m.default);
+            })
+            .catch((err: unknown) => {
+                console.warn("[cube-world] the 3D chunk failed to load", err);
+                if (alive) setCubeError(true);
+            });
+        return () => {
+            alive = false;
+        };
+    }, [cube, World, loadAttempt]);
+
+    useEffect(() => {
+        if (!cube || !World || cubeReady) return;
+        const id = window.setTimeout(() => setCubeReady(true), LOADER_SAFETY_MS);
+        return () => window.clearTimeout(id);
+    }, [cube, World, cubeReady]);
+
+    // ── Panel: open pauses the engine, close restores focus ────────────────
+    const openPanel = useCallback((label: string, path: string) => {
+        const active = document.activeElement;
+        returnFocus.current = active instanceof HTMLElement && active !== document.body ? active : null;
+        setPanel({ label, path });
+    }, []);
+    const closePanel = useCallback(() => {
+        setPanel(null);
+        const el = returnFocus.current;
+        returnFocus.current = null;
+        requestAnimationFrame(() => {
+            if (el && el.isConnected) el.focus({ preventScroll: true });
+            else if (worldRef.current) worldRef.current.focus();
+            else document.getElementById(`cm-tab-${sectionRef.current}`)?.focus({ preventScroll: true });
+        });
+    }, []);
+    const openPad = useCallback((pad: PadLayout) => openPanel(padLabel(tRef.current, pad), pad.path), [openPanel]);
+
+    useEffect(() => {
+        if (!panel) return;
         const onKey = (e: KeyboardEvent) => {
-            if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-            const mv = movableRef.current;
-            if (!mv) return;
-            let dx = 0, dz = 0;
-            switch (e.key) {
-                case "ArrowUp":    case "z": case "Z": case "w": case "W": dz = -STEP; break;
-                case "ArrowDown":  case "s": case "S":                      dz =  STEP; break;
-                case "ArrowLeft":  case "q": case "Q": case "a": case "A": dx = -STEP; break;
-                case "ArrowRight": case "d": case "D":                      dx =  STEP; break;
-                default: return;
+            if (e.key === "Escape") {
+                e.preventDefault();
+                closePanel();
             }
-            e.preventDefault();
-            handleGroundClick(new THREE.Vector3(mv.mesh.position.x + dx, 0, mv.mesh.position.z + dz));
         };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
-    }, [handleGroundClick]);
+    }, [panel, closePanel]);
 
-    // -------------------------------------------------------------------------
-    // Gizmo face click → switch scene with iris transition
-    // -------------------------------------------------------------------------
-    const handleFaceClick = useCallback(
-        (face: GizmoFace) => {
-            activeFaceRef.current = face;
-            setActiveFace(face);
-            const label = tRef.current.faces[face] ?? face;
-
-            // Phase 1: mount overlay clipped to nothing (invisible)
-            setFaceOverlay({
-                clipPath: "circle(0% at 50% 50%)",
-                transition: "none",
-                label,
-            });
-
-            // Phase 2: two rAFs later — animate iris closed (overlay expands)
+    // ── Engine ready: pending turn / boarding, else the one-time hint ──────
+    const onReady = useCallback(() => {
+        // A fresh engine (first mount or a context-loss remount) starts with the cube out of the ship,
+        // and any running game ends (its host saves the best score as it unmounts).
+        setShip("none");
+        setGame(null);
+        setLaunching(false);
+        setCubeReady(true);
+        if (focusCubeOnReady.current) {
+            focusCubeOnReady.current = false;
             requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    setFaceOverlay((prev) =>
-                        prev
-                            ? {
-                                  ...prev,
-                                  clipPath: "circle(150% at 50% 50%)",
-                                  transition:
-                                      "clip-path 380ms cubic-bezier(0.85,0,0.15,1)",
-                              }
-                            : null,
-                    );
-                });
+                if (focusLost()) worldRef.current?.focus();
             });
+        }
+        if (debugLaunch.current) {
+            debugLaunch.current = false;
+            pendingCube.current = null;
+            worldRef.current?.boardInstantly();
+            setTimeout(() => launchRef.current(), 0);
+            return;
+        }
+        const pending = pendingCube.current;
+        pendingCube.current = null;
+        if (pending) {
+            if (pending.face && pending.face !== START.face) {
+                turnTarget.current = pending.face;
+                worldRef.current?.rotateToFace(pending.face);
+            }
+            if (pending.board) {
+                boardPending.current = true;
+                // Do not leave a stale boarding request if the turn never lands on the game face.
+                clearBoardTimer();
+                boardTimer.current = window.setTimeout(() => {
+                    boardPending.current = false;
+                    boardTimer.current = undefined;
+                }, 5000);
+                return; // straight into the ship: no "how to move" hint
+            }
+        }
+        if (!shouldShowHint()) return;
+        markHintSeen();
+        setHint(true);
+    }, [clearBoardTimer]);
+    useEffect(() => {
+        if (!hint) return;
+        const id = setTimeout(() => setHint(false), narrow ? 9000 : 7000); // phones: one more line to read
+        return () => clearTimeout(id);
+    }, [hint, narrow]);
 
-            // Phase 3: switch face, then open iris
-            setTimeout(() => {
-                loadFace(face);
-                showToast(`${tRef.current.ui.view}: ${label}`);
-                setFaceOverlay((prev) =>
-                    prev
-                        ? {
-                              ...prev,
-                              clipPath: "circle(0% at 50% 50%)",
-                              transition:
-                                  "clip-path 500ms cubic-bezier(0.15,0,0.85,1)",
-                          }
-                        : null,
-                );
-            }, 420);
-
-            // Phase 4: unmount overlay
-            setTimeout(() => setFaceOverlay(null), 950);
+    // HUD face = the face shown to the viewer (single source of truth: the engine's viewFace event,
+    // which covers HUD buttons, keys 1-6, arrows, trackball drags, auto-orient and context-loss remounts).
+    const onViewFace = useCallback(
+        (f: FaceId) => {
+            setFace(f);
+            faceRef.current = f; // read by a switch before the next render
+            // The opening turn has landed, or the visitor took over (any face but the start one).
+            if (turnTarget.current && (f === turnTarget.current || f !== START.face)) turnTarget.current = null;
+            if (boardPending.current && f === "back") {
+                boardPending.current = false;
+                clearBoardTimer();
+                // Same public call as the HUD's Board button (the game itself is untouched).
+                boardTimer.current = window.setTimeout(() => {
+                    boardTimer.current = undefined;
+                    worldRef.current?.boardShip();
+                }, prefersReducedMotion() ? 0 : BOARD_DELAY_MS);
+            }
         },
-        [loadFace, showToast],
+        [clearBoardTimer],
     );
-
-    // -------------------------------------------------------------------------
-    // Gizmo lit faces → update main scene lights
-    // -------------------------------------------------------------------------
-    const handleLitFaces = useCallback((lit: Set<GizmoFace>) => {
-        const engine = engineRef.current;
-        if (!engine) return;
-        (
-            ["top", "bottom", "front", "back", "left", "right"] as GizmoFace[]
-        ).forEach((face) => {
-            engine.setFaceLit(face, lit.has(face));
-        });
+    const onCubeFace = useCallback((f: FaceId) => setCubeFace(f), []);
+    const gameRef = useRef(game);
+    gameRef.current = game;
+    const onJumpFail = useCallback(() => {
+        if (!gameRef.current) showToast(tRef.current.ui.cantReach);
+    }, [showToast]);
+    const goToFace = useCallback((f: FaceId) => {
+        worldRef.current?.rotateToFace(f);
+        setFace(f);
     }, []);
 
+    // ── View mode ───────────────────────────────────────────────────────────
+    /** Leaving the cube: the engine unmounts (GPU freed), so every cube-only state resets. */
+    const resetCubeState = useCallback(() => {
+        setShip("none");
+        setGame(null);
+        setLaunching(false);
+        setLoadFailed(false);
+        setHint(false);
+        setCubeReady(false);
+        setCubeFace(START.face);
+        clearBoardTimer();
+        boardPending.current = false;
+        pendingCube.current = null;
+        turnTarget.current = null;
+    }, [clearBoardTimer]);
+
+    const { setMode, forceCards } = view;
+    /**
+     * The face the visitor is on in the cube: the engine's reported face once it has drawn and turned,
+     * else the face it was about to turn to (a cube left while loading or during its opening turn, or
+     * failing before its first frame).
+     */
+    const cubeTarget = () => pendingCube.current?.face ?? turnTarget.current ?? faceRef.current;
+    const switchMode = useCallback(
+        (m: ViewMode, opts?: { face?: FaceId; board?: boolean }) => {
+            if (m === modeRef.current) return;
+            if (m === "cards") {
+                const target = cubeTarget(); // the viewed face: the back face lands on the Game section
+                setSection(target);
+                resetCubeState();
+                setMode(m);
+                setAnnounce(tRef.current.cards.nowCards);
+                focusSectionTabIfLost(target); // e.g. the loader's "Back to cards"
+                return;
+            }
+            if (!setMode(m)) {
+                // No WebGL: cards are forced; the switch disappears and the card view's notice (a status
+                // region) says why, so no second announcement.
+                setAnnounce("");
+                focusSectionTabIfLost(sectionRef.current);
+                return;
+            }
+            pendingCube.current = { face: opts?.face ?? sectionRef.current, board: !!opts?.board };
+            focusCubeOnReady.current = !!opts?.board; // Play unmounts with the card view
+            setCubeReady(false);
+            setCubeError(false);
+            setFace(START.face);
+            setAnnounce(tRef.current.cards.nowCube);
+        },
+        [resetCubeState, setMode],
+    );
+    const onFatal = useCallback(
+        (error: unknown) => {
+            console.warn("[cube-world] falling back to the card view:", error);
+            const target = cubeTarget();
+            setSection(target);
+            resetCubeState();
+            forceCards();
+            focusSectionTabIfLost(target);
+        },
+        [resetCubeState, forceCards],
+    );
+
+    // ── Spaceship ───────────────────────────────────────────────────────────
+    const onShip = useCallback((phase: ShipPhase) => setShip(phase), []);
+    const boardShip = useCallback(() => worldRef.current?.boardShip(), []);
+    const exitShip = useCallback(() => {
+        worldRef.current?.exitShip();
+        worldRef.current?.focus();
+    }, []);
+    /**
+     * Launch: wait for the game chunk ("Preparing launch…"), then "boarded" -> "away" in the engine and
+     * mount the game, which takes over the canvas (take-off, arena, landing). On a load failure the
+     * ship stays boarded and Launch retries. When the ship has landed the game unmounts (onGameDone)
+     * and the cube is aboard again, with Launch / Exit available.
+     */
+    const launchGame = useCallback(async () => {
+        if (gameRef.current || launching) return;
+        setLaunching(true);
+        setLoadFailed(false);
+        try {
+            await loadGame();
+        } catch (err) {
+            console.warn("[ship] the game chunk failed to load", err);
+            setLaunching(false);
+            setLoadFailed(true);
+            return;
+        }
+        setLaunching(false);
+        const w = worldRef.current;
+        if (!w || !w.launchShip()) return;
+        setChat({ open: false, sheet: false }); // the launcher unmounts during the game
+        setHint(false);
+        setGame({ bridge: w.getGameBridge(), debug: debugParams().game });
+    }, [launching]);
+    const launchRef = useRef(launchGame);
+    launchRef.current = launchGame;
+    const onGameDone = useCallback(() => {
+        setGame(null);
+        requestAnimationFrame(() => worldRef.current?.focus());
+    }, []);
+
+    // Prefetch the game once aboard (fire and forget; Launch awaits the same promise).
+    useEffect(() => {
+        if (ship === "boarded") loadGame().catch(() => {});
+        if (ship !== "boarded") setLoadFailed(false);
+    }, [ship]);
+
+    // Escape while aboard = Exit, unless a panel or the assistant owns Escape.
+    const aboard = ship === "boarding" || ship === "boarded";
+    useEffect(() => {
+        if (!aboard || panel || chat.open || game) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key !== "Escape" || e.defaultPrevented) return;
+            e.preventDefault();
+            exitShip();
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [aboard, panel, chat.open, game, exitShip]);
+
+    const openResume = () => openPanel(t.ui.quickResume, "/quick-resume");
+    // Hint/toast lane: clear of the FaceHud (bottom-left, 304 px wide on desktop) and the zoom column (right);
+    // on phones it sits under the top bar (the HUD owns the bottom edge, pinch replaces the zoom buttons),
+    // leaving the right edge to the assistant launcher (44 px + gaps).
+    const hintLane: CSSProperties = narrow
+        ? { left: "calc(60px + env(safe-area-inset-left, 0px))", right: "calc(60px + env(safe-area-inset-right, 0px))", top: "calc(70px + env(safe-area-inset-top, 0px))" }
+        : { left: 336, right: 68, bottom: 24 };
+    // Ship controls take the hint lane's slot; the hint / toast moves out of their way.
+    const inGame = !!game;
+    const showShipControls = cube && ship === "boarded" && !inGame;
+    const toastLane: CSSProperties = !showShipControls
+        ? hintLane
+        : narrow
+          ? { ...hintLane, top: "calc(126px + env(safe-area-inset-top, 0px))" }
+          : { ...hintLane, bottom: 84 };
+    // The cube's HUD waits for the first frame (the loader covers the stage until then).
+    const cubeUi = cube && cubeReady && !inGame;
+
+    // While the panel is open, the world UI behind it is inert (no focus, no clicks, hidden from AT).
+    const backgroundRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const el = backgroundRef.current;
+        if (!el) return;
+        if (panel) el.setAttribute("inert", "");
+        else el.removeAttribute("inert");
+    }, [panel]);
+
+    // While the assistant's modal sheet is open, the cube UI under it is inert too (the assistant
+    // stays outside this wrapper, so it keeps working).
+    const worldUiRef = useRef<HTMLDivElement>(null);
+    const chatModal = chat.open && chat.sheet;
+    useEffect(() => {
+        const el = worldUiRef.current;
+        if (!el) return;
+        if (chatModal) el.setAttribute("inert", "");
+        else el.removeAttribute("inert");
+    }, [chatModal]);
+
     return (
-        <main className="scene-root">
-            <ThreeEngine
-                onReady={handleReady}
-                onGroundClick={handleGroundClick}
-                onMeshClick={handleMeshClick}
+        <main className="scene-root" style={{ background: "#060612" }}>
+            <h1 style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", margin: -1 }}>
+                Matys Grangaud · portfolio
+            </h1>
 
-                cameraBounds={25}
-                style={{ width: "100%", height: "100%" }}
-            />
+            {/* display: contents keeps the absolutely positioned children relative to <main>. */}
+            <div ref={backgroundRef} style={{ display: "contents" }}>
+            <div ref={worldUiRef} style={{ display: "contents" }}>
+            {cube && World && (
+                <World
+                    ref={worldRef}
+                    lang={lang}
+                    paused={!!panel}
+                    onReady={onReady}
+                    onPadEnter={openPad}
+                    onViewFace={onViewFace}
+                    onFaceChange={onCubeFace}
+                    onJumpFail={onJumpFail}
+                    onFatal={onFatal}
+                    onShip={onShip}
+                />
+            )}
+            {cube && (
+                <CubeLoading
+                    done={cubeReady}
+                    error={cubeError}
+                    onRetry={() => {
+                        focusCubeOnReady.current = true; // the retry button unmounts
+                        setLoadAttempt((n) => n + 1);
+                    }}
+                    onCards={() => switchMode("cards")}
+                />
+            )}
 
-            <OrientationGizmo
-                ref={gizmoRef}
-                onFaceClick={handleFaceClick}
-                onLitFacesChange={handleLitFaces}
-                labels={t.faces}
-                size={gizmoSize}
-            />
-
-            {/* Face shortcut buttons — beside the gizmo */}
-            <div style={{
-                position: "absolute",
-                top: narrow ? "calc(16px + env(safe-area-inset-top, 0px))" : 16,
-                left: narrow
-                    ? `calc(${16 + gizmoSize + 8}px + env(safe-area-inset-left, 0px))`
-                    : 16 + gizmoSize + 10,
-                right: narrow ? "calc(8px + env(safe-area-inset-right, 0px))" : undefined,
-                display: narrow ? "flex" : "grid",
-                gridTemplateColumns: narrow ? undefined : "1fr 1fr",
-                flexWrap: narrow ? "nowrap" : undefined,
-                alignItems: narrow ? "center" : undefined,
-                gap: 5,
-                overflowX: narrow ? "auto" : undefined,
-                overflowY: narrow ? "hidden" : undefined,
-                maxHeight: narrow ? gizmoSize : undefined,
-                zIndex: 10,
-                background: "rgba(8,8,20,0.60)",
-                backdropFilter: "blur(6px)",
-                borderRadius: 8,
-                padding: 6,
-                border: "1px solid rgba(68,136,255,0.15)",
-            }}>
-                {([
-                    ["front",  "#ff6347", "255,99,71"  ], ["back",   "#ba55d3", "186,85,211" ],
-                    ["left",   "#3cb371", "60,179,113" ], ["right",  "#6495ed", "100,149,237"],
-                    ["bottom", "#4a7a7a", "74,122,122" ], ["top",    "#ffd700", "255,215,0"  ],
-                ] as [GizmoFace, string, string][]).map(([face, color, rgb]) => (
-                    <button
-                        key={face}
-                        onPointerDown={e => e.stopPropagation()}
-                        onClick={() => { gizmoRef.current?.rotateTo(face); handleFaceClick(face); }}
-                        style={{
-                            background: `rgba(${rgb},0.20)`,
-                            border: `1px solid rgba(${rgb},0.55)`,
-                            color,
-                            fontSize: 10,
-                            fontFamily: "sans-serif",
-                            fontWeight: 700,
-                            letterSpacing: 0.5,
-                            textTransform: "uppercase" as const,
-                            padding: narrow ? "10px 12px" : "5px 8px",
-                            borderRadius: 5,
-                            cursor: "pointer",
-                            whiteSpace: "nowrap" as const,
-                            flexShrink: narrow ? 0 : undefined,
-                        }}
-                    >
-                        {t.faces[face]}
-                    </button>
-                ))}
+            {/* Right after the canvas in tab order: Tab from the cube reaches Launch first. */}
+            {showShipControls && (
+                <ShipControls
+                    narrow={narrow}
+                    onLaunch={() => void launchGame()}
+                    onExit={exitShip}
+                    style={hintLane}
+                    busy={launching}
+                    error={loadFailed}
+                />
+            )}
+            <div role="status" style={srOnly}>
+                {!cube || inGame ? "" : ship === "boarded" ? (launching ? t.game.loading : loadFailed ? t.game.loadError : t.ui.shipAboardSr) : ship === "boarding" ? t.ui.shipBoarding : ""}
+            </div>
+            <div role="status" style={srOnly}>
+                {announce}
             </div>
 
-            {narrow && (
+            {/* Crawlable copy of every page link (screen readers skip it in card mode: the cards are the same links). */}
+            <FaceList ariaHidden={!cube} />
+
+            {!inGame && (
+                <TopBar
+                    narrow={narrow}
+                    onResume={openResume}
+                    onInfo={() => openPanel(t.ui.aboutSite, "/info")}
+                    mode={view.mode}
+                    onMode={switchMode}
+                    hideSwitch={view.forced}
+                    onCubeIntent={prefetchWorld}
+                />
+            )}
+
+            {/* After the top bar in the DOM, so the tab order follows the visual order (bar, tabs, cards). */}
+            {!cube && (
+                <CardMode
+                    narrow={narrow}
+                    section={section}
+                    onSection={setSection}
+                    onOpen={openPanel}
+                    onPlay={() => switchMode("cube", { face: "back", board: true })}
+                    notice={view.forced ? t.cards.cubeUnavailable : undefined}
+                />
+            )}
+
+            {cubeUi && <FaceHud face={face} cubeFace={cubeFace} narrow={narrow} onPad={openPad} onFace={goToFace} ship={ship} onBoard={boardShip} />}
+
+            {cubeUi && !narrow && (
                 <div
+                    onPointerDown={stop}
                     style={{
                         position: "absolute",
-                        top: `calc(${16 + gizmoSize + 8}px + env(safe-area-inset-top, 0px))`,
-                        left: "calc(8px + env(safe-area-inset-left, 0px))",
-                        right: "calc(8px + env(safe-area-inset-right, 0px))",
                         zIndex: 10,
+                        right: 16,
+                        bottom: 16,
+                        // Under the desktop drawer while it is open.
+                        visibility: chat.open ? "hidden" : undefined,
                         display: "flex",
-                        flexWrap: "wrap",
-                        alignItems: "center",
-                        gap: 8,
-                        background: "rgba(8,8,20,0.60)",
-                        backdropFilter: "blur(6px)",
-                        borderRadius: 10,
-                        padding: "6px 8px",
-                        border: "1px solid rgba(68,136,255,0.15)",
+                        flexDirection: "column",
+                        gap: 6,
                     }}
                 >
-                    <button
-                        onPointerDown={e => e.stopPropagation()}
-                        onClick={() => setPanel({ label: t.ui.quickResume, path: "/quick-resume" })}
+                    <button type="button" aria-label="Zoom in" style={zoomBtn(narrow)} onClick={() => worldRef.current?.zoomBy(1 / 1.15)}>
+                        +
+                    </button>
+                    <button type="button" aria-label="Zoom out" style={zoomBtn(narrow)} onClick={() => worldRef.current?.zoomBy(1.15)}>
+                        −
+                    </button>
+                </div>
+            )}
+
+            {(hint || toast) && cube && !inGame && (
+                <div
+                    style={{
+                        ...toastLane,
+                        position: "absolute",
+                        zIndex: 20,
+                        display: "flex",
+                        justifyContent: "center",
+                        // Never steals clicks from the HUD / zoom buttons; the hint times out on its own.
+                        pointerEvents: "none",
+                    }}
+                >
+                    <div
+                        role="status"
                         style={{
-                            background: "none",
-                            border: "none",
-                            padding: 0,
-                            color: "#fff",
-                            fontSize: 16,
-                            fontWeight: 700,
-                            fontFamily: "sans-serif",
-                            letterSpacing: 0.4,
-                            cursor: "pointer",
+                            ...glassPanel,
+                            maxWidth: "100%",
+                            boxSizing: "border-box",
+                            textAlign: "center",
+                            color: "#e8eeff",
+                            padding: "9px 18px",
+                            fontSize: 13,
+                            border: "1px solid rgba(59,130,246,0.45)",
+                            boxShadow: "0 0 22px rgba(59,130,246,0.35)",
                         }}
                     >
-                        Matys Grangaud
-                    </button>
-                    <button
-                        onPointerDown={e => e.stopPropagation()}
-                        onClick={() => setPanel({ label: t.ui.quickResume, path: "/quick-resume" })}
-                        style={{
-                            background: "rgba(68,136,255,0.15)",
-                            border: "1px solid rgba(68,136,255,0.35)",
-                            color: "#6aafff",
-                            fontSize: 11,
-                            fontFamily: "sans-serif",
-                            fontWeight: 600,
-                            letterSpacing: 0.4,
-                            textTransform: "uppercase",
-                            padding: "8px 10px",
-                            borderRadius: 6,
-                            cursor: "pointer",
-                        }}
-                    >
-                        {t.ui.quickResume}
-                    </button>
-                    <div style={{ marginLeft: "auto", display: "flex", gap: 8 }}>
-                        <LangButton menuSide="right" />
-                        <InfoButton onOpen={() => setPanel({ label: "Info", path: "/info" })} />
+                        {toast ?? (isCoarsePointer() ? t.ui.hintWorldTouch : t.ui.hintWorld)}
+                        {/* Phones: the Cube / Cards switch is an unlabelled icon in the bar, so say where it is. */}
+                        {!toast && narrow && (
+                            <span style={{ display: "block", marginTop: 4, color: "#c9d3ee" }}>
+                                {t.cards.switchCue.split("{icon}").map((part, i) => (
+                                    <span key={i}>
+                                        {i > 0 && (
+                                            <span style={{ display: "inline-flex", verticalAlign: "-3px", margin: "0 2px", color: tokens.accentSoft }}>
+                                                <CardsIcon size={15} />
+                                                <span style={srOnly}>{t.cards.modeCards}</span>
+                                            </span>
+                                        )}
+                                        {part}
+                                    </span>
+                                ))}
+                            </span>
+                        )}
                     </div>
                 </div>
             )}
 
-            {/* Name — top right */}
-            {!narrow && <div
-                onPointerDown={e => e.stopPropagation()}
-                onClick={() => setPanel({ label: t.ui.quickResume, path: "/quick-resume" })}
-                style={{
-                    position: "fixed",
-                    top: 20,
-                    right: 24,
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "flex-end",
-                    pointerEvents: "auto",
-                    userSelect: "none",
-                    zIndex: 5,
-                    background: "rgba(8,8,20,0.60)",
-                    backdropFilter: "blur(6px)",
-                    borderRadius: 10,
-                    padding: "10px 14px",
-                    border: "1px solid rgba(68,136,255,0.15)",
-                    cursor: "pointer",
-                }}
-            >
-                <span
-                    style={{
-                        color: "#ffffff",
-                        fontSize: 28,
-                        fontWeight: 700,
-                        fontFamily: "sans-serif",
-                        letterSpacing: 2,
-                    }}
-                >
-                    Matys Grangaud
-                </span>
-                <span
-                    style={{
-                        color: "rgba(255,255,255,0.5)",
-                        fontSize: 11,
-                        fontWeight: 400,
-                        fontFamily: "sans-serif",
-                        letterSpacing: 3,
-                        textTransform: "uppercase",
-                        marginTop: 2,
-                    }}
-                >
-                    portfolio
-                </span>
-                <button
-                    onPointerDown={e => e.stopPropagation()}
-                    onClick={() => setPanel({ label: t.ui.quickResume, path: "/quick-resume" })}
-                    style={{
-                        pointerEvents: "auto",
-                        marginTop: 8,
-                        background: "rgba(68,136,255,0.15)",
-                        border: "1px solid rgba(68,136,255,0.35)",
-                        color: "#6aafff",
-                        fontSize: 11,
-                        fontFamily: "sans-serif",
-                        fontWeight: 600,
-                        letterSpacing: 1,
-                        textTransform: "uppercase",
-                        padding: "5px 12px",
-                        borderRadius: 6,
-                        cursor: "pointer",
-                    }}
-                >
-                    {t.ui.quickResume}
-                </button>
-            </div>}
-
-            {/* Buttons below the gizmo */}
-            {!narrow && <div
-                style={{
-                    position: "absolute",
-                    top: 16 + gizmoSize + 8,
-                    left: 16,
-                    display: "flex",
-                    gap: 8,
-                    zIndex: 5,
-                }}
-            >
-                <LangButton />
-                <InfoButton
-                    onOpen={() => setPanel({ label: "Info", path: "/info" })}
-                />
-            </div>}
-
-            <div
-                style={{
-                    position: "fixed",
-                    bottom: narrow ? "calc(12px + env(safe-area-inset-bottom, 0px))" : 16,
-                    left: narrow ? "calc(12px + env(safe-area-inset-left, 0px))" : 16,
-                    right: narrow ? "calc(68px + env(safe-area-inset-right, 0px))" : undefined,
-                    color: "#888",
-                    fontSize: 12,
-                    pointerEvents: "none",
-                    userSelect: "none",
-                    fontFamily: "sans-serif",
-                    lineHeight: 1.8,
-                    zIndex: 5,
-                    whiteSpace: narrow ? "nowrap" : undefined,
-                    overflow: narrow ? "hidden" : undefined,
-                    textOverflow: narrow ? "ellipsis" : undefined,
-                }}
-            >
-                {activeFace === "back" ? t.ui.hintGame : t.ui.hintExplore}
             </div>
 
-            {faceOverlay && (
-                <div
-                    style={{
-                        position: "fixed",
-                        inset: 0,
-                        zIndex: 2,
-                        pointerEvents: "none",
-                        clipPath: faceOverlay.clipPath,
-                        transition: faceOverlay.transition,
-                        backgroundImage: [
-                            "linear-gradient(rgba(67,97,238,0.06) 1px, transparent 1px)",
-                            "linear-gradient(90deg, rgba(67,97,238,0.06) 1px, transparent 1px)",
-                            "radial-gradient(ellipse at center, #0e0630 0%, #06061a 70%)",
-                        ].join(", "),
-                        backgroundSize: "40px 40px, 40px 40px, 100% 100%",
-                        filter: "drop-shadow(0 0 18px rgba(67,97,238,0.9)) drop-shadow(0 0 6px rgba(150,180,255,0.6))",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                    }}
-                >
-                    <span
-                        style={{
-                            color: "#8ba8ff",
-                            fontSize: narrow ? 18 : 26,
-                            letterSpacing: narrow ? 2 : 6,
-                            fontFamily: "sans-serif",
-                            fontWeight: 700,
-                            textTransform: "uppercase",
-                            textShadow:
-                                "0 0 20px rgba(100,140,255,0.95), 0 0 50px rgba(67,97,238,0.6)",
-                        }}
-                    >
-                        {faceOverlay.label}
-                    </span>
-                </div>
+            {/* AI guide: inside the panel's inert wrapper, so a page opened from a citation sits on top of it. */}
+            {!inGame && (
+                <ChatLauncher narrow={narrow} onCite={openPanel} panelOpen={!!panel} onOpenChange={setChat} placement={cube ? "cube" : "cards"} />
             )}
-
-            {activeFace === "back" && (
-                <GameHUD
-                    hp={game.gameHp}
-                    score={game.gameScore}
-                    bestScore={game.bestScore}
-                    gameOver={game.gameOver}
-                    cardChoice={game.cardChoice}
-                    turretHp={game.turretHp}
-                    activeBuff={game.activeBuff}
-                    onRestart={() => game.setGameOver(false)}
-                    onCardPick={game.pickCard}
-                />
-            )}
-
-            {panel && (
-                <EmbeddedPanel
-                    label={panel.label}
-                    path={panel.path}
-                    onClose={() => setPanel(null)}
-                />
-            )}
-
-            {/* Zoom buttons — bottom right */}
-            <div style={{
-                position: "fixed",
-                bottom: narrow ? "calc(12px + env(safe-area-inset-bottom, 0px))" : 16,
-                right: narrow ? "calc(12px + env(safe-area-inset-right, 0px))" : 16,
-                display: "flex", flexDirection: "column", gap: 6, zIndex: 5,
-            }}>
-                {([["＋", -8], ["－", 8]] as [string, number][]).map(([label, delta]) => (
-                    <button
-                        key={label}
-                        onPointerDown={e => e.stopPropagation()}
-                        onClick={() => engineRef.current?.zoom(delta)}
-                        style={{
-                            width: narrow ? 44 : 36, height: narrow ? 44 : 36, borderRadius: 8,
-                            background: "rgba(20,20,50,0.85)",
-                            border: "1px solid rgba(255,255,255,0.12)",
-                            color: "#ccc", fontSize: 20, cursor: "pointer",
-                            display: "flex", alignItems: "center", justifyContent: "center",
-                            boxShadow: "0 2px 8px rgba(0,0,0,0.4)",
-                        }}
-                    >
-                        {label}
-                    </button>
-                ))}
             </div>
 
-            {showSplash && <SplashScreen onEnter={() => setShowSplash(false)} />}
-
-            {toast && (
-                <div
-                    style={{
-                        position: "fixed",
-                        bottom: narrow ? "calc(68px + env(safe-area-inset-bottom, 0px))" : 48,
-                        left: "50%",
-                        transform: "translateX(-50%)",
-                        maxWidth: narrow ? "calc(100% - 32px)" : undefined,
-                        textAlign: narrow ? "center" : undefined,
-                        background: "rgba(20,20,50,0.9)",
-                        color: "#fff",
-                        padding: "8px 20px",
-                        borderRadius: 6,
-                        fontSize: 13,
-                        fontFamily: "sans-serif",
-                        boxShadow: "0 2px 10px rgba(0,0,0,0.5)",
-                        pointerEvents: "none",
-                        zIndex: 20,
-                    }}
-                >
-                    {toast}
-                </div>
+            {game && cube && (
+                <Suspense fallback={null}>
+                    <SpaceGame bridge={game.bridge} debug={game.debug} onDone={onGameDone} />
+                </Suspense>
             )}
+
+            {panel && <EmbeddedPanel label={panel.label} path={panel.path} onClose={closePanel} />}
         </main>
     );
 }

@@ -10,9 +10,10 @@ global.localStorage   = { getItem: () => null, setItem: () => {}, removeItem: ()
 global.sessionStorage = global.localStorage;
 
 const ROUTES = [
+    "/welcome",
     "/quick-resume",
     "/about", "/skills", "/soft-skills", "/contact",
-    "/ai-views", "/hobbies", "/sports", "/reading",
+    "/ai-views", "/hobbies", "/reading",
     "/projects/nlu", "/projects/cybersec",
     "/projects/portfolio", "/projects/game-3d",
     "/projects/dominion", "/projects/eco-app",
