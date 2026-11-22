@@ -69,17 +69,66 @@ function copyPublicExceptIndex() {
     };
 }
 
-export default defineConfig(({ mode }) => {
+// Dev only: serves the self-hosted AI assistant model files (fetched by scripts/fetch-llm.mjs into
+// ../llm-models, outside git and outside the Docker build context) under /llm/, like nginx does in
+// production. A missing file is a real 404: web-llm would otherwise cache the SPA's index.html.
+function serveLlmModels(dir: string) {
+    const types: Record<string, string> = {
+        ".wasm": "application/wasm",
+        ".json": "application/json",
+        ".bin": "application/octet-stream",
+    };
+    return {
+        name: "serve-llm-models",
+        apply: "serve" as const,
+        configureServer(server: { middlewares: { use: (fn: (req: any, res: any, next: () => void) => void) => void } }) {
+            const root = path.resolve(dir);
+            server.middlewares.use((req, res, next) => {
+                const url: string = req.url ?? "";
+                if (!url.startsWith("/llm/")) return next();
+                const rel = decodeURIComponent(url.slice("/llm/".length).split("?")[0]);
+                const file = path.resolve(root, rel);
+                if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+                    res.statusCode = 404;
+                    res.end("Not found");
+                    return;
+                }
+                res.setHeader("Content-Type", types[path.extname(file)] ?? "application/octet-stream");
+                res.setHeader("Content-Length", fs.statSync(file).size);
+                res.setHeader("Cache-Control", "no-cache");
+                if (req.method === "HEAD") return res.end();
+                fs.createReadStream(file).pipe(res);
+            });
+        },
+    };
+}
+
+export default defineConfig(({ mode, isSsrBuild }) => {
     const env = loadEnv(mode, process.cwd(), "");
     const siteUrl = env.VITE_SITE_URL ?? "https://matys.grangaud.tech";
     return {
-        plugins: [react(), copyPublicExceptIndex(), generateSeoFiles(siteUrl)],
+        plugins: [
+            react(),
+            copyPublicExceptIndex(),
+            generateSeoFiles(siteUrl),
+            serveLlmModels(env.LLM_MODELS_DIR ?? "../llm-models"),
+        ],
+        // The assistant's engine worker (src/assistant/engine/worker.ts) is emitted as an ES module
+        // (the default iife format cannot code-split).
+        worker: {
+            format: "es" as const,
+        },
         resolve: {
             alias: { src: path.resolve("src") },
         },
         build: {
             outDir: "dist",
             copyPublicDir: false,
+            // Split three.js into its own chunk so it stays out of the entry bundle.
+            // Not applied to the SSR build (deps are external there).
+            rollupOptions: isSsrBuild
+                ? undefined
+                : { output: { manualChunks: { three: ["three"] } } },
         },
         ssr: {
             noExternal: [],   // keep all deps external in SSR (avoids bundling Three.js)

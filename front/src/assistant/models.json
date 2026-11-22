@@ -1,0 +1,51 @@
+{
+    "$comment": "Pinned model artifacts of the AI assistant. Single source of truth for src/assistant/config.ts (browser) and scripts/fetch-llm.mjs (download). Weights: huggingface.co/mlc-ai/<id> at commit <sha>. Libraries: github.com/mlc-ai/binary-mlc-llm-libs at libsRepoCommit, web-llm-models/<webllmLibVersion>/base/. Matches @mlc-ai/web-llm 0.2.89 (modelVersion v0_2_87).",
+    "webllmLibVersion": "v0_2_87",
+    "libsRepoCommit": "146ed9cd4b4062e967b017fd2291f7106b50599f",
+    "models": [
+        {
+            "id": "Qwen2.5-1.5B-Instruct-q4f16_1-MLC",
+            "size": "1.5B",
+            "f16": true,
+            "sha": "9bd564b064631febf14deadcac492efb761d60c3",
+            "lib": "Qwen2-1.5B-Instruct-q4f16_1_cs1k-webgpu.wasm",
+            "libSri": "sha256-FV73NZyFn31kb0xa3FSNd5R12j4xlnAcep1LgoJ1Wag=",
+            "libBytes": 6225379,
+            "weightsBytes": 875705761,
+            "vramMB": 1630
+        },
+        {
+            "id": "Qwen2.5-1.5B-Instruct-q4f32_1-MLC",
+            "size": "1.5B",
+            "f16": false,
+            "sha": "a822ee410075710c9673005eafa017b90136b85d",
+            "lib": "Qwen2-1.5B-Instruct-q4f32_1_cs1k-webgpu.wasm",
+            "libSri": "sha256-jo5he7dldXq4ZVVwVGlnmIDpY22xDCGY0mqg89HujpA=",
+            "libBytes": 6103791,
+            "weightsBytes": 875705761,
+            "vramMB": 1889
+        },
+        {
+            "id": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
+            "size": "0.5B",
+            "f16": true,
+            "sha": "32ff081fe7e4dfe4ffb167b94c66fdf11e02b8ad",
+            "lib": "Qwen2-0.5B-Instruct-q4f16_1_cs1k-webgpu.wasm",
+            "libSri": "sha256-KiA6qSgARP1LbSecLIvz7xHp5FBDW5c+9JTl1GHk8t0=",
+            "libBytes": 5742843,
+            "weightsBytes": 285132405,
+            "vramMB": 945
+        },
+        {
+            "id": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC",
+            "size": "0.5B",
+            "f16": false,
+            "sha": "8e6ec5f417c7d0e1414703ef619b8a24686e3ab0",
+            "lib": "Qwen2-0.5B-Instruct-q4f32_1_cs1k-webgpu.wasm",
+            "libSri": "sha256-a6i4+Fvi6G98oWRU0Zm/yD5nLsAQ9PbiZSQMIlBfWCk=",
+            "libBytes": 5713183,
+            "weightsBytes": 285132405,
+            "vramMB": 1060
+        }
+    ]
+}

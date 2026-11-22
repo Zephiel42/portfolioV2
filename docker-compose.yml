@@ -72,6 +72,17 @@ services:
     front:
         build: ./front
         restart: always
+        volumes:
+            # AI assistant model files (fetch with: cd front && npm run fetch-llm), served at /llm/.
+            # Read-only bind mount: ~2.3 GB that stays out of git and out of the image.
+            # create_host_path: false, so Docker never creates a root-owned empty ./llm-models that
+            # fetch-llm (run as a normal user) could not write to: fetch before `docker compose up`.
+            - type: bind
+              source: ./llm-models
+              target: /usr/share/nginx/llm
+              read_only: true
+              bind:
+                  create_host_path: false
         healthcheck:
             test: ["CMD", "curl", "-f", "http://localhost:3000"]
             interval: 10s

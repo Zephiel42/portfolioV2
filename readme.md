@@ -1,6 +1,6 @@
 # Portfolio - Matys Grangaud
 
-Interactive 3D portfolio built around a navigable cube. Each face of the cube is a section of the portfolio; clicking an object on the scene opens the corresponding page.
+Interactive 3D portfolio built around a big cube you can rotate (hold and drag). A small, slightly jelly cube lives on it with real per-face gravity: click a spot to jump there, click the void to jump onto another face. Each face is a section of the portfolio; standing on a glowing pad opens the corresponding page. First-time visitors land on `/welcome`.
 
 **Stack:** React + Three.js · FastAPI · PostgreSQL · Nginx · Docker Compose
 
@@ -36,16 +36,20 @@ Networks:
 
 ## Cube faces
 
-| Face   | Content         |
-| ------ | --------------- |
-| Front  | Profile / About |
-| Left   | Experience      |
-| Top    | Education       |
-| Bottom | Skills          |
-| Right  | Projects        |
-| Back   | Mini Game       |
+| Face   | Section    | Theme / props                                  | Pads                                                        |
+| ------ | ---------- | ---------------------------------------------- | ----------------------------------------------------------- |
+| Front  | Profile    | house, mailbox, arcade, books, robot           | About, Contact, Hobbies & Sports, Reading, AI               |
+| Left   | Experience | office tower, glass pyramid, water tower       | VISC, Pyralis, SUEZ                                         |
+| Top    | Education  | school, mountain                               | Polytech, TOEIC                                             |
+| Bottom | Skills     | server rack, skill pyramid                     | Skills, Soft Skills                                         |
+| Right  | Projects   | construction site, crane, crates               | Eco App, 3D Game, Dominion C++, Cyber Audit, NLU, Portfolio |
+| Back   | Game       | empty arena, kept clear for a future game      | none                                                        |
 
-The scene also has a **Reading** object that opens a community book-recommendation page.
+The quick resume and "About this site" (`/info`) are buttons in the top bar, not pads. `/sports` redirects to `/hobbies`, which now covers both.
+
+Every face has a painted emblem and title (`front/src/world/render/FaceArtView.ts`). Its props are box and pyramid colliders dressed as themed objects (`front/src/world/render/PropsView.ts`): the little cube stands on the flat tops and slowly glides down the slopes. The layout is static, in `front/src/world/layout/worldLayout.ts`. The physics is custom TypeScript in `front/src/world/physics/` (`npm test` in `front/`). The old mini-game is parked on disk and no longer loaded.
+
+The **Reading** pad opens a community book-recommendation page.
 
 ---
 
@@ -104,6 +108,22 @@ Wipe the database volume too:
 docker compose down -v
 ```
 
+### 4. Optional: AI guide model files
+
+The cube page has an AI guide that runs in the visitor's browser (WebGPU). Its model files, about
+2.3 GB for all four variants, are served from `./llm-models`. That folder is gitignored and
+mounted read-only into the `front` container. Create it before `docker compose up`, either by running
+the fetch below or with `mkdir llm-models`. Docker will not create it, so that it never ends up owned
+by root. While it is empty, the guide says it is not installed yet. The public proxy limits `/llm/` to
+4 connections per IP and 20 MB/s after the first 50 MB.
+
+```bash
+cd front && npm run fetch-llm -- --dry-run   # list the files
+cd front && npm run fetch-llm                # download them into ../llm-models
+```
+
+Details: [front/src/assistant/README.md](front/src/assistant/README.md).
+
 ---
 
 ## API
@@ -112,7 +132,7 @@ All endpoints are under `/api/`. Reads are public. The two writes stay public be
 
 | Method | Path                         | Limits                                                                 |
 | ------ | ---------------------------- | ---------------------------------------------------------------------- |
-| GET    | `/api/objects?face=<face>`   | —                                                                      |
+| GET    | `/api/objects?face=<face>`   | Legacy: the current front no longer calls it (layout is static).       |
 | PATCH  | `/api/objects/{id}/position` | Movable objects only. `x`/`z` in ±25. 300 req/min/IP. Body ≤ 1 KB.   |
 | GET    | `/api/books`                 | Top 20. Titles and authors are returned as plain text.                |
 | POST   | `/api/books`                 | Title ≤ 100, author ≤ 80. 5 req/min and 40 req/hour per IP. 300 rows. |

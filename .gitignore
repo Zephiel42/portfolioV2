@@ -28,6 +28,9 @@ dist/
 .parcel-cache/
 *.local
 
+# ── AI assistant model files (~2.3 GB, fetched by front/scripts/fetch-llm.mjs) ─
+/llm-models/
+
 # ── Python / Backend ──────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]

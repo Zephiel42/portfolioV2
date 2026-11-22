@@ -1,0 +1,983 @@
+{
+ "profile": "Engineer, graduated from Polytech Paris-Saclay (Université Paris-Saclay) in 2026. Works across software engineering, security, AI and data.\n\nHe builds systems end to end (interactive frontends, containerised infrastructure, machine-learning pipelines and security auditing) and would rather have a working mental model of each domain than deep expertise in one and blind spots everywhere else. Looking for technically demanding environments where versatility is an asset.",
+ "pages": {
+  "/about": {
+   "en": "About",
+   "fr": "À propos"
+  },
+  "/skills": {
+   "en": "Skills",
+   "fr": "Compétences"
+  },
+  "/soft-skills": {
+   "en": "Soft Skills",
+   "fr": "Savoir-être"
+  },
+  "/ai-views": {
+   "en": "My Views on AI",
+   "fr": "Mon regard sur l'IA"
+  },
+  "/hobbies": {
+   "en": "Hobbies & Sports",
+   "fr": "Loisirs et sports"
+  },
+  "/projects/nlu": {
+   "en": "Multilingual NLU — Intent Detection & Slot Filling",
+   "fr": "NLU multilingue — détection d'intention et remplissage de slots"
+  },
+  "/projects/cybersec": {
+   "en": "Cybersecurity Audit Report — hacknet.htb",
+   "fr": "Rapport d'audit de cybersécurité — hacknet.htb"
+  },
+  "/projects/portfolio": {
+   "en": "This portfolio",
+   "fr": "Ce portfolio"
+  },
+  "/projects/game-3d": {
+   "en": "Real-time multiplayer",
+   "fr": "Jeu web 3D"
+  },
+  "/projects/dominion": {
+   "en": "Dominion — card game in C++",
+   "fr": "Dominion — jeu de cartes en C++"
+  },
+  "/projects/eco-app": {
+   "en": "Eco App",
+   "fr": "Éco App"
+  },
+  "/experience/suez": {
+   "en": "SUEZ Consulting",
+   "fr": "SUEZ Consulting"
+  },
+  "/experience/visc": {
+   "en": "Visualization Center C (VISC)",
+   "fr": "Visualization Center C (VISC)"
+  },
+  "/experience/pyralis": {
+   "en": "Pyralis",
+   "fr": "Pyralis"
+  },
+  "/education/polytech": {
+   "en": "Polytech Paris-Saclay",
+   "fr": "Polytech Paris-Saclay"
+  },
+  "/education/toeic": {
+   "en": "TOEIC",
+   "fr": "TOEIC"
+  },
+  "/info": {
+   "en": "About this portfolio",
+   "fr": "À propos de ce portfolio"
+  },
+  "/contact": {
+   "en": "Contact",
+   "fr": "Contact"
+  },
+  "/reading": {
+   "en": "Reading",
+   "fr": "Lectures"
+  },
+  "/quick-resume": {
+   "en": "Quick resume",
+   "fr": "Résumé rapide"
+  }
+ },
+ "chunks": [
+  {
+   "id": "/about#en-0",
+   "path": "/about",
+   "lang": "en",
+   "title": "About",
+   "heading": "",
+   "text": "Engineer · Developer\nPolytech Paris-Saclay · Graduated 2026\nI'm an engineer who graduated from Polytech Paris-Saclay in 2026, and I build systems end to end: interactive frontends, containerised infrastructure, machine learning pipelines and security auditing. What drives me is understanding how things actually work, whether it's a network protocol, a rendering engine or a data pipeline.\nI work across the stack and across domains because the boundaries between them interest me more than any single layer. Security, systems, web, AI: I'd rather have a working mental model of each than deep expertise in one and blind spots everywhere else.\nI'm looking for technically demanding environments where versatility is an asset and where there's room to go deep when it matters."
+  },
+  {
+   "id": "/about#en-1",
+   "path": "/about",
+   "lang": "en",
+   "title": "About",
+   "heading": "Interests",
+   "text": "Systems & security · AI / machine learning · 3D & rendering · Distributed systems\nLanguages: - French Native - English Bilingual · TOEIC 980 / 990 - Japanese A2 - German A2"
+  },
+  {
+   "id": "/about#fr-0",
+   "path": "/about",
+   "lang": "fr",
+   "title": "À propos",
+   "heading": "",
+   "text": "Ingénieur · Développeur\nPolytech Paris-Saclay · Diplômé en 2026\nIngénieur diplômé de Polytech Paris-Saclay en 2026, je construis des systèmes de bout en bout : frontends interactifs, infrastructure conteneurisée, pipelines de machine learning et audit de sécurité. Ce qui m'anime, c'est de comprendre comment les choses fonctionnent réellement, qu'il s'agisse d'un protocole réseau, d'un moteur de rendu ou d'un pipeline de données.\nJe travaille sur toute la pile et sur plusieurs domaines, parce que les frontières entre eux m'intéressent davantage qu'une couche prise isolément. Sécurité, systèmes, web, IA : je préfère avoir un modèle mental opérationnel de chacun plutôt qu'une expertise pointue dans un seul et des angles morts partout ailleurs.\nJe recherche des environnements techniquement exigeants, où la polyvalence est un atout et où l'on peut aller en profondeur quand c'est nécessaire."
+  },
+  {
+   "id": "/about#fr-1",
+   "path": "/about",
+   "lang": "fr",
+   "title": "À propos",
+   "heading": "Centres d'intérêt",
+   "text": "Systèmes et sécurité · IA / Machine learning · 3D et rendu · Systèmes distribués"
+  },
+  {
+   "id": "/about#fr-2",
+   "path": "/about",
+   "lang": "fr",
+   "title": "À propos",
+   "heading": "Langues",
+   "text": "- Français Natif\n- Anglais Bilingue · TOEIC 980 / 990\n- Japonais A2\n- Allemand A2"
+  },
+  {
+   "id": "/skills#en-0",
+   "path": "/skills",
+   "lang": "en",
+   "title": "Skills",
+   "heading": "",
+   "text": "Programming languages: Python · C · C++ · JavaScript · Java · Rust · SQL\nWeb & frontend: React · Angular · TypeScript · Three.js · HTML · CSS\nBackend & infrastructure: FastAPI · Node.js · PostgreSQL · MongoDB · Docker · Kubernetes · nginx\nAI & machine learning: PyTorch · XLM-RoBERTa · FastText · Transformers · GRU · NLU · Spark\nSecurity: Penetration testing · MITRE ATT&CK · Nmap · ffuf · SSTI / RCE · Kali Linux\nTools & office software: Git · VS Code · Power BI · Word · Excel · PowerPoint · Teams\nLanguages: - Français Native - English Bilingual · TOEIC 980 / 990 - 日本語 - Deutsch"
+  },
+  {
+   "id": "/skills#fr-0",
+   "path": "/skills",
+   "lang": "fr",
+   "title": "Compétences",
+   "heading": "",
+   "text": "Langages de programmation: Python · C · C++ · JavaScript · Java · Rust · SQL\nWeb et frontend: React · Angular · TypeScript · Three.js · HTML · CSS\nBackend et infrastructure: FastAPI · Node.js · PostgreSQL · MongoDB · Docker · Kubernetes · nginx\nIA et machine learning: PyTorch · XLM-RoBERTa · FastText · Transformers · GRU · NLU · Spark\nSécurité: Penetration testing · MITRE ATT&CK · Nmap · ffuf · SSTI / RCE · Kali Linux\nOutils et bureautique: Git · VS Code · Power BI · Word · Excel · PowerPoint · Teams\nLangues: - Français Natif - English Bilingue · TOEIC 980 / 990 - 日本語 - Deutsch"
+  },
+  {
+   "id": "/soft-skills#en-0",
+   "path": "/soft-skills",
+   "lang": "en",
+   "title": "Soft Skills",
+   "heading": "Problem solving",
+   "text": "I break a problem down before writing any code. I've found that taking the time to understand the constraints up front pays off more than jumping straight into implementation."
+  },
+  {
+   "id": "/soft-skills#en-1",
+   "path": "/soft-skills",
+   "lang": "en",
+   "title": "Soft Skills",
+   "heading": "Autonomy",
+   "text": "I work independently and manage my own pace on long projects. I stay on track without constant supervision, but I know when to ask for input."
+  },
+  {
+   "id": "/soft-skills#en-2",
+   "path": "/soft-skills",
+   "lang": "en",
+   "title": "Soft Skills",
+   "heading": "Teamwork",
+   "text": "Most of my academic projects were carried out in teams of 2 to 4. I've learned to split the work efficiently, share context clearly and integrate everyone's contributions without conflicts."
+  },
+  {
+   "id": "/soft-skills#en-3",
+   "path": "/soft-skills",
+   "lang": "en",
+   "title": "Soft Skills",
+   "heading": "Adaptability",
+   "text": "More than once, I've had to switch tools, languages and approaches mid-project. I adapt quickly to new constraints, whether they are technical, organisational or time-related."
+  },
+  {
+   "id": "/soft-skills#en-4",
+   "path": "/soft-skills",
+   "lang": "en",
+   "title": "Soft Skills",
+   "heading": "Critical thinking",
+   "text": "I question assumptions before accepting them, my own included. I try to separate what I know from what I think I know and what I'm only guessing, especially when making technical decisions."
+  },
+  {
+   "id": "/soft-skills#en-5",
+   "path": "/soft-skills",
+   "lang": "en",
+   "title": "Soft Skills",
+   "heading": "Learning agility",
+   "text": "I pick up new technologies quickly from documentation and working examples. I don't need a structured course: I learn by working through the problem in front of me."
+  },
+  {
+   "id": "/soft-skills#fr-0",
+   "path": "/soft-skills",
+   "lang": "fr",
+   "title": "Savoir-être",
+   "heading": "Résolution de problèmes",
+   "text": "Je décompose un problème avant d'écrire la moindre ligne de code. J'ai constaté que prendre le temps de comprendre les contraintes en amont est plus rentable que de se lancer directement dans l'implémentation."
+  },
+  {
+   "id": "/soft-skills#fr-1",
+   "path": "/soft-skills",
+   "lang": "fr",
+   "title": "Savoir-être",
+   "heading": "Autonomie",
+   "text": "Je travaille de façon indépendante et je gère mon propre rythme sur les projets longs. Je garde le cap sans suivi constant, mais je sais quand solliciter un avis."
+  },
+  {
+   "id": "/soft-skills#fr-2",
+   "path": "/soft-skills",
+   "lang": "fr",
+   "title": "Savoir-être",
+   "heading": "Travail en équipe",
+   "text": "La plupart de mes projets académiques ont été menés en équipes de 2 à 4 personnes. J'ai appris à répartir le travail efficacement, à partager le contexte clairement et à intégrer les contributions de chacun sans conflits."
+  },
+  {
+   "id": "/soft-skills#fr-3",
+   "path": "/soft-skills",
+   "lang": "fr",
+   "title": "Savoir-être",
+   "heading": "Adaptabilité",
+   "text": "Il m'est arrivé plusieurs fois de changer d'outils, de langages et d'approche en cours de projet. Je m'adapte vite aux nouvelles contraintes, qu'elles soient techniques, organisationnelles ou liées aux délais."
+  },
+  {
+   "id": "/soft-skills#fr-4",
+   "path": "/soft-skills",
+   "lang": "fr",
+   "title": "Savoir-être",
+   "heading": "Esprit critique",
+   "text": "Je remets en question les hypothèses avant de les accepter, y compris les miennes. J'essaie de distinguer ce que je sais, ce que je crois savoir et ce que je ne fais que supposer, surtout lors de décisions techniques."
+  },
+  {
+   "id": "/soft-skills#fr-5",
+   "path": "/soft-skills",
+   "lang": "fr",
+   "title": "Savoir-être",
+   "heading": "Apprentissage rapide",
+   "text": "J'assimile rapidement une nouvelle technologie à partir de la documentation et d'exemples fonctionnels. Je n'ai pas besoin d'une formation structurée : j'apprends en m'attaquant au problème à résoudre."
+  },
+  {
+   "id": "/ai-views#en-0",
+   "path": "/ai-views",
+   "lang": "en",
+   "title": "My Views on AI",
+   "heading": "Background",
+   "text": "I've worked with AI long enough to have opinions grounded in practice. I've built systems around it, integrated it into real workflows, and I use it in my day-to-day work, not just for experiments.\nI've tested a range of code assistants and generative models for images and 3D, enough to know where each one performs well and where it falls short. I don't rely on AI for everything, but it's a tool I know how to use and, more importantly, how to evaluate."
+  },
+  {
+   "id": "/ai-views#en-1",
+   "path": "/ai-views",
+   "lang": "en",
+   "title": "My Views on AI",
+   "heading": "Opinions",
+   "text": "AI is genuinely capable, and ignoring it in technical or creative work is a real disadvantage. The gap between people who use it well and those who don't is growing, and there is enough practical evidence to take that seriously.\nThat said, using it well requires understanding what it actually does. Models don't \"know\" things in any real sense; they retrieve and generate from statistical patterns. RAG makes this concrete: the model pulls in relevant context and generates its answer from it. Once you understand that mechanism, you write prompts differently and stop treating the output as ground truth."
+  },
+  {
+   "id": "/ai-views#en-2",
+   "path": "/ai-views",
+   "lang": "en",
+   "title": "My Views on AI",
+   "heading": "Opinions",
+   "text": "I saw this firsthand when a classmate submitted AI-generated code without reading it, and it contained a security vulnerability. The model wasn't the problem: the prompt was vague and there was no review step. The AI produced exactly what it was asked for. The mistake was using it as a substitute for understanding rather than a complement to it.\nThe environmental cost also deserves attention. Training large models is energy-intensive, and inference at scale adds up significantly. That isn't an argument against using AI, but it is an argument for using it deliberately: choosing the right model size for the task, avoiding unnecessary calls and preferring infrastructure that runs on cleaner energy. These are engineering trade-offs like any other."
+  },
+  {
+   "id": "/ai-views#en-3",
+   "path": "/ai-views",
+   "lang": "en",
+   "title": "My Views on AI",
+   "heading": "Opinions",
+   "text": "One issue doesn't get discussed enough: what happens to the information environment when generating content becomes almost free. Search results are already filling up with low-quality generated text, and it's getting harder to find work that someone actually wrote. Beyond that, the people whose work trained these models (writers, illustrators, musicians) now compete with output built on their own work, at a scale they can't match. These concerns aren't hypothetical; their effects are already measurable."
+  },
+  {
+   "id": "/ai-views#fr-0",
+   "path": "/ai-views",
+   "lang": "fr",
+   "title": "Mon regard sur l'IA",
+   "heading": "Contexte",
+   "text": "Je travaille avec l'IA depuis assez longtemps pour avoir un avis ancré dans la pratique. J'ai construit des systèmes autour de ces outils, je les ai intégrés à des flux de travail réels et je m'en sers au quotidien, pas seulement pour expérimenter.\nJ'ai testé plusieurs assistants de code et modèles génératifs d'images et de 3D, assez pour savoir où chacun excelle et où il atteint ses limites. Je ne m'appuie pas sur l'IA pour tout, mais c'est un outil que je sais utiliser et, surtout, évaluer."
+  },
+  {
+   "id": "/ai-views#fr-1",
+   "path": "/ai-views",
+   "lang": "fr",
+   "title": "Mon regard sur l'IA",
+   "heading": "Opinions",
+   "text": "L'IA est réellement performante, et l'ignorer dans un travail technique ou créatif est un vrai handicap. L'écart entre ceux qui l'utilisent bien et les autres se creuse, et les constats concrets sont assez nombreux pour qu'on le prenne au sérieux.\nCela dit, bien l'utiliser suppose de comprendre ce qu'elle fait réellement. Les modèles ne « savent » rien au sens propre : ils récupèrent et génèrent à partir de régularités statistiques. Le RAG rend cela concret : le modèle va chercher un contexte pertinent et génère sa réponse à partir de celui-ci. Une fois ce mécanisme compris, on formule ses requêtes autrement et on cesse de prendre le résultat pour une vérité."
+  },
+  {
+   "id": "/ai-views#fr-2",
+   "path": "/ai-views",
+   "lang": "fr",
+   "title": "Mon regard sur l'IA",
+   "heading": "Opinions",
+   "text": "Je l'ai constaté directement : un camarade a rendu du code généré par IA sans le relire, et ce code contenait une faille de sécurité. Le modèle n'était pas en cause : la consigne était vague et il n'y avait aucune relecture. L'IA a produit exactement ce qu'on lui demandait. L'erreur a été de s'en servir comme d'un substitut à la compréhension plutôt que comme d'un complément.\nLe coût environnemental mérite aussi d'être pris en compte. Entraîner de grands modèles consomme beaucoup d'énergie, et l'inférence à grande échelle finit par peser lourd. Ce n'est pas un argument contre l'IA, mais un argument pour l'utiliser de façon réfléchie : choisir une taille de modèle adaptée à la tâche, éviter les appels inutiles et privilégier une infrastructure alimentée par une énergie plus propre. Ce sont des arbitrages d'ingénierie comme les autres."
+  },
+  {
+   "id": "/ai-views#fr-3",
+   "path": "/ai-views",
+   "lang": "fr",
+   "title": "Mon regard sur l'IA",
+   "heading": "Opinions",
+   "text": "Un sujet trop peu abordé : ce que devient l'environnement informationnel quand produire du contenu ne coûte presque plus rien. Les résultats de recherche se remplissent déjà de textes générés de faible qualité, et il devient plus difficile de trouver un travail réellement écrit par quelqu'un. Par ailleurs, les personnes dont le travail a servi à entraîner ces modèles (écrivains, illustrateurs, musiciens) se retrouvent en concurrence avec des contenus construits sur leur propre travail, à une échelle qu'elles ne peuvent pas suivre. Ce ne sont pas des risques hypothétiques : leurs effets sont déjà mesurables."
+  },
+  {
+   "id": "/hobbies#en-0",
+   "path": "/hobbies",
+   "lang": "en",
+   "title": "Hobbies & Sports",
+   "heading": "Hobbies",
+   "text": "Profile · Hobbies & Sports\nReading\nFantasy is my main genre, and Robin Hobb's Farseer trilogy is a firm favourite. I also read other genres when a book catches my attention.\nVideo games\nI'm drawn to games that make me think or feel something. Outer Wilds is the best game I've played: a mystery about the end of the world that you solve by exploring and paying attention. I haven't found anything quite like it.\nChess\nI play on , mostly rapid games, and I'm currently rated around 1550. I enjoy the strategy more than the competition.\nCard games\nMagic: The Gathering (limited formats) and various other card games. I like the combinatorics and the moment a plan comes together."
+  },
+  {
+   "id": "/hobbies#en-1",
+   "path": "/hobbies",
+   "lang": "en",
+   "title": "Hobbies & Sports",
+   "heading": "Sports",
+   "text": "Tennis\nI've played since I was young, for fun rather than competition. Good rallies and varied points are more satisfying to me than winning on my opponent's errors.\nSwimming\nI swim regularly. It's one of the few activities where I'm completely cut off: no sound, no screen, just movement and rhythm. A good way to clear my head."
+  },
+  {
+   "id": "/hobbies#fr-0",
+   "path": "/hobbies",
+   "lang": "fr",
+   "title": "Loisirs et sports",
+   "heading": "Loisirs",
+   "text": "Profil · Loisirs et sports\nLecture\nLa fantasy est mon genre de prédilection, et la trilogie de l'Assassin royal de Robin Hobb reste ma préférée. Je lis aussi d'autres genres quand un livre attire mon attention.\nJeux vidéo\nJ'aime les jeux qui font réfléchir ou qui procurent une émotion. Outer Wilds est le meilleur jeu auquel j'aie joué : un mystère autour de la fin du monde, que l'on résout en explorant et en observant. Je n'ai rien trouvé de comparable.\nÉchecs\nJe joue sur , surtout en parties rapides, avec un classement actuel d'environ 1550. J'apprécie la stratégie plus que la compétition.\nJeux de cartes\nMagic: The Gathering (formats limités) et divers autres jeux de cartes. J'aime la combinatoire et le moment où un plan se met en place."
+  },
+  {
+   "id": "/hobbies#fr-1",
+   "path": "/hobbies",
+   "lang": "fr",
+   "title": "Loisirs et sports",
+   "heading": "Sports",
+   "text": "Tennis\nJe joue depuis tout jeune, pour le plaisir plutôt que pour la compétition. De beaux échanges et des points variés me satisfont davantage qu'une victoire sur les fautes de l'adversaire.\nNatation\nJe nage régulièrement. C'est l'une des rares activités où je suis complètement coupé du reste : pas de son, pas d'écran, juste le mouvement et le rythme. Idéal pour me vider la tête."
+  },
+  {
+   "id": "/projects/nlu#en-0",
+   "path": "/projects/nlu",
+   "lang": "en",
+   "title": "Multilingual NLU — Intent Detection & Slot Filling",
+   "heading": "",
+   "text": "NLP · Zero-shot · XLM-RoBERTa · FastText · GRU · Transformer · PyTorch · BIO tagging\nResearch project in Natural Language Understanding (NLU) : a zero-shot multilingual system that handles intent detection and slot filling jointly. It was trained on English only and evaluated on French, with no French training data at all. We compared three models; the best, a bidirectional GRU, reached a slot F1 of 0.88 and an intent F1 of 0.64."
+  },
+  {
+   "id": "/projects/nlu#en-1",
+   "path": "/projects/nlu",
+   "lang": "en",
+   "title": "Multilingual NLU — Intent Detection & Slot Filling",
+   "heading": "Problem",
+   "text": "Most NLU systems need a large annotated dataset for every language they support, which makes multilingual coverage expensive. Zero-shot transfer avoids this: the model is trained on one resource-rich language (English), then evaluated directly on another (French). The challenge is to learn representations that carry over from one language to the other, while still benefiting from solving the intent and slot tasks together."
+  },
+  {
+   "id": "/projects/nlu#en-2",
+   "path": "/projects/nlu",
+   "lang": "en",
+   "title": "Multilingual NLU — Intent Detection & Slot Filling",
+   "heading": "Data — MASSIVE NLU corpus",
+   "text": "Each language file holds more than 16,000 utterances. Each one comes with an intent label, an annotated version (Annot_utt, which carries the slot tags), a scenario and judgement metadata. We kept only the intent and Annot_utt fields for training."
+  },
+  {
+   "id": "/projects/nlu#en-3",
+   "path": "/projects/nlu",
+   "lang": "en",
+   "title": "Multilingual NLU — Intent Detection & Slot Filling",
+   "heading": "BIO alignment strategy",
+   "text": "Slot filling is framed as sequence labelling: each token is tagged B-slot (beginning), I-slot (inside) or O (outside). Multilingual transformer tokenisers (WordPiece / BPE) split words into sub-tokens, so word-level slot annotations have to be aligned with token-level inputs. Aligning on word boundaries breaks on sub-tokens such as \"9h30\" → [\"9\", \"##h\", \"30\"], so we aligned on character offsets in the original utterance instead. This keeps the alignment robust whatever the language or tokenisation scheme."
+  },
+  {
+   "id": "/projects/nlu#en-4",
+   "path": "/projects/nlu",
+   "lang": "en",
+   "title": "Multilingual NLU — Intent Detection & Slot Filling",
+   "heading": "Transformer + XLM-RoBERTa (BIO)",
+   "text": "A shared encoder (XLM-RoBERTa-base, pretrained on 100 languages) with two independent heads: intent from the CLS token, slots from the per-token representations. Both tasks are trained together with a joint cross-entropy loss. To respect the zero-shot setup, training used English data only. Our hardware limited us to a single epoch, and it shows in the results: 77% intent accuracy and a slot F1 of 0.34."
+  },
+  {
+   "id": "/projects/nlu#en-5",
+   "path": "/projects/nlu",
+   "lang": "en",
+   "title": "Multilingual NLU — Intent Detection & Slot Filling",
+   "heading": "Transformer + FastText",
+   "text": "A lighter approach: a small transformer (8.2M parameters, two attention heads) on top of FastText embeddings. We started with 250 dimensions and cut them to 100 to reduce overfitting, and used class weights to offset the heavy imbalance in slot labels (most tokens are simply O). Slot F1 reached 0.80, but intent F1 was only 0.23, far below the GRU's 0.64."
+  },
+  {
+   "id": "/projects/nlu#en-6",
+   "path": "/projects/nlu",
+   "lang": "en",
+   "title": "Multilingual NLU — Intent Detection & Slot Filling",
+   "heading": "GRU + FastText",
+   "text": "A bidirectional GRU (3.12M parameters, 100-dimensional FastText embeddings, dropout 0.1). Reading the sequence in both directions gives every token its full left and right context. Both heads share the same encoder: intent comes from the final hidden state, slots from the per-token hidden states. This turned out to be our best model, with an intent F1 of 0.64 and a slot F1 of 0.88."
+  },
+  {
+   "id": "/projects/nlu#en-7",
+   "path": "/projects/nlu",
+   "lang": "en",
+   "title": "Multilingual NLU — Intent Detection & Slot Filling",
+   "heading": "Results summary",
+   "text": "Model | Intent F1 | Slot F1 |\nTransformer + XLM-RoBERTa (1 epoch) | — | 0.34 | 77% intent accuracy · hardware-limited\nTransformer + FastText | 0.23 | 0.80 |\nGRU + FastText | 0.64 | 0.88 | Best overall\nPolytech Paris-Saclay · ET5 IIM · Team: Antonin Djouder-Fey, Matys Grangaud"
+  },
+  {
+   "id": "/projects/nlu#fr-0",
+   "path": "/projects/nlu",
+   "lang": "fr",
+   "title": "NLU multilingue — détection d'intention et remplissage de slots",
+   "heading": "",
+   "text": "TAL · Zero-shot · XLM-RoBERTa · FastText · GRU · Transformer · PyTorch · Étiquetage BIO\nProjet de recherche en compréhension du langage naturel (NLU) : un système multilingue zero-shot qui traite conjointement la détection d'intention et le remplissage de slots. Il a été entraîné uniquement sur l'anglais et évalué sur le français, sans aucune donnée d'entraînement en français. Nous avons comparé trois modèles ; le meilleur, un GRU bidirectionnel, a atteint un F1 de 0,88 sur les slots et de 0,64 sur l'intention."
+  },
+  {
+   "id": "/projects/nlu#fr-1",
+   "path": "/projects/nlu",
+   "lang": "fr",
+   "title": "NLU multilingue — détection d'intention et remplissage de slots",
+   "heading": "Problème",
+   "text": "La plupart des systèmes NLU demandent un grand jeu de données annotées pour chaque langue prise en charge, ce qui rend la couverture multilingue coûteuse. Le transfert zero-shot contourne ce problème : le modèle est entraîné sur une langue riche en ressources (l'anglais), puis évalué directement sur une autre (le français). Toute la difficulté est d'apprendre des représentations qui se transfèrent d'une langue à l'autre, tout en tirant parti de la résolution conjointe des tâches d'intention et de slots."
+  },
+  {
+   "id": "/projects/nlu#fr-2",
+   "path": "/projects/nlu",
+   "lang": "fr",
+   "title": "NLU multilingue — détection d'intention et remplissage de slots",
+   "heading": "Données — corpus MASSIVE NLU",
+   "text": "Chaque fichier de langue contient plus de 16 000 énoncés. Chacun comporte une étiquette d'intention, une version annotée (Annot_utt, qui porte les étiquettes de slots), un scénario et des métadonnées de jugement. Nous n'avons conservé que le champ d'intention et le champ Annot_utt pour l'entraînement."
+  },
+  {
+   "id": "/projects/nlu#fr-3",
+   "path": "/projects/nlu",
+   "lang": "fr",
+   "title": "NLU multilingue — détection d'intention et remplissage de slots",
+   "heading": "Stratégie d'alignement BIO",
+   "text": "Le remplissage de slots est traité comme un étiquetage de séquence : chaque token reçoit l'étiquette B-slot (début), I-slot (continuation) ou O (hors entité). Les tokeniseurs des transformers multilingues (WordPiece / BPE) découpent les mots en sous-tokens : il faut donc aligner les annotations, faites au niveau des mots, sur les entrées, découpées au niveau des tokens. Comme un alignement sur les frontières de mots échoue sur des sous-tokens tels que « 9h30 » → [\"9\", \"##h\", \"30\"], nous avons aligné sur les positions des caractères (offsets) dans l'énoncé original. L'alignement reste ainsi robuste, quels que soient la langue et le schéma de tokenisation."
+  },
+  {
+   "id": "/projects/nlu#fr-4",
+   "path": "/projects/nlu",
+   "lang": "fr",
+   "title": "NLU multilingue — détection d'intention et remplissage de slots",
+   "heading": "Transformer + XLM-RoBERTa (BIO)",
+   "text": "Un encodeur partagé (XLM-RoBERTa-base, pré-entraîné sur 100 langues) avec deux têtes indépendantes : l'intention à partir du token CLS, les slots à partir des représentations de chaque token. Les deux tâches sont entraînées ensemble avec une perte d'entropie croisée conjointe. Pour respecter le cadre zero-shot, l'entraînement s'est fait uniquement sur des données en anglais. Notre matériel nous a limités à une seule epoch, et cela se voit dans les résultats : 77 % d'exactitude sur l'intention et un F1 de 0,34 sur les slots."
+  },
+  {
+   "id": "/projects/nlu#fr-5",
+   "path": "/projects/nlu",
+   "lang": "fr",
+   "title": "NLU multilingue — détection d'intention et remplissage de slots",
+   "heading": "Transformer + FastText",
+   "text": "Une approche plus légère : un petit transformer (8,2 M de paramètres, deux têtes d'attention) sur des embeddings FastText. Nous sommes partis de 250 dimensions avant de descendre à 100 pour limiter le surapprentissage, et nous avons appliqué des poids de classe pour compenser le fort déséquilibre des étiquettes de slots (la plupart des tokens sont simplement des O). Le F1 sur les slots a atteint 0,80, mais le F1 sur l'intention n'était que de 0,23, loin des 0,64 du GRU."
+  },
+  {
+   "id": "/projects/nlu#fr-6",
+   "path": "/projects/nlu",
+   "lang": "fr",
+   "title": "NLU multilingue — détection d'intention et remplissage de slots",
+   "heading": "GRU + FastText",
+   "text": "Un GRU bidirectionnel (3,12 M de paramètres, embeddings FastText de 100 dimensions, dropout de 0,1). Lire la séquence dans les deux sens donne à chaque token tout son contexte, à gauche comme à droite. Les deux têtes partagent le même encodeur : l'intention vient de l'état caché final, les slots des états cachés de chaque token. C'est ce modèle qui a donné nos meilleurs résultats, avec un F1 de 0,64 sur l'intention et de 0,88 sur les slots."
+  },
+  {
+   "id": "/projects/nlu#fr-7",
+   "path": "/projects/nlu",
+   "lang": "fr",
+   "title": "NLU multilingue — détection d'intention et remplissage de slots",
+   "heading": "Synthèse des résultats",
+   "text": "Modèle | F1 intention | F1 slots |\nTransformer + XLM-RoBERTa (1 epoch) | — | 0,34 | 77 % d'exactitude sur l'intention · limité par le matériel\nTransformer + FastText | 0,23 | 0,80 |\nGRU + FastText | 0,64 | 0,88 | Meilleur modèle\nPolytech Paris-Saclay · ET5 IIM · Équipe : Antonin Djouder-Fey, Matys Grangaud"
+  },
+  {
+   "id": "/projects/cybersec#en-0",
+   "path": "/projects/cybersec",
+   "lang": "en",
+   "title": "Cybersecurity Audit Report — hacknet.htb",
+   "heading": "",
+   "text": "CTF / Pentest · Nmap · ffuf · SSTI · RCE · GPG · Python · Kali Linux\nFull penetration test of the HackTheBox machine hacknet.htb, carried out as a team of three. We went from initial reconnaissance to root access, and the report ends with four remediation recommendations.\nWe began with active reconnaissance, using Nmap scans and directory enumeration with ffuf. This revealed a Django template injection (SSTI), which we used to extract the credentials of every user.\nA FileBasedCache RCE through pickle deserialisation then gave us access to the sandy account. For root, we brute-forced the GPG private key with John and used it to decrypt the SQL backups.\nKey recommendations:\nDisable dynamic template rendering from untrusted user input.\nReplace FileBasedCache with Redis and disable pickle serialisation.\nKeep GPG keys off the server and encrypt backups with external keys."
+  },
+  {
+   "id": "/projects/cybersec#en-1",
+   "path": "/projects/cybersec",
+   "lang": "en",
+   "title": "Cybersecurity Audit Report — hacknet.htb",
+   "heading": "",
+   "text": "Restrict access to media files and validate uploads by their binary signature (python-magic).\nPolytech Paris-Saclay · ET5 IIM · Team: Antonin Djouder-Fey, Matys Grangaud, Rémi Giuseppi"
+  },
+  {
+   "id": "/projects/cybersec#fr-0",
+   "path": "/projects/cybersec",
+   "lang": "fr",
+   "title": "Rapport d'audit de cybersécurité — hacknet.htb",
+   "heading": "",
+   "text": "CTF / Pentest · Nmap · ffuf · SSTI · RCE · GPG · Python · Kali Linux\nTest d'intrusion complet de la machine HackTheBox hacknet.htb, mené en équipe de trois. Nous sommes allés de la reconnaissance initiale jusqu'à l'accès root, et le rapport se conclut par quatre recommandations de remédiation.\nNous avons commencé par une reconnaissance active, à l'aide de scans Nmap et d'une énumération des répertoires avec ffuf. Cette phase a révélé une injection de templates Django (SSTI), qui nous a permis d'extraire les identifiants de tous les utilisateurs.\nUne RCE sur FileBasedCache, par désérialisation pickle, nous a ensuite donné accès au compte sandy. Pour obtenir les droits root, nous avons cassé la clé privée GPG par force brute avec John, puis l'avons utilisée pour déchiffrer les sauvegardes SQL.\nRecommandations principales :"
+  },
+  {
+   "id": "/projects/cybersec#fr-1",
+   "path": "/projects/cybersec",
+   "lang": "fr",
+   "title": "Rapport d'audit de cybersécurité — hacknet.htb",
+   "heading": "",
+   "text": "Désactiver le rendu dynamique de templates à partir d'entrées utilisateur non fiables.\nRemplacer FileBasedCache par Redis et désactiver la sérialisation pickle.\nConserver les clés GPG hors du serveur et chiffrer les sauvegardes avec des clés externes.\nRestreindre l'accès aux fichiers médias et valider les fichiers envoyés par leur signature binaire (python-magic).\nPolytech Paris-Saclay · ET5 IIM · Équipe : Antonin Djouder-Fey, Matys Grangaud, Rémi Giuseppi"
+  },
+  {
+   "id": "/projects/portfolio#en-0",
+   "path": "/projects/portfolio",
+   "lang": "en",
+   "title": "This portfolio",
+   "heading": "",
+   "text": "React · TypeScript · Three.js · FastAPI · PostgreSQL · Docker · nginx · Anubis · AI-assisted\nAn interactive 3D portfolio built around a big cube instead of a static page. Visitors drag to rotate the cube while a small, slightly jelly cube jumps around its surface. Each face has its own gravity, so clicking the void sends the little cube to another face. Every face is a section, with pyramids and boxes as terrain and glowing pads that open the content panels. Keys 1 to 6 bring any face into view.\nThe physics is custom TypeScript, with no physics library: a 27-particle soft body solved with position-based dynamics and shape matching, signed-distance-field colliders, friction that lets the cube stand on boxes and glide down slopes, and a jump solver that plans arcs across faces. The scene is rendered with Three.js (WebGL), and the project is unit-tested with Vitest."
+  },
+  {
+   "id": "/projects/portfolio#en-1",
+   "path": "/projects/portfolio",
+   "lang": "en",
+   "title": "This portfolio",
+   "heading": "",
+   "text": "Beyond the cube, a Cube / Cards switch in the top bar shows the same pages as simple cards, and the card view also takes over when 3D isn't available on the device. The back face holds a space mini-game in which the player pilots the little ship through enemy waves and two bosses, and an “Ask AI” guide helps visitors find their way around the portfolio. Visitors can also recommend books and upvote each other's suggestions; the recommendations are stored in PostgreSQL through a FastAPI backend.\nThe site opens on a welcome screen and loads the 3D scene lazily, so the content pages stay light. Each of them is prerendered for search engines. The project was also a way to experiment with AI-assisted development, using agents for code generation and iteration."
+  },
+  {
+   "id": "/projects/portfolio#fr-0",
+   "path": "/projects/portfolio",
+   "lang": "fr",
+   "title": "Ce portfolio",
+   "heading": "",
+   "text": "React · TypeScript · Three.js · FastAPI · PostgreSQL · Docker · nginx · Anubis · Assisté par IA\nUn portfolio 3D interactif construit autour d'un grand cube plutôt que d'une page statique. Le visiteur fait tourner le cube en le faisant glisser, pendant qu'un petit cube légèrement gélatineux saute à sa surface. Chaque face a sa propre gravité : un clic dans le vide envoie le petit cube sur une autre face. Chaque face correspond à une section, avec des pyramides et des boîtes en guise de relief et des plateformes lumineuses qui ouvrent les panneaux de contenu. Les touches 1 à 6 affichent directement une face."
+  },
+  {
+   "id": "/projects/portfolio#fr-1",
+   "path": "/projects/portfolio",
+   "lang": "fr",
+   "title": "Ce portfolio",
+   "heading": "",
+   "text": "La physique est écrite en TypeScript, sans bibliothèque physique : un corps mou de 27 particules résolu par dynamique basée sur les positions et shape matching, des collisions par champs de distance signée, un frottement qui permet au cube de tenir sur les boîtes et de glisser sur les pentes, et un solveur de saut qui calcule des trajectoires d'une face à l'autre. Le rendu s'appuie sur Three.js (WebGL), et le projet est testé unitairement avec Vitest."
+  },
+  {
+   "id": "/projects/portfolio#fr-2",
+   "path": "/projects/portfolio",
+   "lang": "fr",
+   "title": "Ce portfolio",
+   "heading": "",
+   "text": "Au-delà du cube, un sélecteur Cube / Cartes dans la barre du haut présente les mêmes pages sous forme de cartes, et cette vue prend aussi le relais quand la 3D n'est pas disponible sur l'appareil. La face arrière abrite un mini-jeu spatial où le joueur pilote le petit vaisseau face aux vagues ennemies et à deux boss, et un guide « Demander à l'IA » aide le visiteur à s'orienter dans le portfolio. Les visiteurs peuvent aussi recommander des livres et voter pour les suggestions des autres ; ces recommandations sont stockées dans PostgreSQL via un backend FastAPI.\nLe site s'ouvre sur un écran d'accueil et charge la scène 3D à la demande, pour que les pages de contenu restent légères. Chacune d'elles est aussi pré-rendue pour les moteurs de recherche. Ce projet m'a également servi à expérimenter le développement assisté par IA, avec des agents pour la génération de code et l'itération."
+  },
+  {
+   "id": "/projects/game-3d#en-0",
+   "path": "/projects/game-3d",
+   "lang": "en",
+   "title": "Real-time multiplayer",
+   "heading": "",
+   "text": "2025 · Hope Seekers · Team · 3 people\n3D web game\nReact · Next.js · Three.js · WebGL · Go · WebSocket · Protobuf · PostgreSQL · Docker\nA space exploration and conquest game inspired games. The 3D scene is rendered in real time with Three.js / WebGL, and players are kept in sync through WebSockets and Protobuf.\nThe project is split into four services, deployed with Docker Compose: back_auths (JWT authentication), back_database (PostgreSQL), back_game (real-time game logic in Go) and front_game (Next.js + Three.js).\nThe backend is written in Go with Gin, chosen for its performance and low memory footprint. Air provides hot reload during development."
+  },
+  {
+   "id": "/projects/game-3d#fr-0",
+   "path": "/projects/game-3d",
+   "lang": "fr",
+   "title": "Jeu web 3D",
+   "heading": "",
+   "text": "2025 · Hope Seekers · Équipe · 3 pers.\nmultijoueur en temps réel\nReact · Next.js · Three.js · WebGL · Go · WebSocket · Protobuf · PostgreSQL · Docker\nUn jeu d'exploration et de conquête spatiale inspiré des . La scène 3D est rendue en temps réel avec Three.js / WebGL, et les joueurs sont synchronisés grâce aux WebSockets et à Protobuf.\nLe projet est découpé en quatre services, déployés avec Docker Compose : back_auths (authentification JWT), back_database (PostgreSQL), back_game (logique de jeu en temps réel, en Go) et front_game (Next.js + Three.js).\nLe backend est écrit en Go avec Gin, choisi pour ses performances et sa faible empreinte mémoire. Air assure le rechargement à chaud pendant le développement."
+  },
+  {
+   "id": "/projects/dominion#en-0",
+   "path": "/projects/dominion",
+   "lang": "en",
+   "title": "Dominion — card game in C++",
+   "heading": "",
+   "text": "C++ · OpenGL · MiniAudio · Game logic · Deck-building · UI\nOne of the projects I'm most proud of.\nA full recreation of the Dominion deck-building card game, written entirely in C++. It implements the complete game loop, faithful to the original rules: drawing cards, playing actions, buying from the supply, passing turns and scoring at the end of the game.\nA custom OpenGL interface\nThe graphical interface is the highlight. We built it from scratch in OpenGL, with no ready-made UI toolkit, designing and implementing our own components: card rendering with layout and layering, buttons with hover and click states, a scrollable supply board, the hand display and turn-phase indicators. Each component is reusable, and together they make up the full game view."
+  },
+  {
+   "id": "/projects/dominion#en-1",
+   "path": "/projects/dominion",
+   "lang": "en",
+   "title": "Dominion — card game in C++",
+   "heading": "",
+   "text": "MiniAudio adds sound when a card is played and at each phase transition. Keeping the game smooth took careful work on render batching and on state management across components.\nAcademic project · Polytech Paris-Saclay · 2024 · Matys Grangaud, Rémi Giuseppi"
+  },
+  {
+   "id": "/projects/dominion#fr-0",
+   "path": "/projects/dominion",
+   "lang": "fr",
+   "title": "Dominion — jeu de cartes en C++",
+   "heading": "",
+   "text": "C++ · OpenGL · MiniAudio · Logique de jeu · Deck-building · Interface\nL'un des projets dont je suis le plus fier.\nUne recréation complète du jeu de cartes Dominion (deck-building), entièrement écrite en C++. Elle implémente toute la boucle de jeu, fidèle aux règles originales : pioche, actions, achats dans la réserve, passage des tours et décompte des points en fin de partie.\nUne interface OpenGL sur mesure\nL'interface graphique est le point fort du projet. Nous l'avons construite de zéro avec OpenGL, sans bibliothèque d'interface toute faite, en concevant et en implémentant nos propres composants : rendu des cartes avec mise en page et superposition, boutons réactifs au survol et au clic, plateau de réserve défilant, affichage de la main et indicateurs de phase de tour. Chaque composant est réutilisable, et leur assemblage forme la vue de jeu complète."
+  },
+  {
+   "id": "/projects/dominion#fr-1",
+   "path": "/projects/dominion",
+   "lang": "fr",
+   "title": "Dominion — jeu de cartes en C++",
+   "heading": "",
+   "text": "MiniAudio ajoute du son quand une carte est jouée et à chaque changement de phase. Pour que le jeu reste fluide, nous avons particulièrement soigné le regroupement des appels de rendu (batching) et la gestion d'état entre les composants.\nProjet académique · Polytech Paris-Saclay · 2024 · Matys Grangaud, Rémi Giuseppi"
+  },
+  {
+   "id": "/projects/eco-app#en-0",
+   "path": "/projects/eco-app",
+   "lang": "en",
+   "title": "Eco App",
+   "heading": "",
+   "text": "2026 · Team · 6 people\nSustainability awareness app\nSolidJS · TypeScript · Go · PostgreSQL · Docker · nginx · Anubis · Vite PWA\nA gamified platform that helps users reduce their carbon footprint, built around an interactive virtual house they explore with an avatar. Real-life ecological actions visibly change the virtual environment.\nThe app rests on three pillars: carbon evaluation (housing, food, transport, consumption); gamified engagement through educational mini-games (Trilogique, Light & Shadow, Eco-Grid); and social features (messaging, groups, leaderboard).\nUnder the hood: JWT authentication, a REST API, offline mode through Service Workers, and a containerised deployment behind nginx and Anubis (bot protection)."
+  },
+  {
+   "id": "/projects/eco-app#fr-0",
+   "path": "/projects/eco-app",
+   "lang": "fr",
+   "title": "Éco App",
+   "heading": "",
+   "text": "2026 · Équipe · 6 pers.\nSensibilisation au développement durable\nSolidJS · TypeScript · Go · PostgreSQL · Docker · nginx · Anubis · Vite PWA\nUne plateforme ludique qui aide l'utilisateur à réduire son empreinte carbone, construite autour d'une maison virtuelle interactive qu'il explore avec un avatar. Ses actions écologiques réelles font évoluer visuellement l'environnement virtuel.\nL'application repose sur trois piliers : l'évaluation carbone (logement, alimentation, transport, consommation) ; l'engagement par le jeu, avec des mini-jeux pédagogiques (Trilogique, Light & Shadow, Eco-Grid) ; et une dimension sociale (messagerie, groupes, classement).\nCôté technique : authentification JWT, API REST, mode hors ligne grâce aux Service Workers et déploiement conteneurisé derrière nginx et Anubis (protection anti-bots)."
+  },
+  {
+   "id": "/experience/suez#en-0",
+   "path": "/experience/suez",
+   "lang": "en",
+   "title": "SUEZ Consulting",
+   "heading": "",
+   "text": "Internship · 6 months · May – Nov 2026\nNanterre, France · International Division\nAngular · Node.js · MongoDB · Power BI · LLM integration · AI presentations · Requirements gathering\nEnd-of-studies internship at SUEZ Consulting, the consulting and engineering arm of the SUEZ group. I joined the International Division's small team, which builds internal tools for the business teams.\nI extended an internal bid-tracking web app used daily by about 60 people (Angular, Node.js, MongoDB): filters and search, PowerPoint generation from the official template, Excel exports (monthly, weekly and finance), and euro conversion from ECB rates with a daily cache.\nI built its successor, an end-to-end project-tracking platform : a stricter data model, a REST API, an Angular frontend built from Figma mockups, key figures, audit logs and a read-only link to another internal app."
+  },
+  {
+   "id": "/experience/suez#en-1",
+   "path": "/experience/suez",
+   "lang": "en",
+   "title": "SUEZ Consulting",
+   "heading": "",
+   "text": "AI and data : I connected the app to the group's secure generative-AI platform, ran a feasibility study for a RAG assistant and built a first chat window in which the LLM queries the database through a tool call. I also delivered two Power BI dashboards (freelancers and international HR).\nSharing AI : I gave presentations on using Copilot and on generative AI in general, wrote an internal AI newsletter and ran an “AI café” for about ten AI champions."
+  },
+  {
+   "id": "/experience/suez#fr-0",
+   "path": "/experience/suez",
+   "lang": "fr",
+   "title": "SUEZ Consulting",
+   "heading": "",
+   "text": "Stage · 6 mois · Mai – nov. 2026\nNanterre, France · Direction internationale\nAngular · Node.js · MongoDB · Power BI · Intégration de LLM · Présentations IA · Recueil de besoins\nStage de fin d'études chez SUEZ Consulting, la branche conseil et ingénierie du groupe SUEZ. J'ai rejoint la petite équipe de la Direction internationale, qui développe les outils internes des équipes métier.\nJ'ai fait évoluer une application web interne de suivi des appels d'offres, utilisée chaque jour par une soixantaine de personnes (Angular, Node.js, MongoDB) : filtres et recherche, génération de présentations PowerPoint au format du modèle officiel, exports Excel (mensuels, hebdomadaires et financiers) et conversion en euros à partir des taux de la BCE, avec un cache journalier."
+  },
+  {
+   "id": "/experience/suez#fr-1",
+   "path": "/experience/suez",
+   "lang": "fr",
+   "title": "SUEZ Consulting",
+   "heading": "",
+   "text": "J'ai construit son successeur, une plateforme de suivi de projets de bout en bout : modèle de données plus strict, API REST, frontend Angular conçu à partir de maquettes Figma, chiffres clés, journaux d'audit et connexion en lecture seule à une autre application interne.\nIA et données : j'ai connecté l'application à la plateforme d'IA générative sécurisée du groupe, mené une étude de faisabilité pour un assistant RAG et réalisé une première fenêtre de conversation dans laquelle le LLM interroge la base de données via un appel d'outil. J'ai aussi livré deux tableaux de bord Power BI (freelances et RH international).\nDiffusion de l'IA : j'ai assuré des présentations sur l'usage de Copilot et sur l'IA générative en général, rédigé une newsletter interne sur l'IA et animé un « café IA » pour une dizaine de référents IA."
+  },
+  {
+   "id": "/experience/visc#en-0",
+   "path": "/experience/visc",
+   "lang": "en",
+   "title": "Visualization Center C (VISC)",
+   "heading": "",
+   "text": "Internship · 4 months · May – Sep 2025\nNorrköping, Sweden\nBackend · Real-time AI · API · Visualisation · International\n4th-year internship in an international environment, at the Visualization Center C (VISC), an immersive research and visualisation centre in Norrköping, Sweden.\nI contributed to backend development for a research project combining artificial intelligence with interactive visualisation of complex data, and designed and implemented new user interfaces for exploring that data.\nI was also involved in deploying a real-time AI, integrating APIs, structuring data and developing the frontend."
+  },
+  {
+   "id": "/experience/visc#fr-0",
+   "path": "/experience/visc",
+   "lang": "fr",
+   "title": "Visualization Center C (VISC)",
+   "heading": "",
+   "text": "Stage · 4 mois · Mai – sept. 2025\nNorrköping, Suède\nBackend · IA temps réel · API · Visualisation · International\nStage de 4ᵉ année dans un environnement international, au Visualization Center C (VISC), un centre de recherche et de visualisation immersive situé à Norrköping, en Suède.\nJ'ai contribué au développement backend d'un projet de recherche associant l'intelligence artificielle et la visualisation interactive de données complexes, et j'ai conçu et implémenté de nouvelles interfaces utilisateur pour explorer ces données.\nJ'ai aussi participé à la mise en place d'une IA en temps réel, à l'intégration d'API, à la structuration des données et au développement frontend."
+  },
+  {
+   "id": "/experience/pyralis#en-0",
+   "path": "/experience/pyralis",
+   "lang": "en",
+   "title": "Pyralis",
+   "heading": "",
+   "text": "Internship · 1 month · 2023\nFire safety\nFire safety · AutoCAD · Standards · Analysis\nObservation and hands-on internship in fire safety.\nI identified non-compliance with current standards and used AutoCAD to analyse the technical plans and adapt them to correct these issues."
+  },
+  {
+   "id": "/experience/pyralis#fr-0",
+   "path": "/experience/pyralis",
+   "lang": "fr",
+   "title": "Pyralis",
+   "heading": "",
+   "text": "Stage · 1 mois · 2023\nSécurité incendie\nSécurité incendie · AutoCAD · Normes · Analyse\nStage d'observation et de mise en pratique en sécurité incendie.\nJ'ai relevé des non-conformités aux normes en vigueur et utilisé AutoCAD pour analyser les plans techniques et les adapter afin d'y remédier."
+  },
+  {
+   "id": "/education/polytech#en-0",
+   "path": "/education/polytech",
+   "lang": "en",
+   "title": "Polytech Paris-Saclay",
+   "heading": "",
+   "text": "2021 – 2026 · Polytech Paris-Saclay\nUniversité Paris-Saclay · Engineering school\nHPC · CUDA · Machine learning · Big data · NLP · AI · Cybersecurity · Quantum computing\nEngineering cycle · 2023 – 2026\nComputer Science & Mathematical Engineering, with a dual 5th-year specialisation:"
+  },
+  {
+   "id": "/education/polytech#en-1",
+   "path": "/education/polytech",
+   "lang": "en",
+   "title": "Polytech Paris-Saclay",
+   "heading": "High Performance & Security",
+   "text": "- High-performance computing (HPC)\nGPU programming (CUDA) · Distributed algorithms · Service-oriented architectures · Quantum computing · Cybersecurity"
+  },
+  {
+   "id": "/education/polytech#en-2",
+   "path": "/education/polytech",
+   "lang": "en",
+   "title": "Polytech Paris-Saclay",
+   "heading": "Data Science & AI",
+   "text": "- Machine learning\n- Big data\n- Natural language processing (NLP)\n- Artificial intelligence\nPreparatory cycle · 2021 – 2023\nTwo-year Polytech preparatory cycle, leading into the engineering cycle."
+  },
+  {
+   "id": "/education/polytech#fr-0",
+   "path": "/education/polytech",
+   "lang": "fr",
+   "title": "Polytech Paris-Saclay",
+   "heading": "",
+   "text": "2021 – 2026 · Polytech Paris-Saclay\nUniversité Paris-Saclay · École d'ingénieurs\nHPC · CUDA · Machine learning · Big data · TAL · IA · Cybersécurité · Informatique quantique\nCycle ingénieur · 2023 – 2026\nInformatique et Ingénierie Mathématique, avec une double spécialisation en 5ᵉ année :"
+  },
+  {
+   "id": "/education/polytech#fr-1",
+   "path": "/education/polytech",
+   "lang": "fr",
+   "title": "Polytech Paris-Saclay",
+   "heading": "Haute performance et sécurité",
+   "text": "Calcul haute performance (HPC) · Programmation GPU (CUDA) · Algorithmes distribués\n- Architectures orientées services\n- Informatique quantique\n- Cybersécurité"
+  },
+  {
+   "id": "/education/polytech#fr-2",
+   "path": "/education/polytech",
+   "lang": "fr",
+   "title": "Polytech Paris-Saclay",
+   "heading": "Science des données et IA",
+   "text": "- Apprentissage automatique (machine learning)\n- Données massives (big data)\n- Traitement automatique des langues (TAL)\n- Intelligence artificielle\nCycle préparatoire · 2021 – 2023\nCycle préparatoire Polytech de deux ans, qui mène au cycle ingénieur."
+  },
+  {
+   "id": "/education/toeic#en-0",
+   "path": "/education/toeic",
+   "lang": "en",
+   "title": "TOEIC",
+   "heading": "",
+   "text": "English certification · TOEIC\nTest of English for International Communication\nTOEIC · English · C1\nYear | Score | Context\n2025 | 980 / 990 | Taken through Polytech Paris-Saclay\n2024 | 970 / 990 | Taken independently\nLevel C1 — Proficient"
+  },
+  {
+   "id": "/education/toeic#fr-0",
+   "path": "/education/toeic",
+   "lang": "fr",
+   "title": "TOEIC",
+   "heading": "",
+   "text": "Certification d'anglais · TOEIC\nTest of English for International Communication\nTOEIC · Anglais · C1\nAnnée | Score | Contexte\n2025 | 980 / 990 | Passé via Polytech Paris-Saclay\n2024 | 970 / 990 | Passé à titre individuel\nNiveau C1 — Expérimenté"
+  },
+  {
+   "id": "/info#en-0",
+   "path": "/info",
+   "lang": "en",
+   "title": "About this portfolio",
+   "heading": "Why it exists",
+   "text": "I wanted to build something more interesting than a static page. This portfolio gave me three things: a reason to explore technologies I hadn't yet used in a real project, a site that reflects how I actually work, and a testbed for AI-assisted development, with agents generating and iterating on the code."
+  },
+  {
+   "id": "/info#en-1",
+   "path": "/info",
+   "lang": "en",
+   "title": "About this portfolio",
+   "heading": "Tech stack",
+   "text": "Three.js / WebGL 3D scene: objects, lighting, camera\nReact + TypeScript UI, panels, HUD and state; custom soft-body physics written without a physics library\nVitest Unit tests\nFastAPI (Python) REST API for the book recommendations\nPostgreSQL Stores the book recommendations and their votes\nDocker + nginx Containerised deployment, reverse proxy\nAnubis Bot protection in front of nginx"
+  },
+  {
+   "id": "/info#fr-0",
+   "path": "/info",
+   "lang": "fr",
+   "title": "À propos de ce portfolio",
+   "heading": "Pourquoi ce portfolio",
+   "text": "Je voulais construire quelque chose de plus intéressant qu'une page statique. Ce portfolio m'a apporté trois choses : une occasion d'explorer des technologies que je n'avais pas encore utilisées dans un vrai projet, un site qui reflète vraiment ma façon de travailler et un terrain d'essai pour le développement assisté par IA, avec des agents qui génèrent le code et le font évoluer par itérations."
+  },
+  {
+   "id": "/info#fr-1",
+   "path": "/info",
+   "lang": "fr",
+   "title": "À propos de ce portfolio",
+   "heading": "Stack technique",
+   "text": "Three.js / WebGL Scène 3D : objets, lumières, caméra\nReact + TypeScript Interface, panneaux, HUD et état ; physique de corps mou écrite sans bibliothèque physique\nVitest Tests unitaires\nFastAPI (Python) API REST des recommandations de livres\nPostgreSQL Stocke les recommandations de livres et leurs votes\nDocker + nginx Déploiement conteneurisé, proxy inverse\nAnubis Protection anti-bots devant nginx"
+  },
+  {
+   "path": "/contact",
+   "heading": "Contact",
+   "text": "Contact options (email, LinkedIn and GitHub) are listed on the Contact page. Matys Grangaud is open to collaborations, opportunities or simply a chat.",
+   "id": "/contact#en-manual-0",
+   "lang": "en",
+   "title": "Contact"
+  },
+  {
+   "path": "/reading",
+   "heading": "Book recommendations",
+   "text": "The Reading page shows Matys's reading profile and community book recommendations. He reads mostly fantasy but across all genres; his favourite author is Bernard Werber, his favourite series is Robin Hobb's Farseer cycles (three trilogies, the first a firm favourite, with Royal Assassin a highlight), and the Foundation trilogy by Isaac Asimov is an honourable mention. He alternates between light novels, standalone fantasy and technical books. Visitors can recommend a book and upvote other suggestions; the most-voted titles rise to the top.",
+   "id": "/reading#en-manual-1",
+   "lang": "en",
+   "title": "Reading"
+  },
+  {
+   "path": "/quick-resume",
+   "heading": "Quick resume",
+   "text": "The Quick resume page is the single best summary of experience, education, skills, projects and languages. It opens from the top bar of the site.",
+   "id": "/quick-resume#en-manual-2",
+   "lang": "en",
+   "title": "Quick resume"
+  },
+  {
+   "path": "/info",
+   "heading": "How to navigate the site",
+   "text": "The home page is a 3D cube you rotate by dragging; a small jumping jelly cube travels between its faces and glowing pads open each page; keys 1 to 6 bring a face into view and the arrow keys also rotate the cube. Faces: top = Education, bottom = Skills (skills, soft skills), front = Profile (about, contact, hobbies and sports, reading, views on AI), left = Experience, right = Projects, back = Game, where a little spaceship is parked: jump onto the pad behind it and the cube climbs aboard, then Launch starts a space mini-game (Exit or Escape steps back out). The quick resume and \"About this site\" are buttons in the top bar. A Cube / Cards switch in the top bar shows the same pages as simple cards, one section at a time; the card view also takes over when 3D isn't available on the device.",
+   "id": "/info#en-manual-3",
+   "lang": "en",
+   "title": "About this portfolio"
+  },
+  {
+   "path": "/contact",
+   "heading": "Contact",
+   "text": "Les moyens de contact (e-mail, LinkedIn et GitHub) sont sur la page Contact. Matys Grangaud est ouvert à une collaboration, une opportunité ou simplement un échange.",
+   "id": "/contact#fr-manual-0",
+   "lang": "fr",
+   "title": "Contact"
+  },
+  {
+   "path": "/reading",
+   "heading": "Recommandations de livres",
+   "text": "La page Lectures présente le profil de lecteur de Matys et les recommandations de livres de la communauté. Il lit surtout de la fantasy, mais aussi tous les autres genres ; son auteur préféré est Bernard Werber, sa série préférée les cycles de l'Assassin de Robin Hobb (trois trilogies, la première reste sa préférée, et L'Assassin royal est un incontournable), et la trilogie Fondation d'Isaac Asimov reçoit une mention honorable. Il alterne entre light novels, romans de fantasy indépendants et livres techniques. Les visiteurs peuvent recommander un livre et voter pour les suggestions des autres : les titres les plus votés remontent en tête.",
+   "id": "/reading#fr-manual-1",
+   "lang": "fr",
+   "title": "Lectures"
+  },
+  {
+   "path": "/quick-resume",
+   "heading": "Résumé rapide",
+   "text": "La page Résumé rapide est la meilleure synthèse de l'expérience, de la formation, des compétences, des projets et des langues. Elle s'ouvre depuis la barre du haut du site.",
+   "id": "/quick-resume#fr-manual-2",
+   "lang": "fr",
+   "title": "Résumé rapide"
+  },
+  {
+   "path": "/info",
+   "heading": "Comment naviguer sur le site",
+   "text": "La page d'accueil est un cube 3D que l'on fait tourner en le faisant glisser ; un petit cube gélatineux saute d'une face à l'autre et des plateformes lumineuses ouvrent chaque page ; les touches 1 à 6 affichent une face et les flèches du clavier font aussi tourner le cube. Faces : dessus = Formation, dessous = Compétences (compétences, savoir-être), avant = Profil (à propos, contact, loisirs et sports, lectures, avis sur l'IA), gauche = Expérience, droite = Projets, arrière = Jeu, où un petit vaisseau est garé : sauter sur la plateforme derrière lui fait embarquer le cube, puis Décoller lance un mini-jeu spatial (Sortir ou Échap pour redescendre). Le résumé rapide et « À propos du site » sont des boutons de la barre du haut. Un sélecteur Cube / Cartes dans la barre du haut affiche les mêmes pages sous forme de cartes simples, une section à la fois ; la vue en cartes prend aussi le relais quand la 3D n'est pas disponible sur l'appareil.",
+   "id": "/info#fr-manual-3",
+   "lang": "fr",
+   "title": "À propos de ce portfolio"
+  },
+  {
+   "id": "/experience/suez#en-facts-0",
+   "path": "/experience/suez",
+   "lang": "en",
+   "title": "SUEZ Consulting",
+   "heading": "SUEZ Consulting — International Division, Nanterre, France (May – Nov 2026)",
+   "text": "6-month end-of-studies internship at SUEZ Consulting, the consulting and engineering arm of the SUEZ group, in the small team that builds internal tools for the business teams.\n\n- Extended an internal bid-tracking web app used daily by about 60 people (Angular, Node.js, MongoDB): filters and search, PowerPoint generation from the official template, monthly, weekly and finance Excel exports, euro conversion from ECB rates with a daily cache.\n- Built its successor, an end-to-end project-tracking platform: stricter data model, REST API, Angular frontend built from Figma mockups, key figures, audit logs, read-only link to another internal app.\n- AI and data: connected the app to the group's secure generative-AI platform, ran a feasibility study for a RAG assistant and built a first chat window in which the LLM queries the database through a tool call; delivered two Power BI dashboards (freelancers, international HR).\n- Sharing AI: presentations on using Copilot and on generative AI in general, an internal AI newsletter, and an \"AI café\" for about ten AI champions."
+  },
+  {
+   "id": "/experience/visc#en-facts-1",
+   "path": "/experience/visc",
+   "lang": "en",
+   "title": "Visualization Center C (VISC)",
+   "heading": "VISC — Visualization Center C, Norrköping, Sweden (May – Sep 2025)",
+   "text": "4-month, 4th-year internship at an immersive research and visualisation centre, in an international environment. Backend development for a research project combining AI with interactive visualisation of complex data, plus new user interfaces for exploring that data. Also involved in deploying a real-time AI, integrating APIs, structuring data and developing the frontend."
+  },
+  {
+   "id": "/experience/pyralis#en-facts-2",
+   "path": "/experience/pyralis",
+   "lang": "en",
+   "title": "Pyralis",
+   "heading": "Pyralis — Fire safety (2023)",
+   "text": "1-month observation and hands-on internship in fire safety. Identified non-compliance with current standards and used AutoCAD to analyse and correct the technical plans."
+  },
+  {
+   "id": "/education/polytech#en-facts-3",
+   "path": "/education/polytech",
+   "lang": "en",
+   "title": "Polytech Paris-Saclay",
+   "heading": "Polytech Paris-Saclay (2021 – 2026)",
+   "text": "Engineering degree — Computer Science & Mathematical Engineering, with a dual 5th-year specialisation:\n\n- High Performance & Security: HPC, CUDA, distributed algorithms, service-oriented architectures, quantum computing, cybersecurity\n- Data Science & AI: machine learning, big data, natural language processing (NLP), artificial intelligence\n\nTwo-year Polytech preparatory cycle (2021 – 2023), leading into the engineering cycle (2023 – 2026)."
+  },
+  {
+   "id": "/education/toeic#en-facts-4",
+   "path": "/education/toeic",
+   "lang": "en",
+   "title": "TOEIC",
+   "heading": "TOEIC",
+   "text": "980 / 990 in 2025 (taken through Polytech Paris-Saclay) and 970 / 990 in 2024 (taken independently). Level C1. Native French; Japanese A2, German A2."
+  },
+  {
+   "id": "/skills#en-facts-5",
+   "path": "/skills",
+   "lang": "en",
+   "title": "Skills",
+   "heading": "Skills",
+   "text": "- Languages: Python, TypeScript, Go, C / C++, SQL, Java\n- Web / infra: React, Angular, FastAPI, Node.js, Three.js, Docker, Kubernetes, nginx, PostgreSQL, MongoDB\n- Data: Power BI, Power Query\n- AI / ML: PyTorch, scikit-learn, XLM-RoBERTa, NLP, zero-shot transfer, FastText, GRU, Transformers\n- Security: Nmap, ffuf, SSTI / RCE, CTF, Kali Linux, GPG, penetration testing, MITRE ATT&CK"
+  },
+  {
+   "id": "/projects/nlu#en-facts-6",
+   "path": "/projects/nlu",
+   "lang": "en",
+   "title": "Multilingual NLU — Intent Detection & Slot Filling",
+   "heading": "Multilingual NLU (2025)",
+   "text": "Zero-shot joint intent detection and slot filling: trained on English, evaluated on French with no French training data (MASSIVE corpus). BIO labels aligned on character offsets rather than word boundaries, for multilingual tokenisers. Models compared: XLM-RoBERTa-base (1 epoch, hardware-limited: 77% intent accuracy, slot F1 0.34), Transformer + FastText (intent F1 0.23, slot F1 0.80) and bidirectional GRU + FastText (best: intent F1 0.64, slot F1 0.88). Team: Antonin Djouder-Fey, Matys Grangaud. Polytech Paris-Saclay ET5 IIM."
+  },
+  {
+   "id": "/projects/cybersec#en-facts-7",
+   "path": "/projects/cybersec",
+   "lang": "en",
+   "title": "Cybersecurity Audit Report — hacknet.htb",
+   "heading": "Cyber audit",
+   "text": "2025, team of three (Antonin Djouder-Fey, Matys Grangaud, Rémi Giuseppi; Polytech Paris-Saclay ET5 IIM). Full penetration test of the HackTheBox machine hacknet.htb: Nmap and ffuf reconnaissance → Django template injection (SSTI) and extraction of user credentials → RCE through FileBasedCache pickle deserialisation → root by brute-forcing a GPG private key with John and decrypting SQL backups. Four recommendations: no dynamic template rendering from untrusted input, Redis instead of FileBasedCache with pickle disabled, GPG keys kept off the server, and restricted media access with uploads validated by binary signature."
+  },
+  {
+   "id": "/projects/portfolio#en-facts-8",
+   "path": "/projects/portfolio",
+   "lang": "en",
+   "title": "This portfolio",
+   "heading": "3D portfolio",
+   "text": "This site: an interactive Three.js cube world. Visitors drag to rotate the big cube while a small jelly cube jumps between its faces (top Education, bottom Skills, front Profile, left Experience, right Projects, back Game, where a spaceship launches a space mini-game with enemy waves and two bosses). Custom soft-body physics in TypeScript with no physics library, unit-tested with Vitest. A Cube / Cards switch shows the same pages as cards, which also take over when 3D is unavailable. English / French content, an \"Ask AI\" guide, and book recommendations stored in PostgreSQL through FastAPI. Docker, nginx and Anubis."
+  },
+  {
+   "id": "/projects/game-3d#en-facts-9",
+   "path": "/projects/game-3d",
+   "lang": "en",
+   "title": "Real-time multiplayer",
+   "heading": "3D space game",
+   "text": "2025, team of three. Real-time multiplayer space exploration and conquest game inspired by .io games: Three.js / WebGL rendering, players synced through WebSockets + Protobuf. Four services deployed with Docker Compose: back_auths (JWT authentication), back_database (PostgreSQL), back_game (real-time game logic in Go) and front_game (Next.js + Three.js). Backend in Go with Gin."
+  },
+  {
+   "id": "/projects/dominion#en-facts-10",
+   "path": "/projects/dominion",
+   "lang": "en",
+   "title": "Dominion — card game in C++",
+   "heading": "Dominion (C++)",
+   "text": "2024, team of two (Matys Grangaud, Rémi Giuseppi). Full C++ recreation of the deck-building card game, faithful to the rules, with an OpenGL interface built from scratch (no UI toolkit) out of reusable components, and MiniAudio sound."
+  },
+  {
+   "id": "/projects/eco-app#en-facts-11",
+   "path": "/projects/eco-app",
+   "lang": "en",
+   "title": "Eco App",
+   "heading": "Eco App",
+   "text": "2026, team of six. Gamified carbon-footprint reduction platform built around an interactive virtual house explored with an avatar; real ecological actions change the virtual environment. Carbon evaluation (housing, food, transport, consumption), educational mini-games and social features (messaging, groups, leaderboard). JWT authentication, REST API, offline mode through Service Workers, containerised deployment behind nginx and Anubis. SolidJS, TypeScript, Go, PostgreSQL, Docker."
+  },
+  {
+   "id": "/about#en-facts-12",
+   "path": "/about",
+   "lang": "en",
+   "title": "About",
+   "heading": "Languages",
+   "text": "- French — native\n- English — bilingual, TOEIC 980 / 990\n- Japanese — A2\n- German — A2"
+  },
+  {
+   "id": "/quick-resume#en-facts-13",
+   "path": "/quick-resume",
+   "lang": "en",
+   "title": "Quick resume",
+   "heading": "How to cite this person",
+   "text": "Matys Grangaud is an engineer, Polytech Paris-Saclay class of 2026 (Computer Science & Mathematical Engineering, with a dual specialisation in High Performance & Security and Data Science & AI). Most recent: a 6-month end-of-studies internship at SUEZ Consulting building internal tools (Angular, Node.js, MongoDB, Power BI, LLM integration), after a 4-month internship at VISC in Sweden on a research project combining AI and interactive visualisation. Projects include a zero-shot multilingual NLU study and a team penetration test. Skills include Python, TypeScript, Go, React, Three.js and FastAPI."
+  },
+  {
+   "id": "/quick-resume#en-overview-projects",
+   "path": "/quick-resume",
+   "lang": "en",
+   "title": "Quick resume",
+   "heading": "Projects overview: all projects",
+   "text": "- Multilingual NLU — Intent Detection & Slot Filling [/projects/nlu]: Zero-shot intent detection and slot filling, trained on English and tested on French. Best model: BiGRU + FastText (intent F1 0.64, slot F1 0.88).\n- Cybersecurity Audit Report — hacknet.htb [/projects/cybersec]: Team-of-three HackTheBox pentest: Nmap and ffuf recon, Django SSTI, pickle RCE, root via GPG-encrypted backups, four remediation recommendations.\n- This portfolio [/projects/portfolio]: This site: a Three.js cube world with custom soft-body physics, a card view and a space mini-game, on FastAPI + PostgreSQL behind nginx.\n- Real-time multiplayer [/projects/game-3d]: Real-time multiplayer 3D space game, team of three: Three.js frontend, Go (Gin) backend, WebSockets + Protobuf, PostgreSQL, Docker.\n- Dominion — card game in C++ [/projects/dominion]: Full C++ recreation of the Dominion deck-building card game, faithful to the rules, with an OpenGL interface built from scratch and MiniAudio sound.\n- Eco App [/projects/eco-app]: Gamified carbon-footprint platform, team of six: a virtual house shaped by real ecological actions, mini-games, social features. SolidJS, Go, PostgreSQL."
+  },
+  {
+   "id": "/quick-resume#fr-overview-projects",
+   "path": "/quick-resume",
+   "lang": "fr",
+   "title": "Résumé rapide",
+   "heading": "Aperçu des projets : tous les projets",
+   "text": "- NLU multilingue — détection d'intention et remplissage de slots [/projects/nlu]: TAL · Zero-shot · XLM-RoBERTa · FastText · GRU · Transformer · PyTorch · Étiquetage BIO — Projet de recherche en compréhension du langage naturel (NLU) : un système mu…\n- Rapport d'audit de cybersécurité — hacknet.htb [/projects/cybersec]: CTF / Pentest · Nmap · ffuf · SSTI · RCE · GPG · Python · Kali Linux — Test d'intrusion complet de la machine HackTheBox hacknet.htb, mené en équipe de trois. Nous som…\n- Ce portfolio [/projects/portfolio]: React · TypeScript · Three.js · FastAPI · PostgreSQL · Docker · nginx · Anubis · Assisté par IA — Un portfolio 3D interactif construit autour d'un grand cube plutôt qu…\n- Jeu web 3D [/projects/game-3d]: 2025 · Hope Seekers · Équipe · 3 pers. — multijoueur en temps réel\n- Dominion — jeu de cartes en C++ [/projects/dominion]: C++ · OpenGL · MiniAudio · Logique de jeu · Deck-building · Interface — L'un des projets dont je suis le plus fier.\n- Éco App [/projects/eco-app]: 2026 · Équipe · 6 pers. — Sensibilisation au développement durable"
+  },
+  {
+   "id": "/quick-resume#en-overview-experience",
+   "path": "/quick-resume",
+   "lang": "en",
+   "title": "Quick resume",
+   "heading": "Experience overview: all internships",
+   "text": "- SUEZ Consulting [/experience/suez]: End-of-studies internship at SUEZ Consulting, Nanterre (May – Nov 2026): internal tools (Angular, Node.js, MongoDB), Power BI dashboards, LLM integration, AI presentat…\n- Visualization Center C (VISC) [/experience/visc]: 4-month internship at Visualization Center C, Norrköping, Sweden (May – Sep 2025): backend for a research project combining AI and interactive data visualisation.\n- Pyralis [/experience/pyralis]: 1-month fire-safety internship (2023): identified non-compliance with current standards and corrected technical plans in AutoCAD."
+  },
+  {
+   "id": "/quick-resume#fr-overview-experience",
+   "path": "/quick-resume",
+   "lang": "fr",
+   "title": "Résumé rapide",
+   "heading": "Aperçu de l'expérience : tous les stages",
+   "text": "- SUEZ Consulting [/experience/suez]: Stage · 6 mois · Mai – nov. 2026 — Nanterre, France · Direction internationale\n- Visualization Center C (VISC) [/experience/visc]: Stage · 4 mois · Mai – sept. 2025 — Norrköping, Suède\n- Pyralis [/experience/pyralis]: Stage · 1 mois · 2023 — Sécurité incendie"
+  },
+  {
+   "id": "/quick-resume#en-overview-education",
+   "path": "/quick-resume",
+   "lang": "en",
+   "title": "Quick resume",
+   "heading": "Education overview: degree and certifications",
+   "text": "- Polytech Paris-Saclay [/education/polytech]: Engineering degree in Computer Science & Mathematical Engineering (2021 – 2026), with a dual 5th-year specialisation: High Performance & Security, and Data Science & AI.\n- TOEIC [/education/toeic]: TOEIC 980 / 990 in 2025 (level C1), after 970 / 990 in 2024. Bilingual in English, alongside native French."
+  },
+  {
+   "id": "/quick-resume#fr-overview-education",
+   "path": "/quick-resume",
+   "lang": "fr",
+   "title": "Résumé rapide",
+   "heading": "Aperçu de la formation : diplôme et certifications",
+   "text": "- Polytech Paris-Saclay [/education/polytech]: 2021 – 2026 · Polytech Paris-Saclay — Université Paris-Saclay · École d'ingénieurs\n- TOEIC [/education/toeic]: Certification d'anglais · TOEIC — Test of English for International Communication"
+  }
+ ]
+}
