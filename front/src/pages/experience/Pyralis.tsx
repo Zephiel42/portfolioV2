@@ -5,18 +5,18 @@ const T = {
     en: {
         meta: "Internship · 1 month · 2023",
         sub: "Fire safety",
-        tags: ["Fire Safety", "AutoCAD", "Standards", "Analysis"],
-        p1: "Observation and hands-on internship in the field of fire safety.",
-        p2: <>Identification of <strong style={{color:"#eee"}}>non-compliance with current standards</strong> and use of <strong style={{color:"#eee"}}>AutoCAD</strong> to analyse and adapt technical plans in order to correct them.</>,
-        hint: "← Close panel to return to the 3D scene.",
+        tags: ["Fire safety", "AutoCAD", "Standards", "Analysis"],
+        p1: "Observation and hands-on internship in fire safety.",
+        p2: <>I identified <strong style={{color:"#eee"}}>non-compliance with current standards</strong> and used <strong style={{color:"#eee"}}>AutoCAD</strong> to analyse the technical plans and adapt them to correct these issues.</>,
+        hint: "← Close this panel to return to the portfolio.",
     },
     fr: {
         meta: "Stage · 1 mois · 2023",
         sub: "Sécurité incendie",
         tags: ["Sécurité incendie", "AutoCAD", "Normes", "Analyse"],
-        p1: "Stage d'observation et de pratique dans le domaine de la sécurité incendie.",
-        p2: <>Identification des <strong style={{color:"#eee"}}>non-conformités aux normes</strong> en vigueur et utilisation d'<strong style={{color:"#eee"}}>AutoCAD</strong> pour analyser et adapter les plans techniques afin de les corriger.</>,
-        hint: "← Fermer le panneau pour revenir à la scène 3D.",
+        p1: "Stage d'observation et de mise en pratique en sécurité incendie.",
+        p2: <>J'ai relevé des <strong style={{color:"#eee"}}>non-conformités aux normes en vigueur</strong> et utilisé <strong style={{color:"#eee"}}>AutoCAD</strong> pour analyser les plans techniques et les adapter afin d'y remédier.</>,
+        hint: "← Fermez ce panneau pour revenir au portfolio.",
     },
 };
 
@@ -29,7 +29,7 @@ const S = {
     section: { color:"#aaa", lineHeight:1.85, marginTop:20 },
     bullet: { marginBottom:10 },
     hr: { border:"none", borderTop:"1px solid rgba(255,255,255,0.07)", margin:"28px 0" },
-    hint: { color:"#555", fontSize:12 },
+    hint: { color:"#8f9bbd", fontSize:12 },
 };
 
 export default function Pyralis() {

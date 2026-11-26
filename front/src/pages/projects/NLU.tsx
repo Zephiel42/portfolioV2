@@ -5,46 +5,62 @@ const T = {
     en: {
         year: "2025",
         title: "Multilingual NLU — Intent Detection & Slot Filling",
-        tags: ["NLP", "Zero-Shot", "XLM-RoBERTa", "FastText", "GRU", "Transformer", "PyTorch", "BIO Tagging"],
-        intro: <>Research project on <strong style={{color:"#eee"}}>Natural Language Understanding (NLU)</strong>, building a zero-shot multilingual system capable of jointly solving intent detection and slot filling — trained on English, evaluated on French without any French training data.</>,
+        tags: ["NLP", "Zero-shot", "XLM-RoBERTa", "FastText", "GRU", "Transformer", "PyTorch", "BIO tagging"],
+        intro: <>Research project in <strong style={{color:"#eee"}}>Natural Language Understanding (NLU)</strong>: a zero-shot multilingual system that handles intent detection and slot filling jointly. It was trained on English only and evaluated on French, with no French training data at all. We compared three models; the best, a bidirectional GRU, reached a slot F1 of 0.88 and an intent F1 of 0.64.</>,
         problemTitle: "Problem",
-        problem: "Most NLU systems need large annotated datasets for each language they support, which makes multilingual coverage expensive. Zero-shot transfer sidesteps this by training on a single resource-rich language (English) and evaluating directly on another (French) with no French training data at all. The hard part is getting the model to learn representations that hold across languages, while also benefiting from solving intent and slot tasks jointly.",
-        dataTitle: "Data — MASSIVE NLU Corpus",
-        data: "Each language file contains over 16,000 utterances with fields: intent label, annotated utterance (Annot_utt with slot tags), scenario, and judgement metadata. Only intent and Annot_utt were retained for training.",
-        bioTitle: "BIO Alignment Strategy",
-        bio: <>Slot filling is framed as sequence labelling. Each token receives a <strong style={{color:"#eee"}}>B-slot</strong> (beginning), <strong style={{color:"#eee"}}>I-slot</strong> (inside), or <strong style={{color:"#eee"}}>O</strong> (outside) label. Multilingual transformer tokenizers (WordPiece / BPE) split words into sub-tokens, requiring alignment between word-level slot annotations and token-level inputs. Rather than aligning by word boundaries (which breaks on sub-tokens like "9h30" → ["9", "##h", "30"]), alignment is performed on character offsets from the original utterance, guaranteeing robustness across languages and tokenisation schemes.</>,
+        problem: "Most NLU systems need a large annotated dataset for every language they support, which makes multilingual coverage expensive. Zero-shot transfer avoids this: the model is trained on one resource-rich language (English), then evaluated directly on another (French). The challenge is to learn representations that carry over from one language to the other, while still benefiting from solving the intent and slot tasks together.",
+        dataTitle: "Data — MASSIVE NLU corpus",
+        data: "Each language file holds more than 16,000 utterances. Each one comes with an intent label, an annotated version (Annot_utt, which carries the slot tags), a scenario and judgement metadata. We kept only the intent and Annot_utt fields for training.",
+        bioTitle: "BIO alignment strategy",
+        bio: <>Slot filling is framed as sequence labelling: each token is tagged <strong style={{color:"#eee"}}>B-slot</strong> (beginning), <strong style={{color:"#eee"}}>I-slot</strong> (inside) or <strong style={{color:"#eee"}}>O</strong> (outside). Multilingual transformer tokenisers (WordPiece / BPE) split words into sub-tokens, so word-level slot annotations have to be aligned with token-level inputs. Aligning on word boundaries breaks on sub-tokens such as "9h30" → ["9", "##h", "30"], so we aligned on character offsets in the original utterance instead. This keeps the alignment robust whatever the language or tokenisation scheme.</>,
         modelsTitle: "Models",
         m1title: "Transformer + XLM-RoBERTa (BIO)",
-        m1: "Shared encoder (XLM-RoBERTa-base, pretrained on 100 languages) with two independent heads: intent from the CLS token, slots from per-token representations. Joint loss combining cross-entropy for both tasks. Training was done exclusively on English to respect the zero-shot setup. Hardware limited us to 1 epoch, which shows in the numbers: 77% intent accuracy, 34% slot F1.",
+        m1: "A shared encoder (XLM-RoBERTa-base, pretrained on 100 languages) with two independent heads: intent from the CLS token, slots from the per-token representations. Both tasks are trained together with a joint cross-entropy loss. To respect the zero-shot setup, training used English data only. Our hardware limited us to a single epoch, and it shows in the results: 77% intent accuracy and a slot F1 of 0.34.",
         m2title: "Transformer + FastText",
-        m2: "A lighter approach: small transformer (8.2M parameters, two attention heads) with FastText embeddings. We started at 250 dimensions but cut to 100 to reduce overfitting, and applied class weights to handle the heavy imbalance in slot labels (most tokens are just O). Intent F1 dropped to 0.23, but slot F1 reached 0.80.",
+        m2: "A lighter approach: a small transformer (8.2M parameters, two attention heads) on top of FastText embeddings. We started with 250 dimensions and cut them to 100 to reduce overfitting, and used class weights to offset the heavy imbalance in slot labels (most tokens are simply O). Slot F1 reached 0.80, but intent F1 was only 0.23, far below the GRU's 0.64.",
         m3title: "GRU + FastText",
-        m3: "Bidirectional GRU (3.12M parameters, 100-dim FastText, dropout 0.1). Reading in both directions gives each token full left and right context. Intent comes from the final hidden state, slots from per-token hidden states, with both heads sharing the same encoder. This ended up being our best model: Intent F1 0.64, Slot F1 0.88.",
-        resultsTitle: "Results Summary",
+        m3: "A bidirectional GRU (3.12M parameters, 100-dimensional FastText embeddings, dropout 0.1). Reading the sequence in both directions gives every token its full left and right context. Both heads share the same encoder: intent comes from the final hidden state, slots from the per-token hidden states. This turned out to be our best model, with an intent F1 of 0.64 and a slot F1 of 0.88.",
+        resultsTitle: "Results summary",
+        thModel: "Model",
+        thIntent: "Intent F1",
+        thSlot: "Slot F1",
+        results: [
+            { model: "Transformer + XLM-RoBERTa (1 epoch)", intentF1: "—",    slotF1: "0.34", note: "77% intent accuracy · hardware-limited" },
+            { model: "Transformer + FastText",              intentF1: "0.23", slotF1: "0.80", note: "" },
+            { model: "GRU + FastText",                      intentF1: "0.64", slotF1: "0.88", note: "Best overall" },
+        ],
         team: "Polytech Paris-Saclay · ET5 IIM · Team: Antonin Djouder-Fey, Matys Grangaud",
-        hint: "← Close panel to return to the 3D scene.",
+        hint: "← Close this panel to return to the portfolio.",
     },
     fr: {
         year: "2025",
-        title: "NLU multilingue — Détection d'Intention et Remplissage de Slots",
-        tags: ["NLP", "Zero-Shot", "XLM-RoBERTa", "FastText", "GRU", "Transformer", "PyTorch", "Étiquetage BIO"],
-        intro: <>Projet de recherche sur la <strong style={{color:"#eee"}}>compréhension du langage naturel (NLU)</strong>, consistant à construire un système zero-shot multilingue capable de résoudre conjointement la détection d'intention et le remplissage de slots — entraîné en anglais, évalué en français sans aucune donnée française d'entraînement.</>,
+        title: "NLU multilingue — détection d'intention et remplissage de slots",
+        tags: ["TAL", "Zero-shot", "XLM-RoBERTa", "FastText", "GRU", "Transformer", "PyTorch", "Étiquetage BIO"],
+        intro: <>Projet de recherche en <strong style={{color:"#eee"}}>compréhension du langage naturel (NLU)</strong> : un système multilingue zero-shot qui traite conjointement la détection d'intention et le remplissage de slots. Il a été entraîné uniquement sur l'anglais et évalué sur le français, sans aucune donnée d'entraînement en français. Nous avons comparé trois modèles ; le meilleur, un GRU bidirectionnel, a atteint un F1 de 0,88 sur les slots et de 0,64 sur l'intention.</>,
         problemTitle: "Problème",
-        problem: "La plupart des systèmes NLU ont besoin de grandes quantités de données annotées pour chaque langue, ce qui rend la couverture multilingue coûteuse. Le transfert zero-shot contourne ça en entraînant sur une seule langue riche en ressources (l'anglais) et en évaluant directement sur une autre (le français), sans aucune donnée française à l'entraînement. La difficulté, c'est d'apprendre des représentations qui restent pertinentes d'une langue à l'autre, tout en tirant parti de la résolution conjointe des deux tâches.",
-        dataTitle: "Données — Corpus MASSIVE NLU",
-        data: "Chaque fichier par langue contient plus de 16 000 énoncés avec les champs : label d'intention, énoncé annoté (Annot_utt avec tags de slots), scénario et métadonnées de jugement. Seuls l'intention et l'Annot_utt ont été conservés pour l'entraînement.",
+        problem: "La plupart des systèmes NLU demandent un grand jeu de données annotées pour chaque langue prise en charge, ce qui rend la couverture multilingue coûteuse. Le transfert zero-shot contourne ce problème : le modèle est entraîné sur une langue riche en ressources (l'anglais), puis évalué directement sur une autre (le français). Toute la difficulté est d'apprendre des représentations qui se transfèrent d'une langue à l'autre, tout en tirant parti de la résolution conjointe des tâches d'intention et de slots.",
+        dataTitle: "Données — corpus MASSIVE NLU",
+        data: "Chaque fichier de langue contient plus de 16 000 énoncés. Chacun comporte une étiquette d'intention, une version annotée (Annot_utt, qui porte les étiquettes de slots), un scénario et des métadonnées de jugement. Nous n'avons conservé que le champ d'intention et le champ Annot_utt pour l'entraînement.",
         bioTitle: "Stratégie d'alignement BIO",
-        bio: <>Le remplissage de slots est formulé comme un étiquetage de séquence. Chaque token reçoit une étiquette <strong style={{color:"#eee"}}>B-slot</strong> (début), <strong style={{color:"#eee"}}>I-slot</strong> (continuation) ou <strong style={{color:"#eee"}}>O</strong> (hors entité). Les tokenizers multilingues (WordPiece / BPE) fractionnent les mots en sous-tokens, nécessitant un alignement entre les annotations au niveau des mots et les entrées au niveau des tokens. Plutôt que d'aligner par frontières de mots (qui échoue sur les sous-tokens comme "9h30" → ["9", "##h", "30"]), l'alignement est effectué sur les offsets de caractères de l'énoncé original, garantissant une robustesse indépendante de la langue et du schéma de tokenisation.</>,
+        bio: <>Le remplissage de slots est traité comme un étiquetage de séquence : chaque token reçoit l'étiquette <strong style={{color:"#eee"}}>B-slot</strong> (début), <strong style={{color:"#eee"}}>I-slot</strong> (continuation) ou <strong style={{color:"#eee"}}>O</strong> (hors entité). Les tokeniseurs des transformers multilingues (WordPiece / BPE) découpent les mots en sous-tokens : il faut donc aligner les annotations, faites au niveau des mots, sur les entrées, découpées au niveau des tokens. Comme un alignement sur les frontières de mots échoue sur des sous-tokens tels que « 9h30 » → ["9", "##h", "30"], nous avons aligné sur les positions des caractères (offsets) dans l'énoncé original. L'alignement reste ainsi robuste, quels que soient la langue et le schéma de tokenisation.</>,
         modelsTitle: "Modèles",
         m1title: "Transformer + XLM-RoBERTa (BIO)",
-        m1: "Encodeur partagé (XLM-RoBERTa-base, pré-entraîné sur 100 langues) avec deux têtes indépendantes : l'intention depuis le token CLS, les slots depuis les représentations par token. Perte conjointe combinant l'entropie croisée des deux tâches. L'entraînement a été fait exclusivement en anglais pour respecter la contrainte zero-shot. Les limites matérielles nous ont contraints à 1 epoch, ce qui se voit dans les résultats : 77% de précision d'intent, 34% de F1 slot.",
+        m1: "Un encodeur partagé (XLM-RoBERTa-base, pré-entraîné sur 100 langues) avec deux têtes indépendantes : l'intention à partir du token CLS, les slots à partir des représentations de chaque token. Les deux tâches sont entraînées ensemble avec une perte d'entropie croisée conjointe. Pour respecter le cadre zero-shot, l'entraînement s'est fait uniquement sur des données en anglais. Notre matériel nous a limités à une seule epoch, et cela se voit dans les résultats : 77 % d'exactitude sur l'intention et un F1 de 0,34 sur les slots.",
         m2title: "Transformer + FastText",
-        m2: "Une approche plus légère : petit transformer (8,2M paramètres, deux têtes d'attention) avec des embeddings FastText. On a commencé à 250 dimensions puis réduit à 100 pour limiter le surapprentissage, et appliqué des poids de classe pour compenser le fort déséquilibre des labels de slots (la majorité sont des O). Le F1 intent est tombé à 0,23, mais le F1 slot a atteint 0,80.",
+        m2: "Une approche plus légère : un petit transformer (8,2 M de paramètres, deux têtes d'attention) sur des embeddings FastText. Nous sommes partis de 250 dimensions avant de descendre à 100 pour limiter le surapprentissage, et nous avons appliqué des poids de classe pour compenser le fort déséquilibre des étiquettes de slots (la plupart des tokens sont simplement des O). Le F1 sur les slots a atteint 0,80, mais le F1 sur l'intention n'était que de 0,23, loin des 0,64 du GRU.",
         m3title: "GRU + FastText",
-        m3: "GRU bidirectionnel (3,12M paramètres, FastText 100 dimensions, dropout 0,1). Lire dans les deux sens donne à chaque token le contexte complet à gauche et à droite. L'intention vient de l'état caché final, les slots des états cachés par token, les deux têtes partageant le même encodeur. C'est notre meilleur modèle au final : F1 intent 0,64, F1 slot 0,88.",
-        resultsTitle: "Résultats",
-        team: "Polytech Paris-Saclay · ET5 IIM · Équipe : Antonin Djouder-Fey, Matys Grangaud",
-        hint: "← Fermer le panneau pour revenir à la scène 3D.",
+        m3: "Un GRU bidirectionnel (3,12 M de paramètres, embeddings FastText de 100 dimensions, dropout de 0,1). Lire la séquence dans les deux sens donne à chaque token tout son contexte, à gauche comme à droite. Les deux têtes partagent le même encodeur : l'intention vient de l'état caché final, les slots des états cachés de chaque token. C'est ce modèle qui a donné nos meilleurs résultats, avec un F1 de 0,64 sur l'intention et de 0,88 sur les slots.",
+        resultsTitle: "Synthèse des résultats",
+        thModel: "Modèle",
+        thIntent: "F1 intention",
+        thSlot: "F1 slots",
+        results: [
+            { model: "Transformer + XLM-RoBERTa (1 epoch)", intentF1: "—",    slotF1: "0,34", note: "77 % d'exactitude sur l'intention · limité par le matériel" },
+            { model: "Transformer + FastText",              intentF1: "0,23", slotF1: "0,80", note: "" },
+            { model: "GRU + FastText",                      intentF1: "0,64", slotF1: "0,88", note: "Meilleur modèle" },
+        ],
+        team: "Polytech Paris-Saclay · ET5 IIM · Équipe : Antonin Djouder-Fey, Matys Grangaud",
+        hint: "← Fermez ce panneau pour revenir au portfolio.",
     },
 };
 
@@ -59,15 +75,9 @@ const S = {
     section: { color:"#aaa", lineHeight:1.85, marginTop:0 },
     p:       { marginBottom:12, marginTop:0 },
     hr:      { border:"none", borderTop:"1px solid rgba(255,255,255,0.07)", margin:"26px 0" },
-    hint:    { color:"#555", fontSize:12 },
+    hint:    { color:"#8f9bbd", fontSize:12 },
     team:    { color:"#888", fontSize:13, fontStyle:"italic" as const },
 };
-
-const RESULTS = [
-    { model: "Transformer XLM-RoBERTa (1 epoch)", intentF1: "—", slotF1: "0.34", note: "Hardware limited" },
-    { model: "Transformer + FastText",             intentF1: "0.23", slotF1: "0.80", note: "" },
-    { model: "GRU + FastText",                     intentF1: "0.64", slotF1: "0.88", note: "Best overall" },
-];
 
 export default function NLU() {
     const { lang } = useLang();
@@ -117,20 +127,20 @@ export default function NLU() {
                 <h2 style={S.h2}>{t.resultsTitle}</h2>
                 <table style={{borderCollapse:"collapse", fontSize:13, color:"#aaa", width:"100%", maxWidth:560}}>
                     <thead>
-                        <tr style={{color:"#777", borderBottom:"1px solid rgba(255,255,255,0.1)"}}>
-                            <th style={{textAlign:"left", padding:"6px 12px 6px 0", fontWeight:500}}>Model</th>
-                            <th style={{textAlign:"center", padding:"6px 12px", fontWeight:500}}>Intent F1</th>
-                            <th style={{textAlign:"center", padding:"6px 12px", fontWeight:500}}>Slot F1</th>
+                        <tr style={{color:"#8f9bbd", borderBottom:"1px solid rgba(255,255,255,0.1)"}}>
+                            <th style={{textAlign:"left", padding:"6px 12px 6px 0", fontWeight:500}}>{t.thModel}</th>
+                            <th style={{textAlign:"center", padding:"6px 12px", fontWeight:500}}>{t.thIntent}</th>
+                            <th style={{textAlign:"center", padding:"6px 12px", fontWeight:500}}>{t.thSlot}</th>
                             <th style={{textAlign:"left", padding:"6px 0 6px 12px", fontWeight:500}}></th>
                         </tr>
                     </thead>
                     <tbody>
-                        {RESULTS.map(r => (
+                        {t.results.map(r => (
                             <tr key={r.model} style={{borderBottom:"1px solid rgba(255,255,255,0.05)"}}>
                                 <td style={{padding:"8px 12px 8px 0"}}>{r.model}</td>
-                                <td style={{textAlign:"center", padding:"8px 12px", color: r.intentF1 === "—" ? "#555" : "#b57bff"}}>{r.intentF1}</td>
+                                <td style={{textAlign:"center", padding:"8px 12px", color: r.intentF1 === "—" ? "#8f9bbd" : "#b57bff"}}>{r.intentF1}</td>
                                 <td style={{textAlign:"center", padding:"8px 12px", color:"#b57bff"}}>{r.slotF1}</td>
-                                <td style={{padding:"8px 0 8px 12px", color:"#666", fontSize:11}}>{r.note}</td>
+                                <td style={{padding:"8px 0 8px 12px", color:"#8f9bbd", fontSize:11}}>{r.note}</td>
                             </tr>
                         ))}
                     </tbody>

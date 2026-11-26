@@ -5,21 +5,21 @@ import TagList from "../../components/TagList";
 const T = {
     en: {
         meta: "2026 · Team · 6 people",
-        title: ["Sustainable development", "awareness app"],
-        tags: ["SolidJS", "TypeScript", "Go", "PostgreSQL", "Docker", "Nginx", "Anubis", "Vite PWA"],
-        p1: <>Gamified carbon footprint reduction platform built around an <strong style={{color:"#eee"}}>interactive virtual house</strong> where the user navigates with an avatar. Real ecological actions visually evolve the environment.</>,
-        p2: <>Three pillars: <strong style={{color:"#eee"}}>carbon evaluation</strong> (housing, food, transport, consumption), <strong style={{color:"#eee"}}>gamified engagement</strong> (educational mini-games: Trilogique, Light & Shadow, Eco-Grid) and <strong style={{color:"#eee"}}>social dynamics</strong> (messaging, groups, leaderboard).</>,
-        p3: <>JWT authentication, RESTful API, offline mode via Service Workers, containerised deployment behind Nginx + Anubis (bot protection).</>,
-        hint: "← Close panel to return to the 3D scene.",
+        title: ["Eco App", "Sustainability awareness app"],
+        tags: ["SolidJS", "TypeScript", "Go", "PostgreSQL", "Docker", "nginx", "Anubis", "Vite PWA"],
+        p1: <>A gamified platform that helps users reduce their carbon footprint, built around an <strong style={{color:"#eee"}}>interactive virtual house</strong> they explore with an avatar. Real-life ecological actions visibly change the virtual environment.</>,
+        p2: <>The app rests on three pillars: <strong style={{color:"#eee"}}>carbon evaluation</strong> (housing, food, transport, consumption); <strong style={{color:"#eee"}}>gamified engagement</strong> through educational mini-games (Trilogique, Light & Shadow, Eco-Grid); and <strong style={{color:"#eee"}}>social features</strong> (messaging, groups, leaderboard).</>,
+        p3: <>Under the hood: JWT authentication, a REST API, offline mode through Service Workers, and a containerised deployment behind nginx and Anubis (bot protection).</>,
+        hint: "← Close this panel to return to the portfolio.",
     },
     fr: {
         meta: "2026 · Équipe · 6 pers.",
-        title: ["Application de sensibilisation", "au développement durable"],
-        tags: ["SolidJS", "TypeScript", "Go", "PostgreSQL", "Docker", "Nginx", "Anubis", "Vite PWA"],
-        p1: <>Plateforme gamifiée de réduction de l'empreinte carbone articulée autour d'une <strong style={{color:"#eee"}}>maison virtuelle interactive</strong> où l'utilisateur navigue avec un avatar. Les actions écologiques réelles font évoluer visuellement l'environnement.</>,
-        p2: <>Trois piliers : <strong style={{color:"#eee"}}>évaluation carbone</strong> (logement, alimentation, transport, consommation), <strong style={{color:"#eee"}}>engagement ludique</strong> (mini-jeux pédagogiques : Trilogique, Light & Shadow, Eco-Grid) et <strong style={{color:"#eee"}}>dynamique sociale</strong> (messagerie, groupes, leaderboard).</>,
-        p3: <>Authentification JWT, API RESTful, mode hors-ligne via Service Workers, déploiement containerisé derrière Nginx + Anubis (protection anti-bot).</>,
-        hint: "← Fermer le panneau pour revenir à la scène 3D.",
+        title: ["Éco App", "Sensibilisation au développement durable"],
+        tags: ["SolidJS", "TypeScript", "Go", "PostgreSQL", "Docker", "nginx", "Anubis", "Vite PWA"],
+        p1: <>Une plateforme ludique qui aide l'utilisateur à réduire son empreinte carbone, construite autour d'une <strong style={{color:"#eee"}}>maison virtuelle interactive</strong> qu'il explore avec un avatar. Ses actions écologiques réelles font évoluer visuellement l'environnement virtuel.</>,
+        p2: <>L'application repose sur trois piliers : l'<strong style={{color:"#eee"}}>évaluation carbone</strong> (logement, alimentation, transport, consommation) ; l'<strong style={{color:"#eee"}}>engagement par le jeu</strong>, avec des mini-jeux pédagogiques (Trilogique, Light & Shadow, Eco-Grid) ; et une <strong style={{color:"#eee"}}>dimension sociale</strong> (messagerie, groupes, classement).</>,
+        p3: <>Côté technique : authentification JWT, API REST, mode hors ligne grâce aux Service Workers et déploiement conteneurisé derrière nginx et Anubis (protection anti-bots).</>,
+        hint: "← Fermez ce panneau pour revenir au portfolio.",
     },
 };
 
@@ -31,7 +31,7 @@ const S = {
     section: { color:"#aaa", lineHeight:1.85, marginTop:20 },
     bullet: { marginBottom:10 },
     hr: { border:"none", borderTop:"1px solid rgba(255,255,255,0.07)", margin:"28px 0" },
-    hint: { color:"#555", fontSize:12 },
+    hint: { color:"#8f9bbd", fontSize:12 },
     img: { width:"100%", maxWidth:580, borderRadius:6, margin:"16px 0", border:"1px solid rgba(255,255,255,0.08)" },
 };
 
@@ -48,7 +48,7 @@ export default function EcoApp() {
                 <p style={S.bullet}>{t.p2}</p>
                 <p style={S.bullet}>{t.p3}</p>
             </div>
-            <img src="/projects/EcoApp/EcoAppDemo.png" alt="EcoApp demo" style={S.img} />
+            <img src="/projects/EcoApp/EcoAppDemo.png" alt="Eco App demo" style={S.img} />
             <img src="/projects/EcoApp/Services.png"   alt="Services architecture" style={S.img} />
             <hr style={S.hr} />
             <a

@@ -5,12 +5,12 @@ const CARDS = [
         key: "problem",
         color: "#e76f51",
         en: {
-            title: "Problem Solving",
-            body: "I approach problems by breaking them down before writing any code. I've found that time spent understanding the constraints saves more time than jumping straight to implementation.",
+            title: "Problem solving",
+            body: "I break a problem down before writing any code. I've found that taking the time to understand the constraints up front pays off more than jumping straight into implementation.",
         },
         fr: {
             title: "Résolution de problèmes",
-            body: "J'aborde les problèmes en les décomposant avant d'écrire la moindre ligne de code. Le temps passé à comprendre les contraintes en amont est presque toujours plus rentable que de foncer dans l'implémentation.",
+            body: "Je décompose un problème avant d'écrire la moindre ligne de code. J'ai constaté que prendre le temps de comprendre les contraintes en amont est plus rentable que de se lancer directement dans l'implémentation.",
         },
     },
     {
@@ -18,11 +18,11 @@ const CARDS = [
         color: "#4361ee",
         en: {
             title: "Autonomy",
-            body: "I'm comfortable working independently and managing my own pace across long projects. I don't need constant supervision to stay on track, but I know when to ask for input.",
+            body: "I work independently and manage my own pace on long projects. I stay on track without constant supervision, but I know when to ask for input.",
         },
         fr: {
             title: "Autonomie",
-            body: "Je suis à l'aise pour travailler de manière indépendante et gérer mon rythme sur des projets longs. Je n'ai pas besoin d'un suivi constant pour rester dans le bon sens, mais je sais aussi quand solliciter un avis.",
+            body: "Je travaille de façon indépendante et je gère mon propre rythme sur les projets longs. Je garde le cap sans suivi constant, mais je sais quand solliciter un avis.",
         },
     },
     {
@@ -30,11 +30,11 @@ const CARDS = [
         color: "#06d6a0",
         en: {
             title: "Teamwork",
-            body: "Most of my academic projects were done in teams of 2 to 4. I've learned to split work efficiently, share context clearly, and integrate contributions without creating conflicts.",
+            body: "Most of my academic projects were carried out in teams of 2 to 4. I've learned to split the work efficiently, share context clearly and integrate everyone's contributions without conflicts.",
         },
         fr: {
             title: "Travail en équipe",
-            body: "La plupart de mes projets académiques ont été réalisés en équipe de 2 à 4 personnes. J'ai appris à répartir le travail efficacement, à partager le contexte clairement et à intégrer les contributions sans créer de conflits.",
+            body: "La plupart de mes projets académiques ont été menés en équipes de 2 à 4 personnes. J'ai appris à répartir le travail efficacement, à partager le contexte clairement et à intégrer les contributions de chacun sans conflits.",
         },
     },
     {
@@ -42,35 +42,35 @@ const CARDS = [
         color: "#a855f7",
         en: {
             title: "Adaptability",
-            body: "I've had to switch tools, languages, and approaches mid-project more than once. I adapt quickly to new constraints, whether technical, organisational, or time-related.",
+            body: "More than once, I've had to switch tools, languages and approaches mid-project. I adapt quickly to new constraints, whether they are technical, organisational or time-related.",
         },
         fr: {
             title: "Adaptabilité",
-            body: "J'ai dû changer d'outils, de langages et d'approches en cours de projet à plusieurs reprises. Je m'adapte rapidement aux nouvelles contraintes, qu'elles soient techniques, organisationnelles ou temporelles.",
+            body: "Il m'est arrivé plusieurs fois de changer d'outils, de langages et d'approche en cours de projet. Je m'adapte vite aux nouvelles contraintes, qu'elles soient techniques, organisationnelles ou liées aux délais.",
         },
     },
     {
         key: "critical",
         color: "#ffd166",
         en: {
-            title: "Critical Thinking",
-            body: "I question assumptions before accepting them, including my own. I try to distinguish between what I know, what I think I know, and what I'm guessing, especially when making technical decisions.",
+            title: "Critical thinking",
+            body: "I question assumptions before accepting them, my own included. I try to separate what I know from what I think I know and what I'm only guessing, especially when making technical decisions.",
         },
         fr: {
             title: "Esprit critique",
-            body: "Je remets en question les hypothèses avant de les accepter, y compris les miennes. J'essaie de distinguer ce que je sais, ce que je crois savoir et ce que je suppose, surtout lors de décisions techniques.",
+            body: "Je remets en question les hypothèses avant de les accepter, y compris les miennes. J'essaie de distinguer ce que je sais, ce que je crois savoir et ce que je ne fais que supposer, surtout lors de décisions techniques.",
         },
     },
     {
         key: "learning",
         color: "#3a86ff",
         en: {
-            title: "Learning Agility",
-            body: "I pick up new technologies quickly by reading documentation and looking at working examples. I don't need a course structure to learn something; I navigate by problem.",
+            title: "Learning agility",
+            body: "I pick up new technologies quickly from documentation and working examples. I don't need a structured course: I learn by working through the problem in front of me.",
         },
         fr: {
-            title: "Agilité d'apprentissage",
-            body: "J'assimile rapidement de nouvelles technologies en lisant la documentation et en étudiant des exemples fonctionnels. Je n'ai pas besoin d'un cadre de formation structuré pour apprendre quelque chose : j'avance par problème.",
+            title: "Apprentissage rapide",
+            body: "J'assimile rapidement une nouvelle technologie à partir de la documentation et d'exemples fonctionnels. Je n'ai pas besoin d'une formation structurée : j'apprends en m'attaquant au problème à résoudre.",
         },
     },
 ];
@@ -104,7 +104,7 @@ const S = {
         color: "#999", fontSize: 13, lineHeight: 1.8, margin: 0,
     },
     hr: { border: "none", borderTop: "1px solid rgba(255,255,255,0.06)", margin: "28px 0" },
-    hint: { color: "#555", fontSize: 13 },
+    hint: { color: "#8f9bbd", fontSize: 13 },
 };
 
 export default function SoftSkills() {
@@ -127,7 +127,7 @@ export default function SoftSkills() {
                 })}
             </div>
             <hr style={S.hr} />
-            <p style={S.hint}>{isEn ? "← Close the panel to return to the 3D scene." : "← Fermer le panneau pour revenir à la scène 3D."}</p>
+            <p style={S.hint}>{isEn ? "← Close this panel to return to the portfolio." : "← Fermez ce panneau pour revenir au portfolio."}</p>
         </div>
     );
 }

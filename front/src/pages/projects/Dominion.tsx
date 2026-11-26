@@ -4,27 +4,27 @@ import TagList from "../../components/TagList";
 const T = {
     en: {
         year: "2024",
-        title: "Dominion — Card Game in C++",
-        tags: ["C++", "OpenGL", "MiniAudio", "Game Logic", "Deck-Building", "UI"],
+        title: "Dominion — card game in C++",
+        tags: ["C++", "OpenGL", "MiniAudio", "Game logic", "Deck-building", "UI"],
         proud: "One of the projects I'm most proud of.",
-        p1: "Full recreation of the Dominion deck-building card game, written entirely in C++. The project covers the complete game loop: drawing cards, playing actions, buying from the supply, passing turns, and resolving end-game scoring — all faithful to the original rules.",
-        uiTitle: "Full UI in OpenGL",
-        p2: "The part I'm particularly proud of is the graphical interface, built from scratch with OpenGL. Rather than using a ready-made UI toolkit, we designed and implemented multiple custom components: card rendering with layout and layering, interactive buttons with hover and click states, a scrollable supply board, hand display, and turn-phase indicators. Each component was built as a reusable piece and composed into the full game view.",
-        p3: "Audio feedback was handled with MiniAudio, adding sound on card play and phase transitions. The whole thing runs smoothly, which required careful attention to render batching and state management across components.",
+        p1: "A full recreation of the Dominion deck-building card game, written entirely in C++. It implements the complete game loop, faithful to the original rules: drawing cards, playing actions, buying from the supply, passing turns and scoring at the end of the game.",
+        uiTitle: "A custom OpenGL interface",
+        p2: "The graphical interface is the highlight. We built it from scratch in OpenGL, with no ready-made UI toolkit, designing and implementing our own components: card rendering with layout and layering, buttons with hover and click states, a scrollable supply board, the hand display and turn-phase indicators. Each component is reusable, and together they make up the full game view.",
+        p3: "MiniAudio adds sound when a card is played and at each phase transition. Keeping the game smooth took careful work on render batching and on state management across components.",
         team: "Academic project · Polytech Paris-Saclay · 2024 · Matys Grangaud, Rémi Giuseppi",
-        hint: "← Close panel to return to the 3D scene.",
+        hint: "← Close this panel to return to the portfolio.",
     },
     fr: {
         year: "2024",
-        title: "Dominion — Jeu de cartes en C++",
-        tags: ["C++", "OpenGL", "MiniAudio", "Logique de jeu", "Deck-Building", "UI"],
-        proud: "Un des projets dont je suis le plus fier.",
-        p1: "Recréation complète du jeu de cartes Dominion, écrite entièrement en C++. Le projet couvre l'intégralité de la boucle de jeu : piocher des cartes, jouer des actions, acheter dans la réserve, passer les tours et calculer le score en fin de partie, fidèlement aux règles originales.",
-        uiTitle: "Interface complète en OpenGL",
-        p2: "La partie dont je suis particulièrement fier est l'interface graphique, construite de zéro avec OpenGL. Plutôt que d'utiliser un toolkit UI existant, nous avons conçu et implémenté plusieurs composants personnalisés : rendu des cartes avec mise en page et superposition, boutons interactifs avec états de survol et de clic, plateau de réserve défilable, affichage de la main et indicateurs de phase de tour. Chaque composant a été construit comme une pièce réutilisable et assemblé dans la vue de jeu complète.",
-        p3: "Les retours sonores ont été gérés avec MiniAudio, ajoutant du son lors des jeux de cartes et des transitions de phase. L'ensemble tourne fluidement, ce qui a nécessité une attention particulière au batching du rendu et à la gestion d'état entre les composants.",
+        title: "Dominion — jeu de cartes en C++",
+        tags: ["C++", "OpenGL", "MiniAudio", "Logique de jeu", "Deck-building", "Interface"],
+        proud: "L'un des projets dont je suis le plus fier.",
+        p1: "Une recréation complète du jeu de cartes Dominion (deck-building), entièrement écrite en C++. Elle implémente toute la boucle de jeu, fidèle aux règles originales : pioche, actions, achats dans la réserve, passage des tours et décompte des points en fin de partie.",
+        uiTitle: "Une interface OpenGL sur mesure",
+        p2: "L'interface graphique est le point fort du projet. Nous l'avons construite de zéro avec OpenGL, sans bibliothèque d'interface toute faite, en concevant et en implémentant nos propres composants : rendu des cartes avec mise en page et superposition, boutons réactifs au survol et au clic, plateau de réserve défilant, affichage de la main et indicateurs de phase de tour. Chaque composant est réutilisable, et leur assemblage forme la vue de jeu complète.",
+        p3: "MiniAudio ajoute du son quand une carte est jouée et à chaque changement de phase. Pour que le jeu reste fluide, nous avons particulièrement soigné le regroupement des appels de rendu (batching) et la gestion d'état entre les composants.",
         team: "Projet académique · Polytech Paris-Saclay · 2024 · Matys Grangaud, Rémi Giuseppi",
-        hint: "← Fermer le panneau pour revenir à la scène 3D.",
+        hint: "← Fermez ce panneau pour revenir au portfolio.",
     },
 };
 
@@ -36,7 +36,7 @@ const S = {
     section: { color:"#aaa", lineHeight:1.85, marginTop:20 },
     bullet: { marginBottom:10 },
     hr: { border:"none", borderTop:"1px solid rgba(255,255,255,0.07)", margin:"28px 0" },
-    hint: { color:"#555", fontSize:12 },
+    hint: { color:"#8f9bbd", fontSize:12 },
 };
 
 export default function Dominion() {

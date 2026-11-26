@@ -6,19 +6,21 @@ const T = {
         meta: "English certification · TOEIC",
         sub: "Test of English for International Communication",
         tags: ["TOEIC", "English", "C1"],
-        row1year: "2024", row1score: "970 / 990", row1ctx: "Independent",
-        row2year: "2025", row2score: "980 / 990", row2ctx: "University (Polytech Paris-Saclay)",
+        thYear: "Year", thScore: "Score", thCtx: "Context",
+        row1year: "2024", row1score: "970 / 990", row1ctx: "Taken independently",
+        row2year: "2025", row2score: "980 / 990", row2ctx: "Taken through Polytech Paris-Saclay",
         level: "Level C1 — Proficient",
-        hint: "← Close panel to return to the 3D scene.",
+        hint: "← Close this panel to return to the portfolio.",
     },
     fr: {
-        meta: "Certification anglais · TOEIC",
+        meta: "Certification d'anglais · TOEIC",
         sub: "Test of English for International Communication",
         tags: ["TOEIC", "Anglais", "C1"],
-        row1year: "2024", row1score: "970 / 990", row1ctx: "Indépendant",
-        row2year: "2025", row2score: "980 / 990", row2ctx: "Université (Polytech Paris-Saclay)",
-        level: "Niveau C1 — Courant",
-        hint: "← Fermer le panneau pour revenir à la scène 3D.",
+        thYear: "Année", thScore: "Score", thCtx: "Contexte",
+        row1year: "2024", row1score: "970 / 990", row1ctx: "Passé à titre individuel",
+        row2year: "2025", row2score: "980 / 990", row2ctx: "Passé via Polytech Paris-Saclay",
+        level: "Niveau C1 — Expérimenté",
+        hint: "← Fermez ce panneau pour revenir au portfolio.",
     },
 };
 
@@ -34,7 +36,7 @@ const S = {
     score:  { color:"#06d6a0", fontWeight:700, fontSize:18 },
     level:  { color:"#aaa", marginTop:20, fontSize:14 },
     hr:     { border:"none", borderTop:"1px solid rgba(255,255,255,0.07)", margin:"28px 0" },
-    hint:   { color:"#555", fontSize:12 },
+    hint:   { color:"#8f9bbd", fontSize:12 },
 };
 
 export default function Toeic() {
@@ -50,21 +52,21 @@ export default function Toeic() {
             <table style={S.table}>
                 <thead>
                     <tr>
-                        <th style={S.th}>Année</th>
-                        <th style={S.th}>Score</th>
-                        <th style={S.th}>Contexte</th>
+                        <th style={S.th}>{t.thYear}</th>
+                        <th style={S.th}>{t.thScore}</th>
+                        <th style={S.th}>{t.thCtx}</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td style={S.td}>{t.row1year}</td>
-                        <td style={{...S.td, ...S.score}}>{t.row1score}</td>
-                        <td style={S.td}>{t.row1ctx}</td>
-                    </tr>
-                    <tr>
                         <td style={S.td}>{t.row2year}</td>
                         <td style={{...S.td, ...S.score}}>{t.row2score}</td>
                         <td style={S.td}>{t.row2ctx}</td>
+                    </tr>
+                    <tr>
+                        <td style={S.td}>{t.row1year}</td>
+                        <td style={{...S.td, ...S.score}}>{t.row1score}</td>
+                        <td style={S.td}>{t.row1ctx}</td>
                     </tr>
                 </tbody>
             </table>

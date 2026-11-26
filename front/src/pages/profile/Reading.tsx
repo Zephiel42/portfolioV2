@@ -11,38 +11,39 @@ const T = {
         profileTitle: "My reading profile",
         genre: {
             label: "Genre",
-            value: "Fantasy — primarily, but reads across all genres",
+            value: "Mostly fantasy, but I read across all genres",
         },
         author: { label: "Favourite author", value: "Bernard Werber" },
         series: {
             label: "Favourite series",
             value: "The Farseer cycles (Robin Hobb)",
-            note: "Three trilogies - the first remains a firm favourite. Royal Assassin is a highlight.",
+            note: "Three trilogies — the first remains a firm favourite, and Royal Assassin is a highlight.",
         },
         mention: {
             label: "Honourable mention",
-            value: "Foundation trilogy - Isaac Asimov",
+            value: "The Foundation trilogy (Isaac Asimov)",
         },
         current: {
             label: "Currently reading",
-            value: "Alternating between light novels, standalone fantasy, and technical books depending on motivation.",
+            value: "Alternating between light novels, standalone fantasy and technical books, depending on my motivation.",
         },
         fantasyTitle: "Why fantasy?",
         fantasy:
-            "Fantasy gives stories room that realism doesn't — centuries-long politics, magic with actual rules, characters put through things that feel strange and human at the same time. Personally I appreciate that mix of simple and complex.",
+            "Fantasy gives stories room that realism doesn't: centuries-long politics, magic with real rules, characters put through things that feel both strange and very human. Personally, I appreciate that mix of simple and complex.",
         recTitle: "Community recommendations",
         recIntro:
-            "Read something you loved and want to share? Drop it below, the most voted titles rise to the top. Any genre welcome, English or French preferred. An unsubtle way to find new reads, so add anything you enjoyed.",
+            "Read something you loved and want to share it? Add it below; the most-voted titles rise to the top. Any genre is welcome, preferably in English or French. It's an unsubtle way for me to find new reads, so add anything you enjoyed.",
         recEmpty: "No recommendations yet — be the first!",
         votes: (n: number) => (n === 1 ? "1 vote" : `${n} votes`),
+        remaining: (n: number) => (n === 1 ? "1 character left" : `${n} characters left`),
         formTitle: "Recommend a book",
         formBook: "Title *",
         formAuthor: "Author (optional)",
         formSubmit: "Recommend",
         formSending: "Sending…",
         formDone: "Thanks! Vote counted.",
-        formError: "Something went wrong.",
-        hint: "← Close panel to return to the 3D scene.",
+        formError: "Something went wrong. Please try again.",
+        hint: "← Close this panel to return to the portfolio.",
     },
     fr: {
         meta: "Lectures · Livres",
@@ -50,38 +51,39 @@ const T = {
         profileTitle: "Mon profil de lecteur",
         genre: {
             label: "Genre",
-            value: "Fantaisie — principalement, mais tous genres confondus",
+            value: "Surtout de la fantasy, mais je lis tous les genres",
         },
         author: { label: "Auteur préféré", value: "Bernard Werber" },
         series: {
             label: "Série préférée",
             value: "Les cycles de l'Assassin (Robin Hobb)",
-            note: "Trois trilogies — la première reste la favorite. L'Assassin Royal est un incontournable.",
+            note: "Trois trilogies — la première reste ma préférée, et L'Assassin royal est un incontournable.",
         },
         mention: {
             label: "Mention honorable",
-            value: "Trilogie Fondation — Isaac Asimov",
+            value: "La trilogie Fondation (Isaac Asimov)",
         },
         current: {
-            label: "En cours",
-            value: "J'alterne entre light novels, romans fantasy indépendants et livres techniques selon la motivation.",
+            label: "En ce moment",
+            value: "J'alterne entre light novels, romans de fantasy indépendants et livres techniques, selon ma motivation.",
         },
-        fantasyTitle: "Pourquoi la fantaisie ?",
+        fantasyTitle: "Pourquoi la fantasy ?",
         fantasy:
-            "La fantasy donne aux histoires une liberté que le réalisme n'autorise pas vraiment, des siècles de politique, de la magie avec de vraies règles, des personnages mis à l'épreuve de façons à la fois étranges et très humaines. Et personnellement j'apprecie cette approche a la fois simple et complexe.",
+            "La fantasy offre aux histoires une liberté que le réalisme n'autorise pas : des siècles d'intrigues politiques, une magie qui obéit à de vraies règles, des personnages mis à l'épreuve de façon à la fois étrange et très humaine. Et personnellement, j'apprécie ce mélange de simplicité et de complexité.",
         recTitle: "Recommandations de la communauté",
         recIntro:
-            "Vous avez lu quelque chose d'excellent et vous voulez le partager ? Déposez-le ci-dessous, les titres les plus votés remontent en haut. Tous les genres bienvenus, anglais ou français de préférence. Une façon peu subtile de trouver de nouvelles lectures.",
-        recEmpty: "Pas encore de recommandations.",
+            "Vous avez adoré un livre et vous voulez le partager ? Ajoutez-le ci-dessous : les titres les plus votés remontent en tête. Tous les genres sont les bienvenus, idéalement en anglais ou en français. C'est une façon peu subtile pour moi de trouver de nouvelles lectures, alors n'hésitez pas à ajouter tout ce que vous avez aimé.",
+        recEmpty: "Pas encore de recommandation — soyez le premier !",
         votes: (n: number) => (n === 1 ? "1 vote" : `${n} votes`),
+        remaining: (n: number) => (n <= 1 ? `${n} caractère restant` : `${n} caractères restants`),
         formTitle: "Recommander un livre",
         formBook: "Titre *",
-        formAuthor: "Auteur (optionnel)",
+        formAuthor: "Auteur (facultatif)",
         formSubmit: "Recommander",
         formSending: "Envoi…",
-        formDone: "Merci ! Vote enregistré.",
-        formError: "Une erreur est survenue.",
-        hint: "← Fermer le panneau pour revenir à la scène 3D.",
+        formDone: "Merci ! Vote enregistré.",
+        formError: "Une erreur est survenue. Veuillez réessayer.",
+        hint: "← Fermez ce panneau pour revenir au portfolio.",
     },
 };
 
@@ -227,7 +229,7 @@ const S = {
         marginTop: 4,
     },
     feedback: { fontSize: 13, marginTop: 10 },
-    hint: { color: "#555", fontSize: 12 },
+    hint: { color: "#8f9bbd", fontSize: 12 },
 };
 
 // ---------------------------------------------------------------------------
@@ -367,13 +369,13 @@ export default function Reading() {
                         <div
                             style={{
                                 fontSize: 11,
-                                color: "#555",
+                                color: "#8f9bbd",
                                 textAlign: "right",
                                 marginTop: -8,
                                 marginBottom: 8,
                             }}
                         >
-                            {100 - bookTitle.length} remaining
+                            {t.remaining(100 - bookTitle.length)}
                         </div>
                     )}
                     <input
@@ -387,13 +389,13 @@ export default function Reading() {
                         <div
                             style={{
                                 fontSize: 11,
-                                color: "#555",
+                                color: "#8f9bbd",
                                 textAlign: "right",
                                 marginTop: -8,
                                 marginBottom: 8,
                             }}
                         >
-                            {80 - author.length} remaining
+                            {t.remaining(80 - author.length)}
                         </div>
                     )}
                     <button
@@ -422,7 +424,7 @@ export default function Reading() {
             <div style={S.section}>
                 <div style={S.sTitle}>{t.recTitle}</div>
                 {books.length === 0 ? (
-                    <div style={{ color: "#555", fontSize: 13 }}>
+                    <div style={{ color: "#8f9bbd", fontSize: 13 }}>
                         {t.recEmpty}
                     </div>
                 ) : (

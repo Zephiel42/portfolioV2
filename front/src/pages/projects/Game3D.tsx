@@ -4,21 +4,21 @@ import TagList from "../../components/TagList";
 const T = {
     en: {
         meta: "2025 · Hope Seekers · Team · 3 people",
-        title: ["3D web multiplayer game", "real-time"],
+        title: ["Real-time multiplayer", "3D web game"],
         tags: ["React", "Next.js", "Three.js", "WebGL", "Go", "WebSocket", "Protobuf", "PostgreSQL", "Docker"],
-        p1: <>Space exploration and conquest game inspired by <em>.io</em> games, with real-time 3D rendering via <strong style={{color:"#eee"}}>Three.js / WebGL</strong> and multiplayer synchronisation via <strong style={{color:"#eee"}}>WebSockets + Protobuf</strong>.</>,
-        p2: <>Multi-service architecture: <code style={{color:"#e76f51"}}>back_auths</code> (JWT), <code style={{color:"#e76f51"}}> back_database</code> (PostgreSQL), <code style={{color:"#e76f51"}}> back_game</code> (real-time logic in Go), <code style={{color:"#e76f51"}}> front_game</code> (Next.js + Three.js). Deployed via Docker Compose.</>,
-        p3: <>Backend in <strong style={{color:"#eee"}}>Go (Gin)</strong> chosen for its performance and low memory footprint — used by Uber, Google, Netflix. Hot-reload via Air in development.</>,
-        hint: "← Close panel to return to the 3D scene.",
+        p1: <>A space exploration and conquest game inspired by <em>.io</em> games. The 3D scene is rendered in real time with <strong style={{color:"#eee"}}>Three.js / WebGL</strong>, and players are kept in sync through <strong style={{color:"#eee"}}>WebSockets and Protobuf</strong>.</>,
+        p2: <>The project is split into four services, deployed with Docker Compose: <code style={{color:"#e76f51"}}>back_auths</code> (JWT authentication), <code style={{color:"#e76f51"}}>back_database</code> (PostgreSQL), <code style={{color:"#e76f51"}}>back_game</code> (real-time game logic in Go) and <code style={{color:"#e76f51"}}>front_game</code> (Next.js + Three.js).</>,
+        p3: <>The backend is written in <strong style={{color:"#eee"}}>Go with Gin</strong>, chosen for its performance and low memory footprint. Air provides hot reload during development.</>,
+        hint: "← Close this panel to return to the portfolio.",
     },
     fr: {
         meta: "2025 · Hope Seekers · Équipe · 3 pers.",
-        title: ["Développement d'un jeu web 3D", "multijoueur temps réel"],
+        title: ["Jeu web 3D", "multijoueur en temps réel"],
         tags: ["React", "Next.js", "Three.js", "WebGL", "Go", "WebSocket", "Protobuf", "PostgreSQL", "Docker"],
-        p1: <>Jeu d'exploration et de conquête spatiale inspiré des jeux <em>.io</em>, avec rendu 3D temps réel via <strong style={{color:"#eee"}}>Three.js / WebGL</strong> et synchronisation multijoueur via <strong style={{color:"#eee"}}>WebSockets + Protobuf</strong>.</>,
-        p2: <>Architecture multi-services : <code style={{color:"#e76f51"}}>back_auths</code> (JWT), <code style={{color:"#e76f51"}}> back_database</code> (PostgreSQL), <code style={{color:"#e76f51"}}> back_game</code> (logique temps réel en Go), <code style={{color:"#e76f51"}}> front_game</code> (Next.js + Three.js). Déploiement via Docker Compose.</>,
-        p3: <>Backend en <strong style={{color:"#eee"}}>Go (Gin)</strong> choisi pour ses performances et sa faible consommation mémoire — utilisé par Uber, Google, Netflix. Hot-reload via Air en développement.</>,
-        hint: "← Fermer le panneau pour revenir à la scène 3D.",
+        p1: <>Un jeu d'exploration et de conquête spatiale inspiré des jeux <em>.io</em>. La scène 3D est rendue en temps réel avec <strong style={{color:"#eee"}}>Three.js / WebGL</strong>, et les joueurs sont synchronisés grâce aux <strong style={{color:"#eee"}}>WebSockets et à Protobuf</strong>.</>,
+        p2: <>Le projet est découpé en quatre services, déployés avec Docker Compose : <code style={{color:"#e76f51"}}>back_auths</code> (authentification JWT), <code style={{color:"#e76f51"}}>back_database</code> (PostgreSQL), <code style={{color:"#e76f51"}}>back_game</code> (logique de jeu en temps réel, en Go) et <code style={{color:"#e76f51"}}>front_game</code> (Next.js + Three.js).</>,
+        p3: <>Le backend est écrit en <strong style={{color:"#eee"}}>Go avec Gin</strong>, choisi pour ses performances et sa faible empreinte mémoire. Air assure le rechargement à chaud pendant le développement.</>,
+        hint: "← Fermez ce panneau pour revenir au portfolio.",
     },
 };
 
@@ -30,7 +30,7 @@ const S = {
     section: { color:"#aaa", lineHeight:1.85, marginTop:20 },
     bullet: { marginBottom:10 },
     hr: { border:"none", borderTop:"1px solid rgba(255,255,255,0.07)", margin:"28px 0" },
-    hint: { color:"#555", fontSize:12 },
+    hint: { color:"#8f9bbd", fontSize:12 },
     img: { width:"100%", maxWidth:580, borderRadius:6, margin:"16px 0", border:"1px solid rgba(255,255,255,0.08)" },
 };
 

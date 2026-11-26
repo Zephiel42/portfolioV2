@@ -4,29 +4,36 @@ const STACK = [
     {
         label: "Three.js / WebGL",
         desc: {
-            en: "3D scene, objects, lighting, camera",
-            fr: "Scène 3D, objets, lumières, caméra",
+            en: "3D scene: objects, lighting, camera",
+            fr: "Scène 3D : objets, lumières, caméra",
         },
     },
     {
         label: "React + TypeScript",
         desc: {
-            en: "UI, panels, HUD, state management",
-            fr: "Interface, panneaux, HUD, état",
+            en: "UI, panels, HUD and state; custom soft-body physics written without a physics library",
+            fr: "Interface, panneaux, HUD et état ; physique de corps mou écrite sans bibliothèque physique",
+        },
+    },
+    {
+        label: "Vitest",
+        desc: {
+            en: "Unit tests",
+            fr: "Tests unitaires",
         },
     },
     {
         label: "FastAPI (Python)",
         desc: {
-            en: "REST API — scene objects, books, positions",
-            fr: "API REST — objets de scène, livres, positions",
+            en: "REST API for the book recommendations",
+            fr: "API REST des recommandations de livres",
         },
     },
     {
         label: "PostgreSQL",
         desc: {
-            en: "Persistent storage for scene state",
-            fr: "Stockage persistant de l'état de la scène",
+            en: "Stores the book recommendations and their votes",
+            fr: "Stocke les recommandations de livres et leurs votes",
         },
     },
     {
@@ -39,8 +46,8 @@ const STACK = [
     {
         label: "Anubis",
         desc: {
-            en: "Bot protection layer in front of nginx",
-            fr: "Protection anti-bot devant nginx",
+            en: "Bot protection in front of nginx",
+            fr: "Protection anti-bots devant nginx",
         },
     },
 ];
@@ -48,52 +55,62 @@ const STACK = [
 const HOW = [
     {
         en: {
-            title: "Navigate with the gizmo",
-            body: "The cube in the top-left corner is a 3D orientation gizmo. Click any face to switch the scene to that section. An iris transition plays between views.",
+            title: "Rotate the cube",
+            body: "Drag the big cube to rotate it. Each face is a section of the portfolio: Education (top), Skills (bottom), Experience (left), Projects (right), Profile (front) and Game (back). Keys 1 to 6 bring a face into view, and the arrow keys also rotate the cube.",
         },
         fr: {
-            title: "Naviguer avec le gizmo",
-            body: "Le cube en haut à gauche est un gizmo d'orientation 3D. Cliquez sur une face pour basculer vers la section correspondante. Une transition iris joue entre les vues.",
+            title: "Faire tourner le cube",
+            body: "Faites glisser le grand cube pour le faire tourner. Chaque face est une section du portfolio : Formation (dessus), Compétences (dessous), Expérience (gauche), Projets (droite), Profil (avant) et Jeu (arrière). Les touches 1 à 6 affichent une face, et les flèches du clavier font aussi tourner le cube.",
         },
     },
     {
         en: {
-            title: "Move your cube",
-            body: "Click anywhere on the ground to make your red cube jump to that point. Click while airborne to queue the next destination. Objects block landing — a red cross marks the obstacle.",
+            title: "Move the little cube",
+            body: "Click a spot and the little jelly cube jumps there; Space makes it hop in place. Each face has its own gravity, so clicking the void around the cube sends it onto another face. If a spot is out of reach, a short message tells you. On a touchscreen, tap instead of clicking.",
         },
         fr: {
-            title: "Déplacer votre cube",
-            body: "Cliquez n'importe où sur le sol pour faire sauter votre cube rouge vers ce point. Cliquer en l'air met la destination suivante en file. Les objets bloquent l'atterrissage : une croix rouge indique l'obstacle.",
+            title: "Déplacer le petit cube",
+            body: "Cliquez sur un point et le petit cube gélatineux y saute ; la touche Espace le fait sauter sur place. Chaque face a sa propre gravité : un clic dans le vide autour du cube l'envoie sur une autre face. Si un point est hors d'atteinte, un court message vous le signale. Sur écran tactile, touchez au lieu de cliquer.",
         },
     },
     {
         en: {
-            title: "Interact with cubes",
-            body: "Walk close to any non-movable cube and click it to open its content panel. If you're too far, a toast will tell you. Each cube corresponds to a section of the portfolio.",
+            title: "Open a page",
+            body: "Each section has glowing pads. Land on one and its page opens in a panel; close the panel to return to the cube.",
         },
         fr: {
-            title: "Interagir avec les cubes",
-            body: "Approchez-vous d'un cube non-mobile et cliquez dessus pour ouvrir son panneau de contenu. Si vous êtes trop loin, un message vous le signale. Chaque cube correspond à une section du portfolio.",
+            title: "Ouvrir une page",
+            body: "Chaque section comporte des plateformes lumineuses. Posez-vous sur l'une d'elles et sa page s'ouvre dans un panneau ; fermez le panneau pour revenir au cube.",
         },
     },
     {
         en: {
-            title: "Mini-game (back face)",
-            body: "Switch to the back face to access the mini-game. A life bar and mana bar appear at the bottom left. Click Start Game to spawn enemies. Right-click or press Space to shoot, spending mana. Mana orbs spawn around you to collect.",
+            title: "Cube or cards",
+            body: "The Cube / Cards switch in the top bar shows the same pages as simple cards, one section at a time. The card view also takes over when 3D isn't available on the device.",
         },
         fr: {
-            title: "Mini-jeu (face arrière)",
-            body: "Passez sur la face arrière pour accéder au mini-jeu. Une barre de vie et une barre de mana apparaissent en bas à gauche. Cliquez sur Start Game pour faire apparaître des ennemis. Clic droit ou Espace pour tirer, en dépensant de la mana. Des orbes de mana apparaissent autour de vous à collecter.",
+            title: "Cube ou cartes",
+            body: "Le sélecteur Cube / Cartes de la barre du haut affiche les mêmes pages sous forme de cartes simples, une section à la fois. La vue en cartes prend aussi le relais quand la 3D n'est pas disponible sur l'appareil.",
         },
     },
     {
         en: {
-            title: "Language",
-            body: "The FR / EN button in the top-left toggles the language across all panels and scene labels.",
+            title: "Spaceship (back face)",
+            body: "Turn to the Game face (key 6) and jump onto the glowing pad behind the spaceship, or click the ship or the Board button. Your cube climbs aboard, the hatch closes and the engines light up. Press Launch to play the space mini-game (enemy waves and two bosses), or Exit (Escape, Space or a click elsewhere) to step back out.",
         },
         fr: {
-            title: "Langue",
-            body: "Le bouton FR / EN en haut à gauche bascule la langue dans tous les panneaux et les étiquettes de la scène.",
+            title: "Vaisseau (face arrière)",
+            body: "Tournez le cube vers la face Jeu (touche 6) et sautez sur la plateforme lumineuse derrière le vaisseau, ou cliquez sur le vaisseau ou sur le bouton Embarquer. Votre cube monte à bord, la trappe se ferme et les moteurs s'allument. Appuyez sur Décoller pour lancer le mini-jeu spatial (vagues d'ennemis et deux boss), ou sur Sortir (Échap, Espace ou un clic ailleurs) pour redescendre.",
+        },
+    },
+    {
+        en: {
+            title: "Top bar",
+            body: "The top bar opens the quick resume and this page. Its flag button opens a language menu that switches every panel and scene label between English and French.",
+        },
+        fr: {
+            title: "Barre du haut",
+            body: "La barre du haut ouvre le résumé rapide et cette page. Son bouton drapeau ouvre un menu de langue qui fait passer tous les panneaux et les étiquettes de la scène du français à l'anglais, et inversement.",
         },
     },
 ];
@@ -149,7 +166,7 @@ const S = {
         fontSize: 14,
         marginBottom: 6,
     },
-    cardBody: { color: "#777", fontSize: 13, lineHeight: 1.7, margin: 0 },
+    cardBody: { color: "#8f9bbd", fontSize: 13, lineHeight: 1.7, margin: 0 },
     stackRow: {
         display: "flex",
         alignItems: "baseline",
@@ -162,8 +179,8 @@ const S = {
         fontWeight: 600,
         minWidth: 180,
     },
-    stackDesc: { color: "#666", fontSize: 13 },
-    hint: { color: "#555", fontSize: 13 },
+    stackDesc: { color: "#8f9bbd", fontSize: 13 },
+    hint: { color: "#8f9bbd", fontSize: 13 },
 };
 
 export default function Info() {
@@ -182,8 +199,8 @@ export default function Info() {
             </h2>
             <p style={S.p}>
                 {isEn
-                    ? "This project started as a way to build something genuinely interesting rather than a static page. The goals were: explore technologies I hadn't used in a real project, make a portfolio that actually reflects how I work, and experiment with AI-assisted development using agents for code generation and iteration."
-                    : "Ce projet a commencé comme un moyen de construire quelque chose de vraiment intéressant plutôt qu'une page statique. Les objectifs : explorer des technologies que je n'avais pas encore utilisées dans un vrai projet, créer un portfolio qui reflète vraiment ma façon de travailler, et expérimenter le développement assisté par IA avec des agents pour la génération de code et l'itération."}
+                    ? "I wanted to build something more interesting than a static page. This portfolio gave me three things: a reason to explore technologies I hadn't yet used in a real project, a site that reflects how I actually work, and a testbed for AI-assisted development, with agents generating and iterating on the code."
+                    : "Je voulais construire quelque chose de plus intéressant qu'une page statique. Ce portfolio m'a apporté trois choses : une occasion d'explorer des technologies que je n'avais pas encore utilisées dans un vrai projet, un site qui reflète vraiment ma façon de travailler et un terrain d'essai pour le développement assisté par IA, avec des agents qui génèrent le code et le font évoluer par itérations."}
             </p>
 
             <hr style={S.hr} />
@@ -218,8 +235,8 @@ export default function Info() {
             <hr style={S.hr} />
             <p style={S.hint}>
                 {isEn
-                    ? "← Close to return to the 3D scene."
-                    : "← Fermer pour revenir à la scène 3D."}
+                    ? "← Close this panel to return to the portfolio."
+                    : "← Fermez ce panneau pour revenir au portfolio."}
             </p>
         </div>
     );

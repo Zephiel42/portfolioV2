@@ -7,29 +7,29 @@ const SKILL_CARDS = [
     {
         key: "lang",
         color: "#4361ee",
-        en: { title: "Programming Languages" },
+        en: { title: "Programming languages" },
         fr: { title: "Langages de programmation" },
         skills: ["Python", "C", "C++", "JavaScript", "Java", "Rust", "SQL"],
     },
     {
         key: "web",
         color: "#06d6a0",
-        en: { title: "Web & Frontend" },
-        fr: { title: "Web & Frontend" },
+        en: { title: "Web & frontend" },
+        fr: { title: "Web et frontend" },
         skills: ["React", "Angular", "TypeScript", "Three.js", "HTML", "CSS"],
     },
     {
         key: "infra",
         color: "#3a86ff",
-        en: { title: "Backend & Infrastructure" },
-        fr: { title: "Backend & Infrastructure" },
+        en: { title: "Backend & infrastructure" },
+        fr: { title: "Backend et infrastructure" },
         skills: ["FastAPI", "Node.js", "PostgreSQL", "MongoDB", "Docker", "Kubernetes", "nginx"],
     },
     {
         key: "ai",
         color: "#a855f7",
-        en: { title: "AI & Machine Learning" },
-        fr: { title: "IA & Machine Learning" },
+        en: { title: "AI & machine learning" },
+        fr: { title: "IA et machine learning" },
         skills: ["PyTorch", "XLM-RoBERTa", "FastText", "Transformers", "GRU", "NLU", "Spark"],
     },
     {
@@ -37,20 +37,20 @@ const SKILL_CARDS = [
         color: "#e63946",
         en: { title: "Security" },
         fr: { title: "Sécurité" },
-        skills: ["Penetration Testing", "MITRE ATT&CK", "Nmap", "ffuf", "SSTI / RCE", "Kali Linux"],
+        skills: ["Penetration testing", "MITRE ATT&CK", "Nmap", "ffuf", "SSTI / RCE", "Kali Linux"],
     },
     {
         key: "tools",
         color: "#ffd166",
-        en: { title: "Tools & Office" },
-        fr: { title: "Outils & bureautique" },
+        en: { title: "Tools & office software" },
+        fr: { title: "Outils et bureautique" },
         skills: ["Git", "VS Code", "Power BI", "Word", "Excel", "PowerPoint", "Teams"],
     },
 ];
 
 const LANGUAGES = [
-    { fi: "fr", name: "Français",  en: "Native",             fr: "Natif"              },
-    { fi: "gb", name: "English",   en: "Bilingual · TOEIC 980", fr: "Bilingue · TOEIC 980" },
+    { fi: "fr", name: "Français",  en: "Native",                     fr: "Natif"                      },
+    { fi: "gb", name: "English",   en: "Bilingual · TOEIC 980 / 990", fr: "Bilingue · TOEIC 980 / 990" },
     { fi: "jp", name: "日本語",    en: "A2",                  fr: "A2"                 },
     { fi: "de", name: "Deutsch",   en: "A2",                  fr: "A2"                 },
 ];
@@ -109,9 +109,9 @@ const S = {
     },
     langFlag: { fontSize: 26, lineHeight: 1 },
     langName: { color: "#eee", fontWeight: 600, fontSize: 14, marginBottom: 2 },
-    langLevel: { color: "#666", fontSize: 12 },
+    langLevel: { color: "#8f9bbd", fontSize: 12 },
     hr: { border: "none", borderTop: "1px solid rgba(255,255,255,0.06)", margin: "28px 0" },
-    hint: { color: "#555", fontSize: 13 },
+    hint: { color: "#8f9bbd", fontSize: 13 },
 };
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -150,7 +150,7 @@ export default function Skills() {
             </ul>
 
             <hr style={S.hr} />
-            <p style={S.hint}>{isEn ? "← Close the panel to return to the 3D scene." : "← Fermer le panneau pour revenir à la scène 3D."}</p>
+            <p style={S.hint}>{isEn ? "← Close this panel to return to the portfolio." : "← Fermez ce panneau pour revenir au portfolio."}</p>
         </div>
     );
 }

@@ -42,7 +42,7 @@ const T = {
         formSending: "Sending…",
         formDone: "Thanks! Vote counted.",
         formError: "Something went wrong.",
-        hint: "← Close panel to return to the 3D scene.",
+        hint: "← Close this panel to return to the portfolio.",
     },
     fr: {
         meta: "Lectures · Livres",
@@ -81,7 +81,7 @@ const T = {
         formSending: "Envoi…",
         formDone: "Merci ! Vote enregistré.",
         formError: "Une erreur est survenue.",
-        hint: "← Fermer le panneau pour revenir à la scène 3D.",
+        hint: "← Fermez ce panneau pour revenir au portfolio.",
     },
 };
 

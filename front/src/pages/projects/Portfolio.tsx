@@ -17,10 +17,11 @@ const T = {
             "Anubis",
             "AI-assisted",
         ],
-        p1: "An interactive 3D portfolio built around a navigable scene rather than a static page. The player controls a cube that can jump across the scene, interact with objects, and open embedded content panels. Each face of the orientation gizmo corresponds to a different section.",
-        p2: "The backend exposes a REST API that persists scene object positions across sessions. Objects are seeded per face and their positions saved on landing, so the scene remembers where things were left. A live book recommendation system lets visitors submit and upvote titles stored in PostgreSQL.",
-        p3: "The mini-game on the back face is a real-time wave shooter. Enemies scale in difficulty over time. Gold mystery boxes spawn periodically — walking into one pauses the game and offers a choice of three cards (Meteor Storm, Orbital Shield, Auto-Cannon, Deploy Turret, and their upgrades). Score and best score are persisted in localStorage.",
-        hint: "← Close panel to return to the 3D scene.",
+        p1: "An interactive 3D portfolio built around a big cube instead of a static page. Visitors drag to rotate the cube while a small, slightly jelly cube jumps around its surface. Each face has its own gravity, so clicking the void sends the little cube to another face. Every face is a section, with pyramids and boxes as terrain and glowing pads that open the content panels. Keys 1 to 6 bring any face into view.",
+        p2: "The physics is custom TypeScript, with no physics library: a 27-particle soft body solved with position-based dynamics and shape matching, signed-distance-field colliders, friction that lets the cube stand on boxes and glide down slopes, and a jump solver that plans arcs across faces. The scene is rendered with Three.js (WebGL), and the project is unit-tested with Vitest.",
+        p3: "Beyond the cube, a Cube / Cards switch in the top bar shows the same pages as simple cards, and the card view also takes over when 3D isn't available on the device. The back face holds a space mini-game in which the player pilots the little ship through enemy waves and two bosses, and an “Ask AI” guide helps visitors find their way around the portfolio. Visitors can also recommend books and upvote each other's suggestions; the recommendations are stored in PostgreSQL through a FastAPI backend.",
+        p4: "The site opens on a welcome screen and loads the 3D scene lazily, so the content pages stay light. Each of them is prerendered for search engines. The project was also a way to experiment with AI-assisted development, using agents for code generation and iteration.",
+        hint: "← Close this panel to return to the portfolio.",
     },
     fr: {
         year: "2025 – 2026",
@@ -36,10 +37,11 @@ const T = {
             "Anubis",
             "Assisté par IA",
         ],
-        p1: "Un portfolio 3D interactif construit autour d'une scène navigable plutôt qu'une page statique. Le joueur contrôle un cube qui peut sauter dans la scène, interagir avec des objets et ouvrir des panneaux de contenu intégrés. Chaque face du gizmo d'orientation correspond à une section différente.",
-        p2: "Le backend expose une API REST qui persiste les positions des objets de scène entre les sessions. Les objets sont seedés par face et leurs positions sauvegardées à l'atterrissage. Un système de recommandation de livres en direct permet aux visiteurs de soumettre et voter pour des titres stockés dans PostgreSQL.",
-        p3: "Le mini-jeu sur la face arrière est un shooter en vagues temps réel. Les ennemis gagnent en difficulté au fil du temps. Des coffres mystère dorés apparaissent périodiquement — en marchant dessus, le jeu se met en pause et propose un choix parmi trois cartes (Pluie de météores, Bouclier orbital, Canon automatique, Tourelle, et leurs améliorations). Le score et le meilleur score sont persistés en localStorage.",
-        hint: "← Fermer le panneau pour revenir à la scène 3D.",
+        p1: "Un portfolio 3D interactif construit autour d'un grand cube plutôt que d'une page statique. Le visiteur fait tourner le cube en le faisant glisser, pendant qu'un petit cube légèrement gélatineux saute à sa surface. Chaque face a sa propre gravité : un clic dans le vide envoie le petit cube sur une autre face. Chaque face correspond à une section, avec des pyramides et des boîtes en guise de relief et des plateformes lumineuses qui ouvrent les panneaux de contenu. Les touches 1 à 6 affichent directement une face.",
+        p2: "La physique est écrite en TypeScript, sans bibliothèque physique : un corps mou de 27 particules résolu par dynamique basée sur les positions et shape matching, des collisions par champs de distance signée, un frottement qui permet au cube de tenir sur les boîtes et de glisser sur les pentes, et un solveur de saut qui calcule des trajectoires d'une face à l'autre. Le rendu s'appuie sur Three.js (WebGL), et le projet est testé unitairement avec Vitest.",
+        p3: "Au-delà du cube, un sélecteur Cube / Cartes dans la barre du haut présente les mêmes pages sous forme de cartes, et cette vue prend aussi le relais quand la 3D n'est pas disponible sur l'appareil. La face arrière abrite un mini-jeu spatial où le joueur pilote le petit vaisseau face aux vagues ennemies et à deux boss, et un guide « Demander à l'IA » aide le visiteur à s'orienter dans le portfolio. Les visiteurs peuvent aussi recommander des livres et voter pour les suggestions des autres ; ces recommandations sont stockées dans PostgreSQL via un backend FastAPI.",
+        p4: "Le site s'ouvre sur un écran d'accueil et charge la scène 3D à la demande, pour que les pages de contenu restent légères. Chacune d'elles est aussi pré-rendue pour les moteurs de recherche. Ce projet m'a également servi à expérimenter le développement assisté par IA, avec des agents pour la génération de code et l'itération.",
+        hint: "← Fermez ce panneau pour revenir au portfolio.",
     },
 };
 
@@ -96,7 +98,7 @@ const S = {
         borderTop: "1px solid rgba(255,255,255,0.07)",
         margin: "28px 0",
     },
-    hint: { color: "#555", fontSize: 12 },
+    hint: { color: "#8f9bbd", fontSize: 12 },
 };
 
 export default function Portfolio() {
@@ -111,6 +113,7 @@ export default function Portfolio() {
                 <p style={S.p}>{t.p1}</p>
                 <p style={S.p}>{t.p2}</p>
                 <p style={S.p}>{t.p3}</p>
+                <p style={S.p}>{t.p4}</p>
             </div>
             <hr style={S.hr} />
             <a

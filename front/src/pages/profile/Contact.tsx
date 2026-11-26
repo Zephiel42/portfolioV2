@@ -5,20 +5,20 @@ const T = {
     en: {
         meta: "Get in touch",
         title: "Contact",
-        sub: "Feel free to reach out for collaborations, opportunities, or just a chat.",
+        sub: "Feel free to reach out about a collaboration, an opportunity or just a chat.",
         github: "Source code, projects and contributions",
         linkedin: "Professional profile and experience",
-        email: "Direct contact",
-        hint: "← Close panel to return to the 3D scene.",
+        email: "The most direct way to reach me",
+        hint: "← Close this panel to return to the portfolio.",
     },
     fr: {
         meta: "Me contacter",
         title: "Contact",
-        sub: "N'hésitez pas à me contacter pour des collaborations, opportunités, ou simplement discuter.",
+        sub: "N'hésitez pas à me contacter pour une collaboration, une opportunité ou simplement pour échanger.",
         github: "Code source, projets et contributions",
         linkedin: "Profil professionnel et expériences",
-        email: "Contact direct",
-        hint: "← Fermer le panneau pour revenir à la scène 3D.",
+        email: "Le moyen le plus direct de me joindre",
+        hint: "← Fermez ce panneau pour revenir au portfolio.",
     },
 };
 
@@ -86,7 +86,7 @@ const S = {
         borderTop: "1px solid rgba(255,255,255,0.07)",
         margin: "32px 0",
     },
-    hint: { color: "#555", fontSize: 12 },
+    hint: { color: "#8f9bbd", fontSize: 12 },
 };
 
 export default function Contact() {

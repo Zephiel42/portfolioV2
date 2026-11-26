@@ -69,7 +69,7 @@ const S = {
         marginBottom: 10,
         alignItems: "baseline" as const,
     },
-    date: { color: "#555", fontSize: 11, minWidth: 100, flexShrink: 0 },
+    date: { color: "#8f9bbd", fontSize: 11, minWidth: 100, flexShrink: 0 },
     place: { color: "#fff", fontSize: 13, fontWeight: 600 },
     desc: { color: "#888", fontSize: 12, marginTop: 2, lineHeight: 1.5 },
     tag: {
@@ -84,7 +84,7 @@ const S = {
         marginBottom: 5,
     },
     tagGroup: { marginBottom: 10 },
-    tagLabel: { color: "#555", fontSize: 11, marginBottom: 4 },
+    tagLabel: { color: "#8f9bbd", fontSize: 11, marginBottom: 4 },
     projRow: {
         display: "flex",
         gap: 8,
@@ -98,7 +98,7 @@ const S = {
         minWidth: 130,
         flexShrink: 0,
     },
-    projDesc: { color: "#666", fontSize: 12 },
+    projDesc: { color: "#8f9bbd", fontSize: 12 },
     langRow: {
         display: "flex",
         gap: 8,
@@ -106,8 +106,8 @@ const S = {
         alignItems: "center" as const,
     },
     langName: { color: "#ddd", fontSize: 12, fontWeight: 600, minWidth: 90 },
-    langLvl: { color: "#555", fontSize: 11 },
-    hint: { color: "#444", fontSize: 11, marginTop: 24 },
+    langLvl: { color: "#8f9bbd", fontSize: 11 },
+    hint: { color: "#8f9bbd", fontSize: 11, marginTop: 24 },
 };
 
 const T = {
@@ -120,17 +120,17 @@ const T = {
             {
                 date: "May – Nov 2026",
                 place: "SUEZ Consulting — Nanterre",
-                desc: "6-month end-of-studies internship. Internal tools for the International Division: evolved a bid-tracking app used by ~60 people, built its project-tracking successor (Angular, Node.js, MongoDB), Power BI dashboards and LLM integration.",
+                desc: "6-month end-of-studies internship, International Division. Extended a bid-tracking app used daily by about 60 people, then built its successor, an end-to-end project-tracking platform (Angular, Node.js, MongoDB). Also integrated an LLM through a first chat window that queries the database, delivered two Power BI dashboards and gave presentations on Copilot and generative AI.",
             },
             {
                 date: "May – Sep 2025",
                 place: "VISC — Norrköping, Sweden",
-                desc: "4-month internship. Backend development for a research project combining real-time AI and interactive data visualisation. API integration, data structuring, frontend.",
+                desc: "4-month internship on a research project combining AI and interactive visualisation of complex data: backend development, real-time AI deployment, API integration, data structuring, new data-exploration interfaces and frontend development.",
             },
             {
                 date: "2023",
-                place: "Pyralis — Fire Safety",
-                desc: "1-month internship. Non-compliance identification against standards, technical plan correction with AutoCAD.",
+                place: "Pyralis — Fire safety",
+                desc: "1-month internship. Identified non-compliance with current standards and corrected the technical plans in AutoCAD.",
             },
         ],
         eduTitle: "Education",
@@ -138,7 +138,7 @@ const T = {
             {
                 date: "2021 – 2026",
                 place: "Polytech Paris-Saclay",
-                desc: "Engineering degree — Computer Science & Mathematical Engineering (+ AI & Security specialisation)",
+                desc: "Engineering degree in Computer Science & Mathematical Engineering, with a dual 5th-year specialisation: High Performance & Security, and Data Science & AI.",
             },
         ],
         skillsTitle: "Skills",
@@ -157,7 +157,7 @@ const T = {
                     "Three.js",
                     "Docker",
                     "Kubernetes",
-                    "Nginx",
+                    "nginx",
                     "PostgreSQL",
                     "MongoDB",
                     "Power BI",
@@ -191,58 +191,58 @@ const T = {
         proj: [
             {
                 name: "Multilingual NLU",
-                desc: "Zero-shot intent detection & slot filling — English → French, no French training data. GRU / Transformer / XLM-RoBERTa.",
+                desc: "Zero-shot intent detection and slot filling: trained on English, evaluated on French with no French training data. Three models compared (BiGRU, Transformer, XLM-RoBERTa); best slot F1 of 0.88.",
             },
             {
-                name: "Cyber Audit",
-                desc: "Full pentest on HackTheBox (SSTI → credential dump → pickle RCE → root via GPG brute-force).",
+                name: "Cyber audit",
+                desc: "Full penetration test of a HackTheBox machine in a team of three: SSTI → credential extraction → pickle RCE → root by brute-forcing a GPG key to decrypt backups. Four remediation recommendations.",
             },
             {
-                name: "3D Portfolio",
-                desc: "Interactive Three.js portfolio with mini-game, i18n, containerised backend (FastAPI + PostgreSQL + Nginx).",
-            },
-            {
-                name: "3D Space Game",
-                desc: "Real-time multiplayer game — Three.js / WebGL, Go backend, WebSockets + Protobuf, Docker Compose.",
-            },
-            {
-                name: "Dominion (C++)",
-                desc: "Full recreation of the card game with OpenGL UI built from scratch, MiniAudio, custom components.",
+                name: "3D game",
+                desc: "Real-time multiplayer space game inspired by .io games, team of three: Next.js + Three.js frontend, Go (Gin) backend, WebSockets + Protobuf, PostgreSQL, Docker Compose.",
             },
             {
                 name: "Eco App",
-                desc: "Ecological impact tracking application.",
+                desc: "Gamified carbon-footprint reduction platform, team of six: a virtual house that evolves with real ecological actions, mini-games and social features. SolidJS, Go, PostgreSQL, Docker.",
+            },
+            {
+                name: "3D portfolio",
+                desc: "This site: a Three.js cube world with custom soft-body physics in TypeScript, a card view, a space mini-game and EN/FR content. Containerised FastAPI + PostgreSQL backend behind nginx.",
+            },
+            {
+                name: "Dominion (C++)",
+                desc: "Full C++ recreation of the deck-building card game, faithful to the rules, with an OpenGL interface built from scratch (no UI toolkit) and MiniAudio sound.",
             },
         ],
         langTitle: "Languages",
         langs: [
             { fi: "fr", name: "French", level: "Native" },
-            { fi: "gb", name: "English", level: "Bilingual · TOEIC 980" },
+            { fi: "gb", name: "English", level: "Bilingual · TOEIC 980 / 990" },
             { fi: "jp", name: "Japanese", level: "A2" },
             { fi: "de", name: "German", level: "A2" },
         ],
-        hint: "← Close panel to return to the 3D scene.",
+        hint: "← Close this panel to return to the portfolio.",
     },
     fr: {
-        role: "Ingénieur · Développement & Infrastructure, Sécurité & IA",
+        role: "Ingénieur · Logiciel & infrastructure, sécurité & IA",
         school: "Polytech Paris-Saclay · Diplôme d'ingénieur · 2026",
         toeic: "TOEIC 980 / 990",
         expTitle: "Expériences",
         exp: [
             {
-                date: "Mai – Nov 2026",
+                date: "Mai – nov. 2026",
                 place: "SUEZ Consulting — Nanterre",
-                desc: "Stage de fin d'études de 6 mois. Outils internes de la Direction Internationale : évolution d'une application de suivi des appels d'offres (~60 utilisateurs), construction de son successeur pour le suivi de projets (Angular, Node.js, MongoDB), tableaux de bord Power BI et intégration de LLM.",
+                desc: "Stage de fin d'études de 6 mois, Direction internationale. Évolution d'une application de suivi des appels d'offres utilisée chaque jour par une soixantaine de personnes, puis développement de son successeur, une plateforme de suivi de projets de bout en bout (Angular, Node.js, MongoDB). Également : intégration d'un LLM via une première fenêtre de conversation qui interroge la base de données, deux tableaux de bord Power BI et des présentations sur Copilot et l'IA générative.",
             },
             {
-                date: "Mai – Sep 2025",
+                date: "Mai – sept. 2025",
                 place: "VISC — Norrköping, Suède",
-                desc: "Stage de 4 mois. Développement backend pour un projet de recherche couplant IA temps réel et visualisation interactive de données. Intégration API, structuration de données, frontend.",
+                desc: "Stage de 4 mois sur un projet de recherche alliant IA et visualisation interactive de données complexes : développement backend, mise en place d'une IA en temps réel, intégration d'API, structuration des données, nouvelles interfaces d'exploration des données et développement frontend.",
             },
             {
                 date: "2023",
                 place: "Pyralis — Sécurité incendie",
-                desc: "Stage d'un mois. Identification de non-conformités aux normes, correction de plans techniques avec AutoCAD.",
+                desc: "Stage d'un mois. Identification de non-conformités aux normes en vigueur et correction des plans techniques sous AutoCAD.",
             },
         ],
         eduTitle: "Formation",
@@ -250,7 +250,7 @@ const T = {
             {
                 date: "2021 – 2026",
                 place: "Polytech Paris-Saclay",
-                desc: "Diplôme d'ingénieur — Informatique et Ingénierie Mathématique (+ spécialisation IA & Sécurité)",
+                desc: "Diplôme d'ingénieur en Informatique et Ingénierie Mathématique, avec une double spécialisation en 5ᵉ année : « Haute performance et sécurité » et « Science des données et IA ».",
             },
         ],
         skillsTitle: "Compétences",
@@ -269,7 +269,7 @@ const T = {
                     "Three.js",
                     "Docker",
                     "Kubernetes",
-                    "Nginx",
+                    "nginx",
                     "PostgreSQL",
                     "MongoDB",
                     "Power BI",
@@ -303,37 +303,37 @@ const T = {
         proj: [
             {
                 name: "NLU multilingue",
-                desc: "Détection d'intention & remplissage de slots en zero-shot (anglais → français sans données FR). GRU / Transformer / XLM-RoBERTa.",
+                desc: "Détection d'intention et remplissage de slots en zero-shot : entraînement sur l'anglais, évaluation sur le français sans aucune donnée d'entraînement en français. Trois modèles comparés (BiGRU, Transformer, XLM-RoBERTa) ; meilleur F1 sur les slots : 0,88.",
             },
             {
-                name: "Audit Cyber",
-                desc: "Pentest complet sur HackTheBox (SSTI → dump credentials → RCE pickle → root via brute-force GPG).",
+                name: "Audit cyber",
+                desc: "Test d'intrusion complet d'une machine HackTheBox, en équipe de trois : SSTI → extraction des identifiants → RCE via pickle → root en cassant une clé GPG par force brute pour déchiffrer les sauvegardes. Quatre recommandations de remédiation.",
             },
             {
-                name: "Portfolio 3D",
-                desc: "Portfolio interactif Three.js avec mini-jeu, i18n, backend conteneurisé (FastAPI + PostgreSQL + Nginx).",
-            },
-            {
-                name: "Jeu spatial 3D",
-                desc: "Jeu multijoueur temps réel — Three.js / WebGL, backend Go, WebSockets + Protobuf, Docker Compose.",
-            },
-            {
-                name: "Dominion (C++)",
-                desc: "Recréation complète du jeu de cartes avec UI OpenGL from scratch, MiniAudio, composants sur mesure.",
+                name: "Jeu 3D",
+                desc: "Jeu spatial multijoueur en temps réel inspiré des jeux .io, en équipe de trois : frontend Next.js + Three.js, backend Go (Gin), WebSockets + Protobuf, PostgreSQL, Docker Compose.",
             },
             {
                 name: "Éco App",
-                desc: "Application de suivi d'impact écologique.",
+                desc: "Plateforme ludique de réduction de l'empreinte carbone, en équipe de six : une maison virtuelle qui évolue avec les gestes écologiques réels, des mini-jeux et des fonctionnalités sociales. SolidJS, Go, PostgreSQL, Docker.",
+            },
+            {
+                name: "Portfolio 3D",
+                desc: "Ce site : un monde 3D en Three.js autour d'un cube, avec une physique de corps mou écrite en TypeScript, une vue en cartes, un mini-jeu spatial et un contenu FR/EN. Backend conteneurisé FastAPI + PostgreSQL derrière nginx.",
+            },
+            {
+                name: "Dominion (C++)",
+                desc: "Recréation complète en C++ du jeu de cartes à construction de deck, fidèle aux règles, avec une interface OpenGL développée de zéro (sans bibliothèque d'interface) et le son via MiniAudio.",
             },
         ],
         langTitle: "Langues",
         langs: [
             { fi: "fr", name: "Français", level: "Natif" },
-            { fi: "gb", name: "Anglais", level: "Bilingue · TOEIC 980" },
+            { fi: "gb", name: "Anglais", level: "Bilingue · TOEIC 980 / 990" },
             { fi: "jp", name: "Japonais", level: "A2" },
             { fi: "de", name: "Allemand", level: "A2" },
         ],
-        hint: "← Fermer le panneau pour revenir à la scène 3D.",
+        hint: "← Fermez ce panneau pour revenir au portfolio.",
     },
 };
 
