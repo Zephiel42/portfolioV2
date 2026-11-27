@@ -1,7 +1,7 @@
-// Screen shake (trauma model): offset = 0.35 u * trauma^2, trauma decays 1.5 / s. Always 0 with
-// reduced motion. Smooth pseudo-noise from summed sines (no allocation, no RNG).
+// Camera shake (trauma model): offset = SHAKE.max u * trauma^2, trauma decays SHAKE.decay per second.
+// Always 0 with reduced motion. Smooth pseudo-noise from summed sines (no allocation, no RNG).
 
-export const SHAKE = { max: 0.35, decay: 1.5, hit: 0.3, bigKill: 0.15, bossDeath: 0.5, bossPhase: 0.3, takeoff: 0.1 } as const;
+export const SHAKE = { max: 0.45, decay: 1.6, hit: 0.5, nearMiss: 0.06, destroyed: 0.9, gate: 0.25 } as const;
 
 export class Shake {
     trauma = 0;
@@ -20,8 +20,9 @@ export class Shake {
             this.x = this.y = this.z = 0;
             return;
         }
-        this.t += dt;
-        this.trauma = Math.max(0, this.trauma - SHAKE.decay * dt);
+        const step = dt > 0 ? dt : 0;
+        this.t += step;
+        this.trauma = Math.max(0, this.trauma - SHAKE.decay * step);
         const a = SHAKE.max * this.trauma * this.trauma;
         const t = this.t;
         this.x = a * (Math.sin(t * 47.3) * 0.6 + Math.sin(t * 91.1 + 1.3) * 0.4);

@@ -1,44 +1,41 @@
-// Score and combo.
-// Each kill: combo + 1 and the 2.5 s combo timer restarts; when it runs out the combo drops to 0.
-// Multiplier = min(4, 1 + 0.5 * floor(combo / 5)). Kills and pickups are multiplied, wave bonuses are not.
+// End-of-run figures. The score itself accumulates live in the sim (crystals, near misses, and on
+// completion the bonus plus SHIELD_BONUS per shield left); this module turns a finished (or lost)
+// run into the result screen's figures and its stars:
+//   1 star   finished the voyage
+//   2 stars  and caught >= 60 % of the crystals with at most 1 hit
+//   3 stars  and caught >= 85 % of the crystals with no hit
+// A run that did not finish has 0 stars.
 
-import { TUNING } from "./constants";
-import type { Sim } from "./types";
+import { STARS_2, STARS_3 } from "./constants";
+import type { Sim, VoyageResult } from "./types";
 
-const C = TUNING.combo;
-
-export const comboMult = (combo: number): number => Math.min(C.maxMult, 1 + C.stepMult * Math.floor(Math.max(0, combo) / C.step));
-
-/** Register a kill: bumps the combo, returns the points gained for `base`. */
-export function addKillScore(sim: Sim, base: number): number {
-    sim.combo++;
-    sim.comboT = C.window;
-    if (sim.combo > sim.stats.maxCombo) sim.stats.maxCombo = sim.combo;
-    const pts = Math.round(base * comboMult(sim.combo));
-    sim.stats.score += pts;
-    sim.stats.kills++;
-    return pts;
+/** Stars for a run (0 when not complete). */
+export function starsFor(complete: boolean, crystals: number, crystalsTotal: number, hits: number): number {
+    if (!complete) return 0;
+    const ratio = crystalsTotal > 0 ? crystals / crystalsTotal : 1;
+    if (ratio >= STARS_3.crystals && hits <= STARS_3.hits) return 3;
+    if (ratio >= STARS_2.crystals && hits <= STARS_2.hits) return 2;
+    return 1;
 }
 
-/** Points for a pickup (multiplied, does not touch the combo). */
-export function addPickupScore(sim: Sim, base: number): number {
-    const pts = Math.round(base * comboMult(sim.combo));
-    sim.stats.score += pts;
-    return pts;
-}
-
-/** Wave clear bonus (not multiplied). Returns the bonus. */
-export function waveBonus(n: number, flawless: boolean): number {
-    return TUNING.waves.bonusPerWave * n + (flawless ? TUNING.waves.flawless : 0);
-}
-
-export function resetCombo(sim: Sim): void {
-    sim.combo = 0;
-    sim.comboT = 0;
-}
-
-export function updateCombo(sim: Sim, dt: number): void {
-    if (sim.combo <= 0) return;
-    sim.comboT -= dt;
-    if (sim.comboT <= 0) resetCombo(sim);
+/** Result of a run: final figures if it ended, the figures so far otherwise. */
+export function resultOf(sim: Sim): VoyageResult {
+    const v = sim.voyage;
+    const ended = sim as Sim & { endT?: number; endS?: number };
+    const complete = sim.phase === "complete";
+    const t = Number.isFinite(ended.endT) ? ended.endT! : sim.t;
+    const s = Number.isFinite(ended.endS) ? ended.endS! : sim.s;
+    const progress = complete ? 1 : Math.min(1, Math.max(0, v.gateS > 0 ? s / v.gateS : 0));
+    return {
+        complete,
+        progress,
+        score: sim.score,
+        crystals: sim.crystals,
+        crystalsTotal: v.crystalsTotal,
+        nearMisses: sim.nearMisses,
+        hits: sim.hits,
+        shields: sim.shields,
+        time: t,
+        stars: starsFor(complete, sim.crystals, v.crystalsTotal, sim.hits),
+    };
 }

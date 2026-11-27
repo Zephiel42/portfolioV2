@@ -96,11 +96,11 @@ const HOW = [
     {
         en: {
             title: "Spaceship (back face)",
-            body: "Turn to the Game face (key 6) and jump onto the glowing pad behind the spaceship, or click the ship or the Board button. Your cube climbs aboard, the hatch closes and the engines light up. Press Launch to play the space mini-game (enemy waves and two bosses), or Exit (Escape, Space or a click elsewhere) to step back out.",
+            body: "Turn to the Game face (key 6) and jump onto the glowing pad behind the spaceship, or click the ship or the Board button. Your cube climbs aboard, the hatch closes and the engines light up. Press Launch to fly Voyage, the space mini-game: a three-minute trip through space where you steer the ship across its trail to dodge rocks, debris and meteors and catch crystals (mouse or WASD / arrows on a computer, drag anywhere on a phone), or Exit (Escape, Space or a click elsewhere) to step back out.",
         },
         fr: {
             title: "Vaisseau (face arrière)",
-            body: "Tournez le cube vers la face Jeu (touche 6) et sautez sur la plateforme lumineuse derrière le vaisseau, ou cliquez sur le vaisseau ou sur le bouton Embarquer. Votre cube monte à bord, la trappe se ferme et les moteurs s'allument. Appuyez sur Décoller pour lancer le mini-jeu spatial (vagues d'ennemis et deux boss), ou sur Sortir (Échap, Espace ou un clic ailleurs) pour redescendre.",
+            body: "Tournez le cube vers la face Jeu (touche 6) et sautez sur la plateforme lumineuse derrière le vaisseau, ou cliquez sur le vaisseau ou sur le bouton Embarquer. Votre cube monte à bord, la trappe se ferme et les moteurs s'allument. Appuyez sur Décoller pour lancer Voyage, le mini-jeu spatial : un trajet de trois minutes dans l'espace où vous déplacez le vaisseau autour de sa trajectoire pour éviter rochers, débris et météores et attraper des cristaux (souris ou ZQSD / WASD / flèches sur ordinateur, glisser n'importe où sur téléphone), ou sur Sortir (Échap, Espace ou un clic ailleurs) pour redescendre.",
         },
     },
     {

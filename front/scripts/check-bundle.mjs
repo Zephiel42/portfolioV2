@@ -45,22 +45,22 @@ for (const f of jsFiles.filter((f) => /^Home-[\w-]+\.js$/.test(f))) {
     }
 }
 
-// The space shooter (src/game, marked by SHOOTER_BUILD_TAG) must stay in its lazy chunk: not in the
-// entry chunk, not in Home (only `import type` and a dynamic import() may reference it from there).
-const SHOOTER_TAG = "cube-shooter-v1";
-if (code.includes(SHOOTER_TAG)) {
-    console.error(`check-bundle: FAIL, entry chunk ${match[1]} contains the space shooter ("${SHOOTER_TAG}")`);
+// The space game ("Voyage", src/game, marked by VOYAGE_BUILD_TAG) must stay in its lazy chunk: not in
+// the entry chunk, not in Home (only `import type` and a dynamic import() may reference it from there).
+const VOYAGE_TAG = "cube-voyage-v1";
+if (code.includes(VOYAGE_TAG)) {
+    console.error(`check-bundle: FAIL, entry chunk ${match[1]} contains the space game ("${VOYAGE_TAG}")`);
     failed = true;
 }
 for (const f of jsFiles.filter((f) => /^Home-[\w-]+\.js$/.test(f))) {
-    if (fs.readFileSync(path.join(assetsDir, f), "utf-8").includes(SHOOTER_TAG)) {
-        console.error(`check-bundle: FAIL, home chunk ${f} contains the space shooter (it must load on boarding / Launch)`);
+    if (fs.readFileSync(path.join(assetsDir, f), "utf-8").includes(VOYAGE_TAG)) {
+        console.error(`check-bundle: FAIL, home chunk ${f} contains the space game (it must load on boarding / Launch)`);
         failed = true;
     }
 }
-const shooterChunks = jsFiles.filter((f) => fs.readFileSync(path.join(assetsDir, f), "utf-8").includes(SHOOTER_TAG));
-if (!shooterChunks.length) {
-    console.error(`check-bundle: FAIL, no chunk contains "${SHOOTER_TAG}" (the guard would no longer see the game)`);
+const voyageChunks = jsFiles.filter((f) => fs.readFileSync(path.join(assetsDir, f), "utf-8").includes(VOYAGE_TAG));
+if (!voyageChunks.length) {
+    console.error(`check-bundle: FAIL, no chunk contains "${VOYAGE_TAG}" (the guard would no longer see the voyage)`);
     failed = true;
 }
 
@@ -110,5 +110,5 @@ if (worldChunks.length && !worldChunks.some((w) => threeChunks.some((c) => reach
 if (failed) process.exit(1);
 console.log(`check-bundle: OK, entry chunk ${match[1]} (${kb} KB) has no three.js and no web-llm`);
 console.log(`check-bundle: OK, web-llm only in the assistant worker: ${withWebLlm.join(", ") || "(not present)"}`);
-console.log(`check-bundle: OK, space shooter only in lazy chunk(s): ${shooterChunks.join(", ")}`);
+console.log(`check-bundle: OK, space game (voyage) only in lazy chunk(s): ${voyageChunks.join(", ")}`);
 console.log(`check-bundle: OK, three.js only behind the lazy WorldCanvas chunk (${worldChunks.join(", ")}); entry and Home load without it`);

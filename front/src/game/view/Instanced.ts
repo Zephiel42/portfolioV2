@@ -1,5 +1,5 @@
 // Thin wrapper over an InstancedMesh written compactly each frame (begin / push / end): only the
-// alive count is uploaded, colours go through instanceColor. No allocation per frame.
+// live count is drawn and uploaded, colours go through instanceColor. No allocation per frame.
 
 import * as THREE from "three";
 
@@ -8,10 +8,10 @@ export class Instanced {
     private n = 0;
 
     constructor(geo: THREE.BufferGeometry, mat: THREE.Material, readonly capacity: number, colors = true) {
-        this.mesh = new THREE.InstancedMesh(geo, mat, capacity);
+        this.mesh = new THREE.InstancedMesh(geo, mat, Math.max(1, capacity));
         this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
         if (colors) {
-            this.mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(capacity * 3), 3);
+            this.mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(1, capacity) * 3).fill(1), 3);
             this.mesh.instanceColor.setUsage(THREE.DynamicDrawUsage);
         }
         this.mesh.count = 0;
@@ -30,33 +30,23 @@ export class Instanced {
     }
 
     end(): void {
-        this.mesh.count = this.n;
-        this.mesh.instanceMatrix.needsUpdate = true;
-        if (this.mesh.instanceColor) this.mesh.instanceColor.needsUpdate = true;
-    }
-}
-
-/** Scratch transform: compose a matrix from sim coords without allocating. */
-export class Xf {
-    readonly o = new THREE.Object3D();
-
-    /** Sim (x, y) at height h, yaw so the model's -z points along sim heading `a` (rad, 0 = +x). */
-    set(x: number, y: number, h: number, a: number, s: number, sy = s): THREE.Matrix4 {
-        const o = this.o;
-        o.position.set(x, h, -y);
-        o.rotation.set(0, a - Math.PI / 2, 0, "YXZ");
-        o.scale.set(s, sy, s);
-        o.updateMatrix();
-        return o.matrix;
+        const n = this.n;
+        this.mesh.count = n;
+        this.mesh.visible = n > 0;
+        if (n === 0) return;
+        const im = this.mesh.instanceMatrix;
+        im.clearUpdateRanges();
+        im.addUpdateRange(0, n * 16);
+        im.needsUpdate = true;
+        const ic = this.mesh.instanceColor;
+        if (ic) {
+            ic.clearUpdateRanges();
+            ic.addUpdateRange(0, n * 3);
+            ic.needsUpdate = true;
+        }
     }
 
-    /** Free rotation (tumbling asteroids). */
-    tumble(x: number, y: number, h: number, rx: number, ry: number, s: number): THREE.Matrix4 {
-        const o = this.o;
-        o.position.set(x, h, -y);
-        o.rotation.set(rx, ry, rx * 0.6, "XYZ");
-        o.scale.setScalar(s);
-        o.updateMatrix();
-        return o.matrix;
+    get count(): number {
+        return this.n;
     }
 }

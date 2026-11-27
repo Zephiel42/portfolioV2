@@ -505,7 +505,15 @@
    "lang": "en",
    "title": "This portfolio",
    "heading": "",
-   "text": "Beyond the cube, a Cube / Cards switch in the top bar shows the same pages as simple cards, and the card view also takes over when 3D isn't available on the device. The back face holds a space mini-game in which the player pilots the little ship through enemy waves and two bosses, and an “Ask AI” guide helps visitors find their way around the portfolio. Visitors can also recommend books and upvote each other's suggestions; the recommendations are stored in PostgreSQL through a FastAPI backend.\nThe site opens on a welcome screen and loads the 3D scene lazily, so the content pages stay light. Each of them is prerendered for search engines. The project was also a way to experiment with AI-assisted development, using agents for code generation and iteration."
+   "text": "Beyond the cube, a Cube / Cards switch in the top bar shows the same pages as simple cards, and the card view also takes over when 3D isn't available on the device. The back face holds Voyage, a space mini-game: the little ship flies a three-minute course through a procedural nebula, an asteroid belt, a station wreck and a comet tail at a fixed pace, and the player only steers it across its trail to dodge obstacles and catch crystals, with the mouse, the keyboard or a finger, and an “Ask AI” guide helps visitors find their way around the portfolio. Visitors can also recommend books and upvote each other's suggestions; the recommendations are stored in PostgreSQL through a FastAPI backend."
+  },
+  {
+   "id": "/projects/portfolio#en-2",
+   "path": "/projects/portfolio",
+   "lang": "en",
+   "title": "This portfolio",
+   "heading": "",
+   "text": "The site opens on a welcome screen and loads the 3D scene lazily, so the content pages stay light. Each of them is prerendered for search engines. The project was also a way to experiment with AI-assisted development, using agents for code generation and iteration."
   },
   {
    "id": "/projects/portfolio#fr-0",
@@ -529,7 +537,15 @@
    "lang": "fr",
    "title": "Ce portfolio",
    "heading": "",
-   "text": "Au-delà du cube, un sélecteur Cube / Cartes dans la barre du haut présente les mêmes pages sous forme de cartes, et cette vue prend aussi le relais quand la 3D n'est pas disponible sur l'appareil. La face arrière abrite un mini-jeu spatial où le joueur pilote le petit vaisseau face aux vagues ennemies et à deux boss, et un guide « Demander à l'IA » aide le visiteur à s'orienter dans le portfolio. Les visiteurs peuvent aussi recommander des livres et voter pour les suggestions des autres ; ces recommandations sont stockées dans PostgreSQL via un backend FastAPI.\nLe site s'ouvre sur un écran d'accueil et charge la scène 3D à la demande, pour que les pages de contenu restent légères. Chacune d'elles est aussi pré-rendue pour les moteurs de recherche. Ce projet m'a également servi à expérimenter le développement assisté par IA, avec des agents pour la génération de code et l'itération."
+   "text": "Au-delà du cube, un sélecteur Cube / Cartes dans la barre du haut présente les mêmes pages sous forme de cartes, et cette vue prend aussi le relais quand la 3D n'est pas disponible sur l'appareil. La face arrière abrite Voyage, un mini-jeu spatial : le petit vaisseau parcourt à vitesse imposée trois minutes d'espace procédural (nébuleuse, ceinture d'astéroïdes, épave de station, queue de comète), et le joueur le déplace seulement autour de sa trajectoire pour éviter les obstacles et attraper des cristaux, à la souris, au clavier ou au doigt, et un guide « Demander à l'IA » aide le visiteur à s'orienter dans le portfolio. Les visiteurs peuvent aussi recommander des livres et voter pour les suggestions des autres ; ces recommandations sont stockées dans PostgreSQL via un backend FastAPI."
+  },
+  {
+   "id": "/projects/portfolio#fr-3",
+   "path": "/projects/portfolio",
+   "lang": "fr",
+   "title": "Ce portfolio",
+   "heading": "",
+   "text": "Le site s'ouvre sur un écran d'accueil et charge la scène 3D à la demande, pour que les pages de contenu restent légères. Chacune d'elles est aussi pré-rendue pour les moteurs de recherche. Ce projet m'a également servi à expérimenter le développement assisté par IA, avec des agents pour la génération de code et l'itération."
   },
   {
    "id": "/projects/game-3d#en-0",
@@ -782,7 +798,7 @@
   {
    "path": "/info",
    "heading": "How to navigate the site",
-   "text": "The home page is a 3D cube you rotate by dragging; a small jumping jelly cube travels between its faces and glowing pads open each page; keys 1 to 6 bring a face into view and the arrow keys also rotate the cube. Faces: top = Education, bottom = Skills (skills, soft skills), front = Profile (about, contact, hobbies and sports, reading, views on AI), left = Experience, right = Projects, back = Game, where a little spaceship is parked: jump onto the pad behind it and the cube climbs aboard, then Launch starts a space mini-game (Exit or Escape steps back out). The quick resume and \"About this site\" are buttons in the top bar. A Cube / Cards switch in the top bar shows the same pages as simple cards, one section at a time; the card view also takes over when 3D isn't available on the device.",
+   "text": "The home page is a 3D cube you rotate by dragging; a small jumping jelly cube travels between its faces and glowing pads open each page; keys 1 to 6 bring a face into view and the arrow keys also rotate the cube. Faces: top = Education, bottom = Skills (skills, soft skills), front = Profile (about, contact, hobbies and sports, reading, views on AI), left = Experience, right = Projects, back = Game, where a little spaceship is parked: jump onto the pad behind it and the cube climbs aboard, then Launch starts Voyage, a three-minute space flight mini-game where the ship flies at a fixed pace and the player steers it across its trail to dodge rocks, debris and meteors and catch crystals, with the mouse, WASD / arrows or a finger drag (Exit or Escape steps back out). The quick resume and \"About this site\" are buttons in the top bar. A Cube / Cards switch in the top bar shows the same pages as simple cards, one section at a time; the card view also takes over when 3D isn't available on the device.",
    "id": "/info#en-manual-3",
    "lang": "en",
    "title": "About this portfolio"
@@ -814,7 +830,7 @@
   {
    "path": "/info",
    "heading": "Comment naviguer sur le site",
-   "text": "La page d'accueil est un cube 3D que l'on fait tourner en le faisant glisser ; un petit cube gélatineux saute d'une face à l'autre et des plateformes lumineuses ouvrent chaque page ; les touches 1 à 6 affichent une face et les flèches du clavier font aussi tourner le cube. Faces : dessus = Formation, dessous = Compétences (compétences, savoir-être), avant = Profil (à propos, contact, loisirs et sports, lectures, avis sur l'IA), gauche = Expérience, droite = Projets, arrière = Jeu, où un petit vaisseau est garé : sauter sur la plateforme derrière lui fait embarquer le cube, puis Décoller lance un mini-jeu spatial (Sortir ou Échap pour redescendre). Le résumé rapide et « À propos du site » sont des boutons de la barre du haut. Un sélecteur Cube / Cartes dans la barre du haut affiche les mêmes pages sous forme de cartes simples, une section à la fois ; la vue en cartes prend aussi le relais quand la 3D n'est pas disponible sur l'appareil.",
+   "text": "La page d'accueil est un cube 3D que l'on fait tourner en le faisant glisser ; un petit cube gélatineux saute d'une face à l'autre et des plateformes lumineuses ouvrent chaque page ; les touches 1 à 6 affichent une face et les flèches du clavier font aussi tourner le cube. Faces : dessus = Formation, dessous = Compétences (compétences, savoir-être), avant = Profil (à propos, contact, loisirs et sports, lectures, avis sur l'IA), gauche = Expérience, droite = Projets, arrière = Jeu, où un petit vaisseau est garé : sauter sur la plateforme derrière lui fait embarquer le cube, puis Décoller lance Voyage, un mini-jeu de vol spatial de trois minutes où le vaisseau avance à vitesse imposée et où le joueur le déplace autour de sa trajectoire pour éviter rochers, débris et météores et attraper des cristaux, à la souris, au clavier ou en glissant le doigt (Sortir ou Échap pour redescendre). Le résumé rapide et « À propos du site » sont des boutons de la barre du haut. Un sélecteur Cube / Cartes dans la barre du haut affiche les mêmes pages sous forme de cartes simples, une section à la fois ; la vue en cartes prend aussi le relais quand la 3D n'est pas disponible sur l'appareil.",
    "id": "/info#fr-manual-3",
    "lang": "fr",
    "title": "À propos de ce portfolio"
@@ -889,7 +905,7 @@
    "lang": "en",
    "title": "This portfolio",
    "heading": "3D portfolio",
-   "text": "This site: an interactive Three.js cube world. Visitors drag to rotate the big cube while a small jelly cube jumps between its faces (top Education, bottom Skills, front Profile, left Experience, right Projects, back Game, where a spaceship launches a space mini-game with enemy waves and two bosses). Custom soft-body physics in TypeScript with no physics library, unit-tested with Vitest. A Cube / Cards switch shows the same pages as cards, which also take over when 3D is unavailable. English / French content, an \"Ask AI\" guide, and book recommendations stored in PostgreSQL through FastAPI. Docker, nginx and Anubis."
+   "text": "This site: an interactive Three.js cube world. Visitors drag to rotate the big cube while a small jelly cube jumps between its faces (top Education, bottom Skills, front Profile, left Experience, right Projects, back Game, where a spaceship launches Voyage, a three-minute space flight mini-game: the ship flies a procedural course at a fixed pace and the player steers it across its trail to dodge rocks, debris and meteors and catch crystals, with the mouse, the keyboard or a finger). Custom soft-body physics in TypeScript with no physics library, unit-tested with Vitest. A Cube / Cards switch shows the same pages as cards, which also take over when 3D is unavailable. English / French content, an \"Ask AI\" guide, and book recommendations stored in PostgreSQL through FastAPI. Docker, nginx and Anubis."
   },
   {
    "id": "/projects/game-3d#en-facts-9",

@@ -26,13 +26,13 @@ export interface WorldCanvasHandle {
     boardShip(): void;
     /** Leave the spaceship (cube slides back out onto the pad). */
     exitShip(): void;
-    /** "boarded" -> "away" (take-off hand-off for the space arena). False when not boarded. */
+    /** "boarded" -> "away" (take-off hand-off for the space game). False when not boarded. */
     launchShip(): boolean;
-    /** Arena over, ship back on its deck: "away" -> "boarded". */
+    /** Voyage over, ship back on its deck: "away" -> "boarded". */
     shipLanded(): void;
     /** Debug (?launch): board the ship at once. */
     boardInstantly(): void;
-    /** Hooks for the space arena, bound to the current engine (after a context-loss remount they do nothing). */
+    /** Hooks for the space game, bound to the current engine (after a context-loss remount they do nothing). */
     getGameBridge(): GameBridge;
 }
 

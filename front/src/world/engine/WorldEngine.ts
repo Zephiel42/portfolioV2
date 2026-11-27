@@ -4,12 +4,12 @@
 // game face (shipState.ts drives it; render/ShipView.ts draws it).
 // Only src/world/react/WorldCanvas.tsx imports this module.
 //
-// SPACE ARENA (src/game/, lazy): the game plugs in through setTakeover() (see takeover.ts).
+// SPACE GAME ("Voyage", src/game/, lazy): the game plugs in through setTakeover() (see takeover.ts).
 // - launchShip(): "boarded" -> "away" (emits {type:"ship", phase:"away"}) and turns the cube to the game
 //   face. From then on the cube world takes no input and the little cube stays hidden aboard.
 // - setTakeover(t): while installed, step() only finishes the face rotation, animates the ship's glow
 //   and calls t.frame(dt, ctx) at full rate; the takeover renders the take-off / landing through
-//   ctx.renderWorld() + ctx.setShipFlight() and its own arena scene after ctx.renderBackground().
+//   ctx.renderWorld() + ctx.setShipFlight(), then its own voyage scene with its own sky.
 // - shipLanded(): the ship is back on its deck: "away" -> "boarded" (Launch / Exit again).
 
 import * as THREE from "three";
@@ -156,7 +156,7 @@ export class WorldEngine {
     private lastHoverTarget: Vec3 | null = null;
     private lastFrameMs = 0;
     private readonly touch: boolean;
-    /** Space arena in control of the loop and the canvas (null in the cube world). */
+    /** Space game in control of the loop and the canvas (null in the cube world). */
     private takeover: EngineTakeover | null = null;
     private readonly takeoverCtx: TakeoverCtx;
 
@@ -370,7 +370,7 @@ export class WorldEngine {
 
     /**
      * Launch: only while "boarded"; returns false otherwise. Phase -> "away": the world stops taking
-     * input; onShipLaunch() is where the take-off / arena starts (next step, see the header).
+     * input; onShipLaunch() is where the take-off / voyage starts (next step, see the header).
      */
     launchShip(): boolean {
         if (this.disposed || this.paused || this.shipState.phase !== "boarded") return false;
@@ -378,7 +378,7 @@ export class WorldEngine {
         return true;
     }
 
-    /** The arena is over and the ship is back on its deck: "away" -> "boarded" (Launch / Exit again). */
+    /** The voyage is over and the ship is back on its deck: "away" -> "boarded" (Launch / Exit again). */
     shipLanded(): void {
         if (this.disposed) return;
         this.resetShipFlight();
@@ -393,7 +393,7 @@ export class WorldEngine {
     }
 
     /**
-     * Hand the loop and the canvas to the space arena (null gives them back). While installed the cube
+     * Hand the loop and the canvas to the space game (null gives them back). While installed the cube
      * world takes no input (the ship is "away"), physics is frozen and the loop runs at full rate.
      */
     setTakeover(t: EngineTakeover | null): void {
@@ -496,8 +496,12 @@ export class WorldEngine {
         this.frame++;
 
         if (this.takeover) {
-            // Space arena: finish the turn to the game face, keep the ship's engines alive, then hand over.
-            this.updateOrient(dt);
+            // Space game: finish the turn to the game face, keep the ship's engines alive, then hand over.
+            if (this.updateOrient(dt)) {
+                // Keep the pad labels facing right while the cube still turns (the take-off shows it).
+                this.camera.getWorldDirection(this.tmpV).negate();
+                this.pads.update(this.time, this.cubeGroup.quaternion, this.tmpV, !this.reducedMotion);
+            }
             this.ship?.update(shipVisuals(this.shipState), this.time, !this.reducedMotion);
             this.takeover.frame(dt, this.takeoverCtx);
             if (this.lastFrameMs > 0) this.rh.sampleFrame(now - this.lastFrameMs);
@@ -546,7 +550,7 @@ export class WorldEngine {
     }
 
     private render(dt = 0): void {
-        if (this.takeover) return; // the arena draws (resize while paused / hidden)
+        if (this.takeover) return; // the game draws (resize while paused / hidden)
         this.renderBackground(dt);
         this.renderWorld();
     }
@@ -1080,7 +1084,7 @@ export class WorldEngine {
 
     /**
      * Phase is now "away": world input is ignored and the cube stays hidden aboard. Turn the cube to the
-     * game face for the take-off; the space arena (installed with setTakeover) does the rest.
+     * game face for the take-off; the space game (installed with setTakeover) does the rest.
      */
     private onShipLaunch(): void {
         this.preview.hide("hover");

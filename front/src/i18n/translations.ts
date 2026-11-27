@@ -98,39 +98,67 @@ export interface Translations {
     welcome: WelcomeText;
     /** Card view of the home page and the Cube / Cards switch (src/cards/). */
     cards: CardsText;
-    /** Space shooter (src/game/). "{x}" placeholders are replaced by the UI. */
+    /** "Voyage", the space flight game (src/game/). "{x}" placeholders are replaced by the UI. */
     game: {
-        loading:          string;
-        loadError:        string;
-        retryLoad:        string;
-        label:            string;
-        wave:             string;
-        waveCleared:      string;
-        flawless:         string;
-        bossIncoming:     string;
-        bosses:           { warden: string; hive: string };
-        hull:             string;
-        score:            string;
-        best:             string;
-        newBest:          string;
-        combo:            string;
-        power:            { spread: string; rapid: string; shield: string; heal: string };
-        shieldHits:       string;
-        pause:            string;
-        paused:           string;
-        resume:           string;
-        backToCube:       string;
-        gameOver:         string;
-        waveReached:      string;
-        kills:            string;
-        time:             string;
-        maxCombo:         string;
-        retry:            string;
-        hintKeys:         string;
-        hintTouch:        string;
-        hintPad:          string;
-        announceWave:     string;
-        announceGameOver: string;
+        loading:            string;
+        loadError:          string;
+        retryLoad:          string;
+        /** role="application" label. */
+        label:              string;
+        title:              string;
+        /** Sector names, in flight order. */
+        sectors:            { departure: string; nebula: string; belt: string; wreck: string; comets: string; arrival: string };
+        /** Short sector names, for the progress bar's label on narrow phones. */
+        sectorsShort:       { departure: string; nebula: string; belt: string; wreck: string; comets: string; arrival: string };
+        /** Banner and progress bar: "Sector {n}" (the name follows). */
+        sector:             string;
+        /** Its short form on narrow phones: "S{n}". */
+        sectorShort:        string;
+        progress:           string;
+        shields:            string;
+        /** Shield pips, for screen readers: "{n} of {max}". */
+        shieldsOf:          string;
+        crystals:           string;
+        magnet:             string;
+        toastShield:        string;
+        toastShieldFull:    string;
+        toastMagnet:        string;
+        hintTouch:          string;
+        hintMouse:          string;
+        hintPad:            string;
+        /** Second line of the hint. */
+        hintGoal:           string;
+        pause:              string;
+        paused:             string;
+        resume:             string;
+        restart:            string;
+        backToCube:         string;
+        sound:              string;
+        soundOn:            string;
+        soundOff:           string;
+        mute:               string;
+        unmute:             string;
+        complete:           string;
+        /** "{p}" = the progress, formatted with its % sign. */
+        lost:               string;
+        /** Stars, for screen readers: "{n} of 3 stars". */
+        stars:              string;
+        score:              string;
+        best:               string;
+        newBest:            string;
+        statCrystals:       string;
+        statNearMisses:     string;
+        statHits:           string;
+        statTime:           string;
+        flyAgain:           string;
+        announceSector:     string;
+        announceHit:        string;
+        announceLastShield: string;
+        announceShield:     string;
+        announceShieldFull: string;
+        announceMagnet:     string;
+        announceComplete:   string;
+        announceLost:       string;
     };
 }
 
@@ -168,7 +196,7 @@ export const translations: Record<Lang, Translations> = {
             top:    "Where I studied",
             bottom: "What I can do",
             right:  "What I've built",
-            back:   "Game arena",
+            back:   "Space voyage",
         },
         ui: {
             quickResume:    "Quick resume",
@@ -266,8 +294,8 @@ export const translations: Record<Lang, Translations> = {
             cubeUnavailable: "3D isn't available on this device, so the portfolio is shown as cards.",
             sectionsLabel:   "Portfolio sections",
             open:            "Open",
-            gameTitle:       "Space game",
-            gameDesc:        "Pilot the little ship through enemy waves and two bosses.",
+            gameTitle:       "Space voyage",
+            gameDesc:        "Fly the little ship through space: dodge rocks and debris, catch the crystals.",
             gamePlay:        "Play in 3D",
             gameNote:        "Opens the 3D cube and boards the ship.",
             switchCue:       "Simpler view: tap {icon} at the top",
@@ -293,37 +321,56 @@ export const translations: Record<Lang, Translations> = {
             },
         },
         game: {
-            loading:          "Preparing launch…",
-            loadError:        "The game could not load.",
-            retryLoad:        "Try again",
-            label:            "Space shooter: pilot the ship and destroy the enemy waves",
-            wave:             "Wave {n}",
-            waveCleared:      "Wave cleared",
-            flawless:         "Flawless!",
-            bossIncoming:     "Boss incoming",
-            bosses:           { warden: "Warden", hive: "Hive" },
-            hull:             "Hull",
-            score:            "Score",
-            best:             "Best",
-            newBest:          "New best!",
-            combo:            "Combo",
-            power:            { spread: "Spread shot", rapid: "Rapid fire", shield: "Shield", heal: "Repair" },
-            shieldHits:       "{n} hits",
-            pause:            "Pause the game",
-            paused:           "Paused",
-            resume:           "Resume",
-            backToCube:       "Back to the cube",
-            gameOver:         "Ship destroyed",
-            waveReached:      "Wave reached",
-            kills:            "Enemies destroyed",
-            time:             "Time",
-            maxCombo:         "Best combo",
-            retry:            "Retry",
-            hintKeys:         "WASD or arrows: move · Mouse: aim · Click or Space: fire · Esc: pause",
-            hintTouch:        "Left thumb: steer · Auto-fire is on · Right thumb: aim manually",
-            hintPad:          "Left stick: move · Right stick: aim · RT: fire · Start: pause",
-            announceWave:     "Wave {n}",
-            announceGameOver: "Game over. Score {score}, wave {wave}.",
+            loading:            "Preparing launch…",
+            loadError:          "The game could not load.",
+            retryLoad:          "Try again",
+            label:              "Voyage: fly the ship through space, dodge the obstacles and catch the crystals",
+            title:              "Voyage",
+            sectors:            { departure: "Departure", nebula: "Nebula", belt: "Asteroid belt", wreck: "Wreck field", comets: "Comet tail", arrival: "Arrival" },
+            sectorsShort:       { departure: "Departure", nebula: "Nebula", belt: "Belt", wreck: "Wrecks", comets: "Comets", arrival: "Arrival" },
+            sector:             "Sector {n}",
+            sectorShort:        "S{n}",
+            progress:           "Voyage progress",
+            shields:            "Shields",
+            shieldsOf:          "{n} of {max}",
+            crystals:           "Crystals",
+            magnet:             "Magnet",
+            toastShield:        "Shield +1",
+            toastShieldFull:    "Shields full · +50",
+            toastMagnet:        "Magnet",
+            hintTouch:          "Drag anywhere to steer",
+            hintMouse:          "Move the mouse or use WASD / arrows to steer",
+            hintPad:            "Left stick to steer",
+            hintGoal:           "Dodge the rocks, catch the crystals",
+            pause:              "Pause",
+            paused:             "Paused",
+            resume:             "Resume",
+            restart:            "Restart",
+            backToCube:         "Return to the cube",
+            sound:              "Sound",
+            soundOn:            "On",
+            soundOff:           "Off",
+            mute:               "Mute sound",
+            unmute:             "Turn sound on",
+            complete:           "Voyage complete",
+            lost:               "Ship lost at {p}",
+            stars:              "{n} of 3 stars",
+            score:              "Score",
+            best:               "Best",
+            newBest:            "New best!",
+            statCrystals:       "Crystals",
+            statNearMisses:     "Near misses",
+            statHits:           "Hits",
+            statTime:           "Time",
+            flyAgain:           "Fly again",
+            announceSector:     "Sector {n}: {name}.",
+            announceHit:        "Hit. Shields left: {n} of {max}.",
+            announceLastShield: "Hit. Last shield!",
+            announceShield:     "Shield restored: {n} of {max}.",
+            announceShieldFull: "Shields already full: bonus points.",
+            announceMagnet:     "Magnet: crystals are drawn to the ship.",
+            announceComplete:   "Voyage complete. {stars}. Score {score}.",
+            announceLost:       "Ship lost at {p}. Score {score}.",
         },
     },
     fr: {
@@ -364,7 +411,7 @@ export const translations: Record<Lang, Translations> = {
             top:    "Où j'ai étudié",
             bottom: "Ce que je sais faire",
             right:  "Ce que j'ai construit",
-            back:   "Arène de jeu",
+            back:   "Voyage spatial",
         },
         ui: {
             quickResume:    "Résumé rapide",
@@ -462,8 +509,8 @@ export const translations: Record<Lang, Translations> = {
             cubeUnavailable: "La 3D n'est pas disponible sur cet appareil : le portfolio s'affiche en cartes.",
             sectionsLabel:   "Rubriques du portfolio",
             open:            "Ouvrir",
-            gameTitle:       "Jeu spatial",
-            gameDesc:        "Pilotez le petit vaisseau face aux vagues ennemies et à deux boss.",
+            gameTitle:       "Voyage spatial",
+            gameDesc:        "Pilotez le vaisseau dans l'espace : évitez rochers et débris, attrapez les cristaux.",
             gamePlay:        "Jouer en 3D",
             gameNote:        "Le cube 3D s'ouvre, directement à bord du vaisseau.",
             switchCue:       "Vue plus simple : touchez {icon} en haut",
@@ -489,37 +536,56 @@ export const translations: Record<Lang, Translations> = {
             },
         },
         game: {
-            loading:          "Préparation du décollage…",
-            loadError:        "Le jeu n'a pas pu se charger.",
-            retryLoad:        "Réessayer",
-            label:            "Jeu de tir spatial : pilotez le vaisseau et détruisez les vagues ennemies",
-            wave:             "Vague {n}",
-            waveCleared:      "Vague terminée",
-            flawless:         "Sans faute !",
-            bossIncoming:     "Boss en approche",
-            bosses:           { warden: "Gardien", hive: "Ruche" },
-            hull:             "Coque",
-            score:            "Score",
-            best:             "Record",
-            newBest:          "Nouveau record !",
-            combo:            "Combo",
-            power:            { spread: "Tir dispersé", rapid: "Tir rapide", shield: "Bouclier", heal: "Réparation" },
-            shieldHits:       "{n} coups",
-            pause:            "Mettre le jeu en pause",
-            paused:           "Pause",
-            resume:           "Reprendre",
-            backToCube:       "Retour au cube",
-            gameOver:         "Vaisseau détruit",
-            waveReached:      "Vague atteinte",
-            kills:            "Ennemis détruits",
-            time:             "Durée",
-            maxCombo:         "Meilleur combo",
-            retry:            "Rejouer",
-            hintKeys:         "ZQSD ou flèches : se déplacer · Souris : viser · Clic ou Espace : tirer · Échap : pause",
-            hintTouch:        "Pouce gauche : piloter · Tir automatique activé · Pouce droit : viser",
-            hintPad:          "Stick gauche : se déplacer · Stick droit : viser · RT : tirer · Start : pause",
-            announceWave:     "Vague {n}",
-            announceGameOver: "Partie terminée. Score {score}, vague {wave}.",
+            loading:            "Préparation du décollage…",
+            loadError:          "Le jeu n'a pas pu se charger.",
+            retryLoad:          "Réessayer",
+            label:              "Voyage : pilotez le vaisseau dans l'espace, évitez les obstacles et attrapez les cristaux",
+            title:              "Voyage",
+            sectors:            { departure: "Départ", nebula: "Nébuleuse", belt: "Ceinture d'astéroïdes", wreck: "Champ d'épaves", comets: "Queue de comète", arrival: "Arrivée" },
+            sectorsShort:       { departure: "Départ", nebula: "Nébuleuse", belt: "Ceinture", wreck: "Épaves", comets: "Comètes", arrival: "Arrivée" },
+            sector:             "Secteur {n}",
+            sectorShort:        "S{n}",
+            progress:           "Progression du voyage",
+            shields:            "Boucliers",
+            shieldsOf:          "{n} sur {max}",
+            crystals:           "Cristaux",
+            magnet:             "Aimant",
+            toastShield:        "Bouclier +1",
+            toastShieldFull:    "Boucliers pleins · +50",
+            toastMagnet:        "Aimant",
+            hintTouch:          "Glissez n'importe où pour piloter",
+            hintMouse:          "Bougez la souris ou utilisez ZQSD / flèches pour piloter",
+            hintPad:            "Stick gauche pour piloter",
+            hintGoal:           "Évitez les rochers, attrapez les cristaux",
+            pause:              "Pause",
+            paused:             "Pause",
+            resume:             "Reprendre",
+            restart:            "Recommencer",
+            backToCube:         "Retour au cube",
+            sound:              "Son",
+            soundOn:            "Activé",
+            soundOff:           "Coupé",
+            mute:               "Couper le son",
+            unmute:             "Activer le son",
+            complete:           "Voyage terminé",
+            lost:               "Vaisseau perdu à {p}",
+            stars:              "{n} étoiles sur 3",
+            score:              "Score",
+            best:               "Record",
+            newBest:            "Nouveau record !",
+            statCrystals:       "Cristaux",
+            statNearMisses:     "Frôlements",
+            statHits:           "Impacts",
+            statTime:           "Durée",
+            flyAgain:           "Rejouer",
+            announceSector:     "Secteur {n} : {name}.",
+            announceHit:        "Impact. Boucliers restants : {n} sur {max}.",
+            announceLastShield: "Impact. Dernier bouclier !",
+            announceShield:     "Bouclier rétabli : {n} sur {max}.",
+            announceShieldFull: "Boucliers déjà pleins : points bonus.",
+            announceMagnet:     "Aimant : les cristaux sont attirés vers le vaisseau.",
+            announceComplete:   "Voyage terminé. {stars}. Score {score}.",
+            announceLost:       "Vaisseau perdu à {p}. Score {score}.",
         },
     },
 };

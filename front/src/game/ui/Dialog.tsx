@@ -1,4 +1,4 @@
-// Modal dialog shell shared by the pause menu and the game-over screen: role="dialog", aria-modal,
+// Modal dialog shell shared by the Voyage's pause menu and result screen: role="dialog", aria-modal,
 // focus trap (Tab cycles inside), initial focus on the element marked data-autofocus.
 // Escape is handled by the game's input layer (it toggles pause), not here.
 

@@ -1,47 +1,34 @@
 import { describe, expect, it } from "vitest";
-import { hitPlayer } from "../damage";
-import { applyPower } from "../powerups";
-import { addKillScore, comboMult, waveBonus } from "../score";
-import { input, quietSim, run } from "./helpers";
+import { DT, MAX_SHIELDS } from "../constants";
+import { resultOf, starsFor } from "../score";
+import { createSim, stepSim } from "../sim";
+import { input, makeVoyage } from "./fixtures";
 
-describe("score and combo", () => {
-    it("multiplier steps: 1, 1.5 at 5, 2 at 10, capped at 4", () => {
-        expect(comboMult(0)).toBe(1);
-        expect(comboMult(4)).toBe(1);
-        expect(comboMult(5)).toBe(1.5);
-        expect(comboMult(10)).toBe(2);
-        expect(comboMult(30)).toBe(4);
-        expect(comboMult(100)).toBe(4);
+describe("stars", () => {
+    it("are 0 unless complete", () => {
+        expect(starsFor(false, 100, 100, 0)).toBe(0);
     });
-    it("kills bump the combo and are multiplied", () => {
-        const s = quietSim();
-        let total = 0;
-        for (let i = 0; i < 5; i++) total += addKillScore(s, 10);
-        expect(s.combo).toBe(5);
-        expect(total).toBe(10 * 4 + 15);
-        expect(s.stats.maxCombo).toBe(5);
-        expect(s.stats.kills).toBe(5);
+    it("1 for finishing, 2 for >= 60 % crystals with <= 1 hit, 3 for >= 85 % with no hit", () => {
+        expect(starsFor(true, 0, 100, 5)).toBe(1);
+        expect(starsFor(true, 59, 100, 0)).toBe(1);
+        expect(starsFor(true, 60, 100, 1)).toBe(2);
+        expect(starsFor(true, 60, 100, 2)).toBe(1);
+        expect(starsFor(true, 84, 100, 0)).toBe(2);
+        expect(starsFor(true, 85, 100, 0)).toBe(3);
+        expect(starsFor(true, 85, 100, 1)).toBe(2);
+        expect(starsFor(true, 100, 100, 0)).toBe(3);
+        expect(starsFor(true, 0, 0, 0)).toBe(3); // no crystals at all
     });
-    it("the combo expires after 2.5 s", () => {
-        const s = quietSim();
-        addKillScore(s, 10);
-        run(s, 149, input());
-        expect(s.combo).toBe(1);
-        run(s, 2, input());
-        expect(s.combo).toBe(0);
-    });
-    it("a hit resets the combo; a shield-absorbed hit does not", () => {
-        const s = quietSim();
-        for (let i = 0; i < 6; i++) addKillScore(s, 10);
-        applyPower(s, "shield");
-        hitPlayer(s, 1, 0, 0);
-        expect(s.combo).toBe(6);
-        s.player.shieldHits = 0;
-        hitPlayer(s, 1, 0, 0);
-        expect(s.combo).toBe(0);
-    });
-    it("wave bonus is 100 n, plus 250 when flawless", () => {
-        expect(waveBonus(3, false)).toBe(300);
-        expect(waveBonus(3, true)).toBe(550);
+});
+
+describe("resultOf", () => {
+    it("reports the figures so far while flying", () => {
+        const sim = createSim({ voyage: makeVoyage([], [{ t: 1 }, { t: 2 }, { t: 100 }]) });
+        for (let i = 0; i < 3 * 60; i++) stepSim(sim, input(), DT);
+        const r = resultOf(sim);
+        expect(r).toMatchObject({ complete: false, crystals: 2, crystalsTotal: 3, hits: 0, nearMisses: 0, shields: MAX_SHIELDS, stars: 0, score: 20 });
+        expect(r.time).toBeCloseTo(3, 9);
+        expect(r.progress).toBeGreaterThan(0);
+        expect(r.progress).toBeLessThan(0.05);
     });
 });

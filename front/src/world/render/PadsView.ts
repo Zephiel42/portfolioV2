@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { FACE_FRAMES, type FaceId } from "../layout/faceFrames";
 import type { PadDesc } from "../physics/pads";
 import { H } from "../physics/constants";
+import { SHIP_BOARD_ID } from "../layout/worldLayout";
 import { disposeLabel, makeLabel } from "./labels";
 import type { ResourceTracker } from "./ResourceTracker";
 
@@ -17,6 +18,16 @@ export type PadVisual = PadDesc & { label: string; subtitle?: string; color: str
 const FILL_SEGMENTS = 64;
 const LABEL_HEIGHT = 1.05;
 const LABEL_SCALE = 0.56;
+/** The boarding pad's label: lower, and this many pad radii beside the pad (see setLabels). */
+const BOARD_LABEL_HEIGHT = 0.35;
+const BOARD_LABEL_SIDE = 3.6;
+const BOARD_LABEL_SCALE = 1.3;
+/**
+ * Labels fade out when their face turns past this grazing angle (facing = cos of the view angle),
+ * over a short ramp: half-transparent labels beside a face seen edge-on read as rendering bleed.
+ */
+const LABEL_FACING_MIN = 0.45;
+const LABEL_FACING_RAMP = 0.15;
 
 interface PadEntry {
     pad: PadVisual;
@@ -115,13 +126,17 @@ export class PadsView {
         for (const e of this.entries) {
             if (e.label) disposeLabel(e.label);
             const { name, subtitle } = resolve(e.pad);
-            const s = makeLabel(name, subtitle, LABEL_SCALE);
+            // The boarding pad's label sits low, beside the pad (+U), so it never covers the ship's
+            // engines and deck right behind the pad; a little larger, so its second line reads.
+            const board = e.pad.id === SHIP_BOARD_ID;
+            const s = makeLabel(name, subtitle, board ? LABEL_SCALE * BOARD_LABEL_SCALE : LABEL_SCALE);
             const { n, U, V } = FACE_FRAMES[e.pad.face];
-            const k = H + LABEL_HEIGHT;
+            const k = H + (board ? BOARD_LABEL_HEIGHT : LABEL_HEIGHT);
+            const u = e.pad.u + (board ? e.pad.r * BOARD_LABEL_SIDE : 0);
             s.position.set(
-                n.x * k + U.x * e.pad.u + V.x * e.pad.v,
-                n.y * k + U.y * e.pad.u + V.y * e.pad.v,
-                n.z * k + U.z * e.pad.u + V.z * e.pad.v,
+                n.x * k + U.x * u + V.x * e.pad.v,
+                n.y * k + U.y * u + V.y * e.pad.v,
+                n.z * k + U.z * u + V.z * e.pad.v,
             );
             s.renderOrder = 10;
             e.label = s;
@@ -155,7 +170,7 @@ export class PadsView {
             e.discMat.opacity = 0.45 + 0.15 * pulse + 0.3 * e.progress;
             if (e.label) {
                 const facing = this.tmpN.copy(e.normal).applyQuaternion(cubeQuat).dot(viewDir);
-                const a = THREE.MathUtils.clamp((facing - 0.1) / 0.25, 0, 1);
+                const a = THREE.MathUtils.clamp((facing - LABEL_FACING_MIN) / LABEL_FACING_RAMP, 0, 1);
                 e.label.visible = a > 0.01;
                 e.label.material.opacity = a;
             }

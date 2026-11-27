@@ -1,10 +1,11 @@
-// Seam between the cube world engine and the lazily loaded space arena (src/game/).
+// Seam between the cube world engine and the lazily loaded space game, "Voyage" (src/game/).
 // Type-only: importing it never pulls three.js or the game into a chunk.
 //
 // While a takeover is installed (WorldEngine.setTakeover), the engine keeps its renderer, loop,
 // background and DPR governor, but stops cube input, physics and its own rendering: every frame it
 // calls takeover.frame(dt, ctx), and the takeover draws either the cube world (take-off / landing,
-// through ctx.renderWorld) or its own scene, after ctx.renderBackground. One WebGL context in total.
+// through ctx.renderWorld) or its own scene (the voyage draws its own sky and clears the screen itself,
+// so it skips ctx.renderBackground). One WebGL context in total.
 
 import type * as THREE from "three";
 
@@ -35,7 +36,7 @@ export interface TakeoverCtx {
      * world camera follows it (`follow` 0..1: look at the ship and pull back 20 %), flames `thrust` 0..1.
      */
     setShipFlight(lift: number, follow: number, thrust: number): void;
-    /** A copy of the cube's spaceship for the arena (shares geometry and materials; do not dispose them). */
+    /** A copy of the cube's spaceship for the voyage (shares geometry and materials; do not dispose them). */
     createShipModel(): ShipModel | null;
 }
 
@@ -44,7 +45,7 @@ export interface EngineTakeover {
     resize(width: number, height: number): void;
 }
 
-/** What the arena gets from the cube world (WorldCanvasHandle.getGameBridge()). */
+/** What the game gets from the cube world (WorldCanvasHandle.getGameBridge()). */
 export interface GameBridge {
     /** Install (or remove with null) the takeover. False when the engine is gone. */
     installTakeover(t: EngineTakeover | null): boolean;

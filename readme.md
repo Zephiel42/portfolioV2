@@ -43,11 +43,13 @@ Networks:
 | Top    | Education  | school, mountain                               | Polytech, TOEIC                                             |
 | Bottom | Skills     | server rack, skill pyramid                     | Skills, Soft Skills                                         |
 | Right  | Projects   | construction site, crane, crates               | Eco App, 3D Game, Dominion C++, Cyber Audit, NLU, Portfolio |
-| Back   | Game       | empty arena, kept clear for a future game      | none                                                        |
+| Back   | Game       | launch deck with the boarding spaceship        | none (board the ship, then Launch)                          |
 
 The quick resume and "About this site" (`/info`) are buttons in the top bar, not pads. `/sports` redirects to `/hobbies`, which now covers both.
 
-Every face has a painted emblem and title (`front/src/world/render/FaceArtView.ts`). Its props are box and pyramid colliders dressed as themed objects (`front/src/world/render/PropsView.ts`): the little cube stands on the flat tops and slowly glides down the slopes. The layout is static, in `front/src/world/layout/worldLayout.ts`. The physics is custom TypeScript in `front/src/world/physics/` (`npm test` in `front/`). The old mini-game is parked on disk and no longer loaded.
+Every face has a painted emblem and title (`front/src/world/render/FaceArtView.ts`). Its props are box and pyramid colliders dressed as themed objects (`front/src/world/render/PropsView.ts`): the little cube stands on the flat tops and slowly glides down the slopes. The layout is static, in `front/src/world/layout/worldLayout.ts`. The physics is custom TypeScript in `front/src/world/physics/` (`npm test` in `front/`).
+
+The **Game** face holds a parked spaceship: jump onto the pad behind it (or click it, or the Board button) and the cube climbs aboard; **Launch** starts *Voyage*, a three-minute flight through a procedural 3D space at a fixed pace (nebula, asteroid belt, station wreck, comet tail, then an arrival gate). The player only moves the ship across its trail to dodge rocks, debris and meteors and to catch crystals and the odd shield or magnet: mouse or WASD / arrows on a computer, drag anywhere on a phone. The game is a lazy chunk in `front/src/game/` (pure, tested simulation in `sim/`, three.js view in `view/`, host, input, synthesized audio and React UI) that draws through the cube world's renderer; `npm run build` checks it stays out of the entry chunk. Debug URL: `/?skip&mode=cube&launch=arena&sector=3&demo=8&autopilot`.
 
 The **Reading** pad opens a community book-recommendation page.
 

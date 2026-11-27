@@ -64,8 +64,8 @@ const prefetchWorld = () => {
     if (hasWebGL()) void loadWorld().catch(() => {});
 };
 
-// Space shooter: its own chunk (three is already shared), fetched when the cube boards the ship
-// (prefetch) or on Launch. Never rendered on the server (client state gated).
+// "Voyage", the space flight game: its own chunk (three is already shared), fetched when the cube
+// boards the ship (prefetch) or on Launch. Never rendered on the server (client state gated).
 type GameModule = typeof import("../game/ui/SpaceGame");
 type GameDebug = NonNullable<import("../game/ui/SpaceGame").SpaceGameProps["debug"]>;
 let gameModule: Promise<GameModule> | null = null;
@@ -83,9 +83,12 @@ const SpaceGame = lazy(loadGame);
 /**
  * Debug entries (harmless; for screenshots and testing):
  *   ?launch        board the ship and launch at once (with the take-off)
- *   ?launch=arena  ... and skip the take-off, straight into the arena
- *   &wave=N        start at wave N (5 = Warden, 10 = Hive)
- *   &demo=S        pre-simulate S seconds with an auto-pilot (headless browsers deliver few frames)
+ *   ?launch=arena  ... and skip the take-off, straight into the voyage
+ *   &sector=N      start the voyage in sector N (1 departure ... 6 arrival)
+ *   &demo=S        pre-simulate S seconds with the autopilot (headless browsers deliver few frames)
+ *   &autopilot     keep flying hands-free (screenshots)
+ *   &seed=N        fly the voyage generated from seed N instead of the curated one
+ *   &quality=low|high  force the game's graphics quality
  * View entries:
  *   ?mode=cards|cube    view override for this visit (not remembered; dropped on the first switch)
  *   ?section=projects   section shown first (face id or slug: profile, experience, projects,
@@ -98,10 +101,18 @@ function debugParams(): { launch: boolean; game: GameDebug } {
         const v = Number(q.get(k));
         return q.has(k) && Number.isFinite(v) && v >= 0 ? Math.min(max, Math.floor(v)) : undefined;
     };
-    const wave = num("wave", 99);
+    const sector = num("sector", 6);
+    const quality = q.get("quality");
     return {
         launch: q.has("launch"),
-        game: { startWave: wave && wave >= 1 ? wave : undefined, skipTakeoff: q.get("launch") === "arena", demoSeconds: num("demo", 120) },
+        game: {
+            skipTakeoff: q.get("launch") === "arena",
+            startSector: sector && sector >= 1 ? sector : undefined,
+            demoSeconds: num("demo", 200),
+            autopilot: q.has("autopilot") || undefined,
+            seed: num("seed", 0xffffffff),
+            quality: quality === "low" || quality === "high" ? quality : undefined,
+        },
     };
 }
 
@@ -184,7 +195,7 @@ export default function Home() {
     const [chat, setChat] = useState<ChatOpenState>({ open: false, sheet: false });
     // Spaceship on the game face (engine "ship" events). "boarded" shows the Launch / Exit controls.
     const [ship, setShip] = useState<ShipPhase>("none");
-    // Space arena running (take-off, game, landing). The world UI is hidden meanwhile.
+    // Space game running (take-off, voyage, landing). The world UI is hidden meanwhile.
     const [game, setGame] = useState<{ bridge: GameBridge; debug: GameDebug } | null>(null);
     const [launching, setLaunching] = useState(false);
     const [loadFailed, setLoadFailed] = useState(false);
@@ -402,7 +413,7 @@ export default function Home() {
     }, []);
     /**
      * Launch: wait for the game chunk ("Preparing launch…"), then "boarded" -> "away" in the engine and
-     * mount the game, which takes over the canvas (take-off, arena, landing). On a load failure the
+     * mount the game, which takes over the canvas (take-off, voyage, landing). On a load failure the
      * ship stays boarded and Launch retries. When the ship has landed the game unmounts (onGameDone)
      * and the cube is aboard again, with Launch / Exit available.
      */

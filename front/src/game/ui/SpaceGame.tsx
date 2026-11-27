@@ -1,21 +1,24 @@
-// Lazy root of the space shooter (loaded by pages/Home.tsx with React.lazy, only on boarding / Launch).
-// Mounts the full-screen game overlay above the cube canvas, creates the GameHost (which takes over
-// the cube world's renderer through the bridge: one WebGL context), and renders the React HUD from
-// the host's store. onDone fires once the ship has landed back on the cube.
+// Lazy root of "Voyage", the space flight game (loaded by pages/Home.tsx with React.lazy, only on
+// boarding / Launch). Mounts the full-screen game overlay above the cube canvas, creates the
+// GameHost (which takes over the cube world's renderer through the bridge: one WebGL context), and
+// renders the React HUD, the menus and the aria-live announcements from the host's store.
+// onDone fires once the ship has landed back on the cube.
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useLang } from "../../context/LangContext";
 import { useNarrow } from "../../hooks/useNarrow";
+import type { Lang, Translations } from "../../i18n/translations";
 import type { GameBridge } from "../../world/engine/takeover";
-import { GameHost, type GameDebug, type HudSnapshot } from "../host/GameHost";
+import { inVoyage } from "../host/flow";
+import { GameHost, type Announcement, type GameDebug, type HudSnapshot } from "../host/GameHost";
 import { focusRing } from "./Dialog";
-import { fill, fmtNum } from "./format";
-import { ControlsHint, GameHUD, StickRing } from "./GameHUD";
-import { GameOver, PauseMenu } from "./Menus";
+import { fill, fmtNum, fmtPercent } from "./format";
+import { COLORS, ControlsHint, GameHUD, TouchRing } from "./GameHUD";
+import { PauseMenu, ResultScreen } from "./Menus";
 
 export interface SpaceGameProps {
     bridge: GameBridge;
-    /** Debug options (?launch=arena, ?wave=N, ?demo=S). */
+    /** Debug options (?launch=arena, &sector=N, &demo=S, &autopilot, &seed=N, &quality=). */
     debug?: GameDebug;
     onDone(): void;
 }
@@ -26,25 +29,73 @@ const getEmpty = () => EMPTY;
 
 const CSS = `
 ${focusRing}
-@keyframes cg-pop { from { opacity: 0; transform: scale(0.85); } 12% { opacity: 1; transform: scale(1.04); } 20% { transform: scale(1); } to { opacity: 1; } }
-.cg-banner { animation: cg-pop 1.4s ease-out both; }
-.cg-fade { transition: opacity 0.3s; }
+@keyframes cg-banner { 0% { opacity: 0; transform: translateY(-10px) scale(0.97); } 12% { opacity: 1; transform: none; } 78% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cg-toast { 0% { opacity: 0; transform: translateY(8px); } 14% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cg-fadeonly { 0% { opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cg-flash { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cg-flash-soft { 0% { opacity: 0; } 20% { opacity: 0.5; } 100% { opacity: 0; } }
+@keyframes cg-star { 0% { opacity: 0; transform: scale(0.4) rotate(-25deg); } 70% { opacity: 1; transform: scale(1.15); } 100% { opacity: 1; transform: none; } }
+@keyframes cg-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.cg-banner { animation: cg-banner 2.8s ease-out both; }
+.cg-toast { animation: cg-toast 1.5s ease-out both; }
+.cg-fade { transition: opacity 0.35s; }
+.cg-bar, .cg-marker { transition: width 0.12s linear, left 0.12s linear; }
+.cg-ring { transition: stroke-dashoffset 0.12s linear; }
+.cg-touch { transition: opacity 0.2s; }
+.cg-star { animation: cg-star 0.45s ease-out both; transform-origin: 50% 50%; }
+.cg-low { animation: cg-pulse 1.1s ease-in-out infinite; }
+.cg-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; box-shadow: inset 0 0 90px 20px ${COLORS.hit}b3; animation: cg-flash 0.55s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  .cg-banner { animation: none; }
-  .cg-fade { transition: none; }
+  .cg-banner, .cg-toast { animation-name: cg-fadeonly; }
+  .cg-fade, .cg-touch, .cg-bar, .cg-marker, .cg-ring { transition: none; }
+  .cg-star { animation: none; }
+  .cg-low { animation: none; }
+  .cg-flash { animation-name: cg-flash-soft; animation-duration: 0.8s; }
 }
 `;
 
 const srOnly = { position: "absolute" as const, width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", margin: -1, whiteSpace: "nowrap" as const };
 
+/** The live-region text for an announcement ("" for none). */
+function announcement(a: Announcement | null | undefined, t: Translations, lang: Lang): string {
+    if (!a) return "";
+    const g = t.game;
+    let text: string;
+    switch (a.kind) {
+        case "sector":
+            text = fill(g.announceSector, { n: a.index + 1, name: g.sectors[a.sector] });
+            break;
+        case "hit":
+            text = a.shields === 1 ? g.announceLastShield : fill(g.announceHit, { n: a.shields, max: a.max });
+            break;
+        case "shield":
+            text = a.full ? g.announceShieldFull : fill(g.announceShield, { n: a.shields, max: a.max });
+            break;
+        case "magnet":
+            text = g.announceMagnet;
+            break;
+        default: {
+            const r = a.result;
+            text = r.complete
+                ? fill(g.announceComplete, { stars: fill(g.stars, { n: r.stars }), score: fmtNum(r.score, lang) })
+                : fill(g.announceLost, { p: fmtPercent(r.progress, lang), score: fmtNum(r.score, lang) });
+            if (r.newBest) text += ` ${g.newBest}`;
+        }
+    }
+    // Two identical messages in a row (two magnets) must still be read: vary an invisible suffix.
+    return a.id % 2 ? text : `${text} `;
+}
+
 export default function SpaceGame({ bridge, debug, onDone }: SpaceGameProps) {
     const { t, lang } = useLang();
     const narrow = useNarrow("(max-width: 640px)");
+    const short = useNarrow("(max-height: 480px)");
+    const tiny = useNarrow("(max-width: 359px)");
+    const slim = useNarrow("(max-width: 419px)");
+    const compact = narrow || short;
     const layerRef = useRef<HTMLDivElement>(null);
     const warpRef = useRef<HTMLDivElement>(null);
-    const moveRing = useRef<HTMLDivElement>(null);
-    const aimRing = useRef<HTMLDivElement>(null);
-    const knobs = useRef<{ move: HTMLDivElement | null; aim: HTMLDivElement | null }>({ move: null, aim: null });
+    const ringRef = useRef<HTMLDivElement | null>(null);
     const [host, setHost] = useState<GameHost | null>(null);
     const doneRef = useRef(onDone);
     doneRef.current = onDone;
@@ -53,7 +104,7 @@ export default function SpaceGame({ bridge, debug, onDone }: SpaceGameProps) {
         const layer = layerRef.current;
         if (!layer) return;
         const h = new GameHost({ bridge, layer, warp: warpRef.current, debug, onDone: () => doneRef.current() });
-        h.rings = { move: moveRing.current, moveKnob: knobs.current.move, aim: aimRing.current, aimKnob: knobs.current.aim };
+        h.touchRing = ringRef.current;
         if (!h.start()) {
             h.dispose();
             doneRef.current();
@@ -69,18 +120,13 @@ export default function SpaceGame({ bridge, debug, onDone }: SpaceGameProps) {
     }, [bridge]);
 
     const s = useSyncExternalStore(host?.subscribe ?? noopSubscribe, host?.getSnapshot ?? getEmpty, getEmpty);
+    const shown = !!s && !!host && inVoyage(s.state);
+    const flying = !!s && (s.state === "intro" || s.state === "playing");
 
-    // Live region: wave starts, boss, power-ups, game over (never per kill).
-    const a = s?.announce;
-    let announce = "";
-    if (a) {
-        if (a.kind === "wave") announce = fill(t.game.announceWave, { n: a.n });
-        else if (a.kind === "boss") announce = `${t.game.bossIncoming}: ${t.game.bosses[a.boss]}`;
-        else if (a.kind === "power") announce = t.game.power[a.power];
-        else announce = fill(t.game.announceGameOver, { score: fmtNum(a.score, lang), wave: a.wave }) + (a.newBest ? ` ${t.game.newBest}` : "");
-    }
-
-    const inArena = !!s && (s.state === "playing" || s.state === "paused" || s.state === "dying" || s.state === "over");
+    // Back to the game after a dialog: the layer holds the focus while flying.
+    useEffect(() => {
+        if (flying) layerRef.current?.focus({ preventScroll: true });
+    }, [flying]);
 
     return (
         <div role="application" aria-label={t.game.label} style={{ position: "absolute", inset: 0, zIndex: 30, overflow: "hidden" }}>
@@ -89,27 +135,37 @@ export default function SpaceGame({ bridge, debug, onDone }: SpaceGameProps) {
             <div
                 ref={layerRef}
                 tabIndex={-1}
-                style={{ position: "absolute", inset: 0, touchAction: "none", outline: "none", cursor: inArena && s?.kind !== "touch" ? "crosshair" : "default", userSelect: "none", WebkitUserSelect: "none" }}
+                style={{
+                    position: "absolute",
+                    inset: 0,
+                    touchAction: "none",
+                    outline: "none",
+                    cursor: flying && s?.kind === "mouse" ? "crosshair" : "default",
+                    userSelect: "none",
+                    WebkitUserSelect: "none",
+                    WebkitTapHighlightColor: "transparent",
+                }}
             />
-            <StickRing ref={moveRing} knobRef={(el) => (knobs.current.move = el)} />
-            <StickRing ref={aimRing} knobRef={(el) => (knobs.current.aim = el)} />
+            <TouchRing ringRef={(el) => (ringRef.current = el)} />
 
-            {s && inArena && host && (
+            {shown && s && host && (
                 <>
-                    <GameHUD s={s} t={t} lang={lang} narrow={narrow} onPause={() => host.pause()} />
-                    <ControlsHint s={s} t={t} visible={s.hint && s.state === "playing"} />
-                    {s.state === "paused" && <PauseMenu t={t} onResume={() => host.resume()} onQuit={() => host.quit()} />}
-                    {s.state === "over" && s.over && <GameOver t={t} lang={lang} stats={s.over} onRetry={() => host.retry()} onQuit={() => host.quit()} />}
+                    <GameHUD s={s} t={t} lang={lang} compact={compact} slim={slim} tiny={tiny} onPause={() => host.pause()} onMute={() => host.toggleMute()} />
+                    <ControlsHint s={s} t={t} compact={compact} visible={s.hint && flying && !s.autopilot} />
+                    {s.state === "paused" && (
+                        <PauseMenu t={t} muted={s.muted} onResume={() => host.resume()} onRestart={() => host.retry()} onToggleSound={() => host.toggleMute()} onQuit={() => host.quit()} />
+                    )}
+                    {s.state === "over" && s.result && <ResultScreen t={t} lang={lang} r={s.result} onRetry={() => host.retry()} onQuit={() => host.quit()} />}
                 </>
             )}
 
             <div
                 ref={warpRef}
                 aria-hidden="true"
-                style={{ position: "absolute", inset: 0, opacity: 0, pointerEvents: "none", background: "radial-gradient(circle at 50% 50%, #3b82f6 0%, #1e3a8a 35%, #060612 75%)" }}
+                style={{ position: "absolute", inset: 0, opacity: 0, pointerEvents: "none", background: "radial-gradient(circle at 50% 50%, #e0f2fe 0%, #3b82f6 22%, #1e1b4b 55%, #060612 85%)" }}
             />
-            <div aria-live="polite" style={srOnly}>
-                {announce}
+            <div aria-live="polite" aria-atomic="true" style={srOnly}>
+                {announcement(s?.announce, t, lang)}
             </div>
         </div>
     );

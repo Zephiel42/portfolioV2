@@ -1,238 +1,322 @@
-// In-game HUD: hull pips + power-up chips (top left), wave pill + boss bar (top centre), score /
-// combo / best + pause button (top right), centre banners, controls hint, touch stick rings.
-// Only text and colour carry values; numbers use tabular figures.
+// Voyage HUD: minimal glass over the scene, using the site's tokens.
+//   top bar     one flex row inside the safe area (16 px gutters, never wider than the screen):
+//     left      shield pips (+ the magnet's timer, in the same glass pill)
+//     right     crystal count, mute and pause buttons (44 px on touch / compact layouts; on the
+//               narrowest screens the mute button folds into the pause menu, pause stays)
+//   top centre  slim voyage progress bar: six sector ticks, the ship marker, the sector name on a
+//               translucent pill (compact layout: a second row under the top row, never wider than
+//               the screen minus its gutters; below 420 px the label is short: "S3 · Belt")
+//   upper third sector banner, pickup toast, controls hint
+//   edges       a red flash on every hit
+// Nothing is drawn over the ship's area (centre and bottom of the screen). Values are carried by
+// text as well as colour; numbers use tabular figures. Animations are CSS (SpaceGame's stylesheet),
+// with prefers-reduced-motion variants.
 
-import { forwardRef, useEffect, useState, type CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { alpha, glassPanel, iconButton, tokens } from "../../components/ui/styles";
 import type { Lang, Translations } from "../../i18n/translations";
 import type { HudSnapshot } from "../host/GameHost";
-import type { PowerKind } from "../sim/types";
-import { fill, fmtNum } from "./format";
+import { fill, fmtCount, fmtNum, fmtPercent, ringDash, sectorTitle } from "./format";
 
-export const POWER_HEX: Record<PowerKind, string> = { spread: "#a78bfa", rapid: "#fbbf24", shield: "#38bdf8", heal: "#4ade80" };
+export const COLORS = {
+    shield: "#38bdf8",
+    crystal: "#a5f3fc",
+    magnet: "#c084fc",
+    hit: "#ef4444",
+} as const;
 
 const label: CSSProperties = { fontSize: 10, letterSpacing: 1.8, textTransform: "uppercase", color: tokens.muted, fontWeight: 700 };
+/**
+ * Secondary text in the top bar's pills (the "Shields" word, the crystal total): large and light
+ * enough to read over a bright nebula (the muted 10 px tone sank into it).
+ */
+const pillText = "#b8c0d8";
+const pillLabel: CSSProperties = { ...label, fontSize: 11.5, letterSpacing: 1.2, color: pillText };
 const num: CSSProperties = { fontVariantNumeric: "tabular-nums" };
-
-function PowerIcon({ kind, size = 14 }: { kind: PowerKind; size?: number }) {
-    const c = POWER_HEX[kind];
-    const common = { width: size, height: size, viewBox: "0 0 16 16", fill: "none", stroke: c, strokeWidth: 1.8, strokeLinecap: "round" as const, "aria-hidden": true };
-    switch (kind) {
-        case "spread":
-            return (
-                <svg {...common}>
-                    <path d="M8 14V3M8 14L3 5M8 14l5-9" />
-                </svg>
-            );
-        case "rapid":
-            return (
-                <svg {...common}>
-                    <path d="M9 1L4 9h4l-1 6 5-8H8l1-6z" />
-                </svg>
-            );
-        case "shield":
-            return (
-                <svg {...common}>
-                    <path d="M8 1.5l5 2v4c0 3.2-2.2 5.6-5 7-2.8-1.4-5-3.8-5-7v-4l5-2z" />
-                </svg>
-            );
-        default:
-            return (
-                <svg {...common}>
-                    <path d="M8 3v10M3 8h10" />
-                </svg>
-            );
-    }
-}
-
-function Chip({ kind, frac, text }: { kind: PowerKind; frac: number; text: string }) {
-    const c = POWER_HEX[kind];
-    return (
-        <div style={{ ...glassPanel, borderRadius: 10, padding: "5px 8px", display: "flex", flexDirection: "column", gap: 4, border: `1px solid ${alpha(c, 0.5)}`, minWidth: 104 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 700, color: c }}>
-                <PowerIcon kind={kind} />
-                <span>{text}</span>
-            </div>
-            <div style={{ height: 3, borderRadius: 2, background: "rgba(255,255,255,0.1)", overflow: "hidden" }}>
-                <div style={{ height: "100%", width: `${Math.max(0, Math.min(1, frac)) * 100}%`, background: c, transition: "width 0.1s linear" }} />
-            </div>
-        </div>
-    );
-}
 
 interface HudProps {
     s: HudSnapshot;
     t: Translations;
     lang: Lang;
-    narrow: boolean;
+    /** Phone-sized layout (narrow or short screen). */
+    compact: boolean;
+    /** Narrow phones (< 420 px): the short sector label. */
+    slim?: boolean;
+    /** The narrowest screens: no mute button in the bar (sound stays in the pause menu and on M). */
+    tiny?: boolean;
     onPause(): void;
+    onMute(): void;
 }
 
-export function GameHUD({ s, t, lang, narrow, onPause }: HudProps) {
+function ShieldPip({ on, size }: { on: boolean; size: number }) {
+    return (
+        <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" className={on ? undefined : "cg-pip-off"}>
+            <path
+                d="M8 1.2l5.6 2.1v4.2c0 3.4-2.4 5.9-5.6 7.3C4.8 13.4 2.4 10.9 2.4 7.5V3.3L8 1.2z"
+                fill={on ? alpha(COLORS.shield, 0.85) : "rgba(255,255,255,0.06)"}
+                stroke={on ? "#e0f2fe" : "rgba(255,255,255,0.28)"}
+                strokeWidth="1.2"
+                style={on ? { filter: `drop-shadow(0 0 4px ${alpha(COLORS.shield, 0.8)})` } : undefined}
+            />
+        </svg>
+    );
+}
+
+function MagnetRing({ frac, text, panel }: { frac: number; text: string; panel: CSSProperties }) {
+    const r = 9;
+    const [dash, off] = ringDash(frac, r);
+    return (
+        <div style={{ ...panel, gap: 6, border: `1px solid ${alpha(COLORS.magnet, 0.55)}` }} title={text}>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r={r} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="2.5" />
+                <circle
+                    cx="12"
+                    cy="12"
+                    r={r}
+                    fill="none"
+                    stroke={COLORS.magnet}
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeDasharray={dash}
+                    strokeDashoffset={off}
+                    transform="rotate(-90 12 12)"
+                    className="cg-ring"
+                />
+                <path d="M8.5 8v4a3.5 3.5 0 007 0V8" fill="none" stroke={COLORS.magnet} strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+            <span style={{ ...label, color: "#ead5ff" }}>{text}</span>
+        </div>
+    );
+}
+
+function Crystal({ size = 14 }: { size?: number }) {
+    return (
+        <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 1l5 5-5 9-5-9 5-5z" fill={alpha(COLORS.crystal, 0.35)} stroke={COLORS.crystal} strokeWidth="1.3" strokeLinejoin="round" />
+            <path d="M3 6h10M8 1v14" stroke={alpha(COLORS.crystal, 0.5)} strokeWidth="0.8" />
+        </svg>
+    );
+}
+
+function HudButton({ size, label: text, onClick, pressed, children }: { size: number; label: string; onClick(): void; pressed?: boolean; children: ReactNode }) {
+    return (
+        <button
+            type="button"
+            className="cg-btn"
+            aria-label={text}
+            aria-pressed={pressed}
+            title={text}
+            onClick={onClick}
+            style={{ ...iconButton(size), ...glassPanel, borderRadius: 12, pointerEvents: "auto", touchAction: "manipulation" }}
+        >
+            {children}
+        </button>
+    );
+}
+
+function Progress({ s, t, lang, width, slim }: { s: HudSnapshot; t: Translations; lang: Lang; width: string; slim: boolean }) {
     const g = t.game;
-    // Hull flashes red for a moment on every hit.
-    const [flash, setFlash] = useState(false);
-    useEffect(() => {
-        if (s.hits === 0) return;
-        setFlash(true);
-        const id = setTimeout(() => setFlash(false), 260);
-        return () => clearTimeout(id);
-    }, [s.hits]);
+    const name = g.sectors[s.sector];
+    // The visible label (the progress bar's aria-valuetext always has the full name).
+    const shown = slim ? g.sectorsShort[s.sector] : name;
+    const tag = fill(slim ? g.sectorShort : g.sector, { n: s.index + 1 });
+    const pct = Math.floor(s.progress * 100);
+    return (
+        <div style={{ width, display: "flex", flexDirection: "column", alignItems: "stretch", gap: 6 }}>
+            <div
+                role="progressbar"
+                aria-label={g.progress}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={pct}
+                aria-valuetext={`${fmtPercent(s.progress, lang)} · ${sectorTitle(g.sector, s.index, name)}`}
+                style={{ position: "relative", height: 14 }}
+            >
+                <div style={{ position: "absolute", left: 0, right: 0, top: 5, height: 4, borderRadius: 2, background: "rgba(255,255,255,0.12)", overflow: "hidden" }}>
+                    <div className="cg-bar" style={{ height: "100%", width: `${s.progress * 100}%`, background: `linear-gradient(90deg, ${alpha(tokens.accent, 0.7)}, ${tokens.accentSoft})` }} />
+                </div>
+                {s.ticks.map((k, i) =>
+                    i === 0 ? null : (
+                        <span
+                            key={i}
+                            aria-hidden="true"
+                            style={{ position: "absolute", left: `${k * 100}%`, top: 3, width: 2, height: 8, marginLeft: -1, borderRadius: 1, background: i <= s.index ? tokens.accentSoft : "rgba(255,255,255,0.35)" }}
+                        />
+                    ),
+                )}
+                {/* Arrival gate at the far end. */}
+                <span aria-hidden="true" style={{ position: "absolute", right: -3, top: 1, width: 12, height: 12, boxSizing: "border-box", borderRadius: "50%", border: `2px solid ${s.progress >= 1 ? "#fde68a" : "rgba(255,255,255,0.45)"}` }} />
+                {/* Ship marker. */}
+                <svg className="cg-marker" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" style={{ position: "absolute", top: 0, left: `${s.progress * 100}%`, marginLeft: -7, filter: `drop-shadow(0 0 4px ${alpha(tokens.accent, 0.9)})` }}>
+                    <path d="M13 7L2 1.5 4.5 7 2 12.5z" fill="#fff" />
+                </svg>
+            </div>
+            {/* Sector name on a translucent pill: readable over bright nebulae and stars. */}
+            <div style={{ display: "flex", justifyContent: "center", minWidth: 0 }}>
+                <div
+                    aria-hidden="true"
+                    style={{
+                        ...label,
+                        fontSize: 12.5,
+                        letterSpacing: 1.6,
+                        color: "rgba(255,255,255,0.88)",
+                        textShadow: "0 1px 3px rgba(0,0,0,0.9)",
+                        background: "rgba(6,8,20,0.5)",
+                        borderRadius: 999,
+                        padding: "3px 12px",
+                        maxWidth: "100%",
+                        boxSizing: "border-box",
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                    }}
+                >
+                    <span style={{ color: "rgba(214,222,255,0.75)" }}>{tag}</span> · {shown}
+                </div>
+            </div>
+        </div>
+    );
+}
 
-    const gutter = narrow ? 16 : 20;
-    const top = `calc(${narrow ? 10 : 16}px + env(safe-area-inset-top, 0px))`;
-    const pauseSize = s.touch || narrow ? 44 : 36;
-    const panel: CSSProperties = { ...glassPanel, borderRadius: 12, padding: narrow ? "6px 10px" : "8px 12px" };
+export function GameHUD({ s, t, lang, compact, slim = false, tiny = false, onPause, onMute }: HudProps) {
+    const g = t.game;
+    const gutter = 16;
+    const top = `calc(${compact ? 10 : 16}px + env(safe-area-inset-top, 0px))`;
+    const btn = s.touch || compact ? 44 : 40;
+    // A more opaque glass than the site's panels: the pills sit over bright, busy skies.
+    const panel: CSSProperties = { ...glassPanel, background: "rgba(8,11,26,0.72)", borderRadius: 12, padding: compact ? "0 10px" : "0 12px", height: btn, boxSizing: "border-box", display: "flex", alignItems: "center", gap: 8 };
+    const pips: ReactNode[] = [];
+    for (let i = 0; i < s.maxShields; i++) pips.push(<ShieldPip key={i} on={i < s.shields} size={compact ? 16 : 18} />);
+    const lowShield = s.shields === 1;
 
-    const pips = [];
-    for (let i = 0; i < s.maxHp; i++) {
-        const on = i < s.hp;
-        pips.push(
-            <span
-                key={i}
-                style={{
-                    width: narrow ? 12 : 16,
-                    height: 8,
-                    borderRadius: 2,
-                    background: on ? (flash ? "#ef4444" : tokens.accent) : "rgba(255,255,255,0.12)",
-                    boxShadow: on ? `0 0 8px ${flash ? "#ef4444" : alpha(tokens.accent, 0.7)}` : undefined,
-                    transition: "background 0.15s",
-                }}
-            />,
-        );
-    }
+    const shields = (
+        <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, flexWrap: "wrap" }}>
+            <div style={{ ...panel, border: `1px solid ${lowShield ? alpha(COLORS.hit, 0.7) : tokens.line}` }}>
+                {!compact && <span style={pillLabel}>{g.shields}</span>}
+                <span role="img" aria-label={`${g.shields}: ${fill(g.shieldsOf, { n: s.shields, max: s.maxShields })}`} style={{ display: "flex", gap: 3 }} className={lowShield ? "cg-low" : undefined}>
+                    {pips}
+                </span>
+            </div>
+            {s.magnet > 0 && <MagnetRing frac={s.magnet} text={g.magnet} panel={panel} />}
+        </div>
+    );
+
+    const right = (
+        <div style={{ display: "flex", gap: 8, alignItems: "center", flexShrink: 0 }}>
+            <div style={panel} role="img" aria-label={`${g.crystals}: ${fmtCount(s.crystals, s.crystalsTotal, lang)}`}>
+                <Crystal />
+                <span style={{ fontSize: compact ? 15 : 17, fontWeight: 800, ...num }}>{fmtNum(s.crystals, lang)}</span>
+                {!compact && <span style={{ fontSize: 12.5, fontWeight: 600, color: pillText, ...num }}>/ {fmtNum(s.crystalsTotal, lang)}</span>}
+            </div>
+            {!tiny && (
+                <HudButton size={btn} label={s.muted ? g.unmute : g.mute} pressed={s.muted} onClick={onMute}>
+                    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke={tokens.ink} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M2.5 7h3l4-3.5v11l-4-3.5h-3z" fill={alpha(tokens.ink, 0.15)} />
+                        {s.muted ? <path d="M12.5 6.5l4 5M16.5 6.5l-4 5" /> : <path d="M12.5 6.2a4 4 0 010 5.6M14.6 4.2a7 7 0 010 9.6" />}
+                    </svg>
+                </HudButton>
+            )}
+            <HudButton size={btn} label={g.pause} onClick={onPause}>
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                    <rect x="3" y="2" width="3.5" height="12" rx="1" fill={tokens.ink} />
+                    <rect x="9.5" y="2" width="3.5" height="12" rx="1" fill={tokens.ink} />
+                </svg>
+            </HudButton>
+        </div>
+    );
+
+    const sideL = `calc(${gutter}px + env(safe-area-inset-left, 0px))`;
+    const sideR = `calc(${gutter}px + env(safe-area-inset-right, 0px))`;
 
     return (
         <div style={{ position: "absolute", inset: 0, pointerEvents: "none", fontFamily: tokens.font, color: tokens.ink }}>
-            {/* Top left: hull + power-ups */}
-            <div style={{ position: "absolute", left: `calc(${gutter}px + env(safe-area-inset-left, 0px))`, top, display: "flex", flexDirection: "column", gap: 6 }}>
-                <div style={{ ...panel, display: "flex", alignItems: "center", gap: 8, border: `1px solid ${flash ? "rgba(239,68,68,0.8)" : tokens.line}` }}>
-                    {!narrow && <span style={label}>{g.hull}</span>}
-                    <span role="img" aria-label={`${g.hull} ${s.hp}/${s.maxHp}`} style={{ display: "flex", gap: 3 }}>
-                        {pips}
-                    </span>
-                </div>
-                {s.spread > 0 && <Chip kind="spread" frac={s.spread} text={g.power.spread} />}
-                {s.rapid > 0 && <Chip kind="rapid" frac={s.rapid} text={g.power.rapid} />}
-                {s.shieldHits > 0 && <Chip kind="shield" frac={s.shieldLeft} text={`${g.power.shield} · ${fill(g.shieldHits, { n: s.shieldHits })}`} />}
-            </div>
+            {s.hitId > 0 && <div key={s.hitId} className="cg-flash" aria-hidden="true" />}
 
-            {/* Top centre: wave + boss */}
-            <div style={{ position: "absolute", left: "50%", top, transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: 6, width: narrow ? "34vw" : "auto" }}>
-                <div style={{ ...panel, borderRadius: 999, padding: narrow ? "6px 12px" : "7px 16px", fontSize: narrow ? 11 : 12, fontWeight: 800, letterSpacing: 2, textTransform: "uppercase", whiteSpace: "nowrap", ...num }}>
-                    {fill(g.wave, { n: s.wave })}
-                </div>
-                {s.boss && (
-                    <div style={{ ...panel, width: narrow ? "60vw" : "min(360px, 60vw)", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: 5 }}>
-                        <span style={{ ...label, color: s.boss.kind === "hive" ? "#facc15" : "#fca5a5" }}>{g.bosses[s.boss.kind]}</span>
-                        <div
-                            role="progressbar"
-                            aria-label={g.bosses[s.boss.kind]}
-                            aria-valuemin={0}
-                            aria-valuemax={100}
-                            aria-valuenow={Math.round(s.boss.frac * 100)}
-                            style={{ height: 8, borderRadius: 4, background: "rgba(255,255,255,0.1)", overflow: "hidden" }}
-                        >
-                            <div style={{ height: "100%", width: `${s.boss.frac * 100}%`, background: s.boss.kind === "hive" ? "#facc15" : "#ef4444", opacity: s.boss.entering ? 0.5 : 1, transition: "width 0.12s" }} />
-                        </div>
-                    </div>
-                )}
+            {/* One row between the gutters: it can never run off the screen's edge. */}
+            <div
+                style={{
+                    position: "absolute",
+                    left: sideL,
+                    right: sideR,
+                    top,
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                    gap: 8,
+                    maxWidth: "100%",
+                    boxSizing: "border-box",
+                }}
+            >
+                {shields}
+                {right}
             </div>
-
-            {/* Top right: score, combo, best, pause */}
-            <div style={{ position: "absolute", right: `calc(${gutter}px + env(safe-area-inset-right, 0px))`, top, display: "flex", gap: 8, alignItems: "flex-start" }}>
-                <div style={{ ...panel, textAlign: "right", minWidth: narrow ? 0 : 120 }}>
-                    {!narrow && <div style={label}>{g.score}</div>}
-                    <div style={{ fontSize: narrow ? 18 : 22, fontWeight: 800, lineHeight: 1.15, ...num }}>{fmtNum(s.score, lang)}</div>
-                    {s.combo > 0 && (
-                        <div style={{ marginTop: 2 }}>
-                            <div style={{ fontSize: 12, fontWeight: 800, color: s.mult > 1 ? "#fbbf24" : tokens.accentSoft, ...num }} aria-label={`${g.combo} ${s.combo}`}>
-                                ×{s.mult.toLocaleString(lang === "fr" ? "fr-FR" : "en-US")} · {s.combo}
-                            </div>
-                            <div style={{ height: 2, marginTop: 3, background: "rgba(255,255,255,0.1)" }}>
-                                <div style={{ height: "100%", width: `${s.comboLeft * 100}%`, background: "#fbbf24", marginLeft: "auto" }} />
-                            </div>
-                        </div>
-                    )}
-                    <div style={{ fontSize: 11, color: tokens.muted, marginTop: 3, ...num }}>
-                        {g.best} {fmtNum(Math.max(s.best, 0), lang)}
-                    </div>
+            {compact ? (
+                <div style={{ position: "absolute", left: sideL, right: sideR, top: `calc(${btn + 18}px + env(safe-area-inset-top, 0px))`, display: "flex", justifyContent: "center" }}>
+                    <Progress s={s} t={t} lang={lang} width="min(100%, 420px)" slim={slim} />
                 </div>
-                <button
-                    type="button"
-                    className="cg-btn"
-                    aria-label={g.pause}
-                    onClick={onPause}
-                    style={{ ...iconButton(pauseSize), ...glassPanel, borderRadius: 10, pointerEvents: "auto" }}
-                >
-                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                        <rect x="3" y="2" width="3.5" height="12" rx="1" fill={tokens.ink} />
-                        <rect x="9.5" y="2" width="3.5" height="12" rx="1" fill={tokens.ink} />
-                    </svg>
-                </button>
-            </div>
+            ) : (
+                <div style={{ position: "absolute", left: "50%", top: `calc(22px + env(safe-area-inset-top, 0px))`, transform: "translateX(-50%)" }}>
+                    <Progress s={s} t={t} lang={lang} width="clamp(160px, calc(100vw - 640px), 400px)" slim={false} />
+                </div>
+            )}
 
-            <Banner s={s} t={t} lang={lang} />
+            <SectorBannerView s={s} t={t} compact={compact} />
+            <ToastView s={s} t={t} compact={compact} />
         </div>
     );
 }
 
-function Banner({ s, t, lang }: { s: HudSnapshot; t: Translations; lang: Lang }) {
+function SectorBannerView({ s, t, compact }: { s: HudSnapshot; t: Translations; compact: boolean }) {
     const b = s.banner;
     if (!b) return null;
     const g = t.game;
-    let main = "";
-    let sub = "";
-    let color: string = tokens.ink;
-    if (b.kind === "wave") {
-        main = fill(g.wave, { n: b.n });
-        if (b.boss) {
-            sub = `${g.bossIncoming}: ${g.bosses[b.boss]}`;
-            color = "#fca5a5";
-        }
-    } else if (b.kind === "cleared") {
-        main = g.waveCleared;
-        sub = `+${fmtNum(b.bonus, lang)}${b.flawless ? ` · ${g.flawless}` : ""}`;
-        color = "#86efac";
-    } else {
-        main = g.power[b.power];
-        color = POWER_HEX[b.power];
-    }
-    const small = b.kind === "power";
     return (
-        <div aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top: small ? "62%" : "30%", display: "flex", justifyContent: "center", padding: "0 16px" }}>
-            <div key={b.id} className="cg-banner" style={{ textAlign: "center", textShadow: "0 0 18px rgba(0,0,0,0.8)" }}>
-                <div style={{ fontSize: small ? 16 : 30, fontWeight: 900, letterSpacing: small ? 2 : 5, textTransform: "uppercase", color }}>{main}</div>
-                {sub && <div style={{ fontSize: 14, fontWeight: 700, letterSpacing: 2, marginTop: 6, color: tokens.accentSoft, ...num }}>{sub}</div>}
+        <div aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top: compact ? "21%" : "17%", display: "flex", justifyContent: "center", padding: "0 16px" }}>
+            <div key={b.id} className="cg-banner" style={{ textAlign: "center", textShadow: "0 0 18px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9)" }}>
+                <div style={{ ...label, color: tokens.accentSoft, letterSpacing: 4, fontSize: 11 }}>{fill(g.sector, { n: b.index + 1 })}</div>
+                <div style={{ fontSize: compact ? 24 : 32, fontWeight: 900, letterSpacing: compact ? 3 : 5, textTransform: "uppercase", marginTop: 4 }}>{g.sectors[b.sector]}</div>
             </div>
         </div>
     );
 }
 
-/** Controls hint: glass panel at the bottom centre for the first 3 s of a launch. */
-export function ControlsHint({ s, t, visible }: { s: HudSnapshot; t: Translations; visible: boolean }) {
-    const text = s.kind === "touch" ? t.game.hintTouch : s.kind === "pad" ? t.game.hintPad : t.game.hintKeys;
+function ToastView({ s, t, compact }: { s: HudSnapshot; t: Translations; compact: boolean }) {
+    const x = s.toast;
+    if (!x) return null;
+    const g = t.game;
+    const text = x.kind === "shield" ? g.toastShield : x.kind === "shieldFull" ? g.toastShieldFull : g.toastMagnet;
+    const c = x.kind === "magnet" ? COLORS.magnet : COLORS.shield;
     return (
-        <div style={{ position: "absolute", left: 16, right: 16, bottom: "calc(24px + env(safe-area-inset-bottom, 0px))", display: "flex", justifyContent: "center", pointerEvents: "none" }}>
-            <div className="cg-fade" style={{ ...glassPanel, padding: "10px 18px", fontSize: 13, maxWidth: 640, textAlign: "center", opacity: visible ? 1 : 0, border: `1px solid ${alpha(tokens.accent, 0.45)}` }}>
+        <div aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top: compact ? "31%" : "29%", display: "flex", justifyContent: "center", padding: "0 16px" }}>
+            <div key={x.id} className="cg-toast" style={{ ...glassPanel, borderRadius: 999, padding: "7px 16px", fontSize: 13, fontWeight: 800, letterSpacing: 1.6, textTransform: "uppercase", color: c, border: `1px solid ${alpha(c, 0.6)}`, boxShadow: `0 0 18px ${alpha(c, 0.35)}` }}>
                 {text}
             </div>
         </div>
     );
 }
 
-/** Touch stick rings (positioned by the input devices, without React). */
-export const StickRing = forwardRef<HTMLDivElement, { knobRef: (el: HTMLDivElement | null) => void }>(function StickRing({ knobRef }, ref) {
+/** Controls hint for the start of a voyage (upper third: never over the ship). */
+export function ControlsHint({ s, t, visible, compact }: { s: HudSnapshot; t: Translations; visible: boolean; compact: boolean }) {
+    const g = t.game;
+    const text = s.kind === "touch" ? g.hintTouch : s.kind === "pad" ? g.hintPad : g.hintMouse;
     return (
-        <div
-            ref={ref}
-            aria-hidden="true"
-            style={{ position: "absolute", left: 0, top: 0, width: 112, height: 112, borderRadius: "50%", border: `2px solid ${alpha(tokens.accentSoft, 0.45)}`, background: "rgba(59,130,246,0.08)", display: "none", pointerEvents: "none" }}
-        >
-            <div
-                ref={knobRef}
-                style={{ position: "absolute", left: 34, top: 34, width: 44, height: 44, borderRadius: "50%", background: alpha(tokens.accentSoft, 0.35), border: `1px solid ${alpha(tokens.accentSoft, 0.8)}` }}
-            />
+        <div aria-hidden={!visible} style={{ position: "absolute", left: 16, right: 16, top: compact ? "38%" : "36%", display: "flex", justifyContent: "center", pointerEvents: "none" }}>
+            <div className="cg-fade" style={{ ...glassPanel, padding: "10px 18px", maxWidth: 520, textAlign: "center", opacity: visible ? 1 : 0, border: `1px solid ${alpha(tokens.accent, 0.45)}` }}>
+                <div style={{ fontSize: 14, fontWeight: 700 }}>{text}</div>
+                <div style={{ fontSize: 12, color: tokens.muted, marginTop: 3 }}>{g.hintGoal}</div>
+            </div>
         </div>
     );
-});
+}
+
+/** The soft ring placed under a finger's starting point (moved by the input devices, not React). */
+export function TouchRing({ ringRef }: { ringRef: (el: HTMLDivElement | null) => void }) {
+    return (
+        <div
+            ref={ringRef}
+            aria-hidden="true"
+            className="cg-touch"
+            style={{ position: "absolute", left: 0, top: 0, width: 60, height: 60, borderRadius: "50%", border: `1.5px solid ${alpha(tokens.accentSoft, 0.55)}`, background: `radial-gradient(circle, ${alpha(tokens.accent, 0.18)} 0%, transparent 70%)`, opacity: 0, pointerEvents: "none" }}
+        />
+    );
+}

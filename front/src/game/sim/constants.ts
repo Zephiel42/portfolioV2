@@ -1,199 +1,75 @@
-// Every gameplay number of the space shooter "Cube Run" in one frozen object (pure data: no three,
-// no DOM). The design spec lives in the header of ../index.ts; tests read these values directly.
+// Every gameplay number of the "Voyage" flight game in one place (pure data: no three, no DOM).
+// The simulation, the fairness tests, the view and the host all read these values directly, so a
+// tuning change here moves everything together.
+//
+// Units: u (world units; the ship model is ~2.3 u long), s (seconds). Cross-section coordinates
+// (x, y) are in the track frame (x = right, y = up), origin on the centre line.
 
 /** Marker string: scripts/check-bundle.mjs fails if it shows up in the entry or Home chunk. */
-export const SHOOTER_BUILD_TAG = "cube-shooter-v1";
+export const VOYAGE_BUILD_TAG = "cube-voyage-v1";
 
 /** Fixed simulation step (s). */
 export const DT = 1 / 60;
 
-const deepFreeze = <T>(o: T): T => {
-    if (o && typeof o === "object") {
-        for (const v of Object.values(o as object)) deepFreeze(v);
-        Object.freeze(o);
-    }
-    return o;
-};
+/** Seed of the curated voyage (the same every run unless ?seed= overrides it). */
+export const DEFAULT_SEED = 7;
 
-export const TUNING = deepFreeze({
-    arena: {
-        /** Landscape (aspect >= 0.9) and portrait half extents. */
-        landscape: { hw: 16, hh: 10 },
-        portrait: { hw: 9, hh: 14 },
-        portraitBelow: 0.9,
-        spawnOutside: 1.5,
-        spawnMinDist: 6,
-        spawnRerolls: 4,
-        /** Distance past the wall after which an enemy counts as "inside". */
-        insideMargin: 0.5,
-        playerBulletOut: 1,
-        enemyBulletOut: 2,
-    },
-    player: {
-        radius: 0.42,
-        maxSpeed: 11,
-        accel: 70,
-        damping: 9,
-        turnRate: 18,
-        hp: 5,
-        maxHp: 5,
-        inv: 1.2,
-        invTouch: 1.5,
-        knockback: 6,
-        /** Start position as a fraction of hh (below the centre). */
-        startY: -0.5,
-    },
-    blaster: {
-        interval: 0.16,
-        rapidInterval: 0.08,
-        spreadRapidInterval: 0.1,
-        speed: 28,
-        damage: 1,
-        life: 0.9,
-        radius: 0.16,
-        muzzle: 0.8,
-        spreadDeg: 12,
-        spreadRapidDeg: [-20, -10, 0, 10, 20],
-    },
-    autoAim: {
-        range: 16,
-        frontWeight: 3,
-        maxLead: 0.5,
-    },
-    drone: { hp: 1, radius: 0.45, speed: 6.5, speedCap: 7.8, steer: 20, sepDist: 1.2, sepWeight: 1.5, score: 10 },
-    charger: {
-        hp: 2,
-        radius: 0.55,
-        score: 25,
-        approachSpeed: 4,
-        triggerDist: 9,
-        telegraph: 0.6,
-        dashSpeed: 22,
-        dashTime: 0.7,
-        recover: 0.8,
-        recoverSpeed: 3,
-    },
-    gunship: {
-        hp: 4,
-        radius: 0.7,
-        score: 40,
-        ringMin: 10,
-        ringMax: 13,
-        strafe: 4.5,
-        flipMin: 3,
-        flipMax: 5,
-        burstShots: 3,
-        burstGap: 0.12,
-        burstEvery: 2.4,
-        firstBurst: 1.2,
-        telegraph: 0.35,
-        contactSelfDamage: 2,
-    },
-    enemyBullet: { speed: 11, speedTouch: 9.9, radius: 0.22, life: 3, damage: 1 },
-    asteroid: {
-        L: { hp: 6, radius: 1.3, speed: 2.2, score: 20 },
-        M: { hp: 3, radius: 0.85, speed: 3.2, score: 15 },
-        S: { hp: 1, radius: 0.5, speed: 4.5, score: 10 },
-        aimSpread: 6,
-        splitDeg: 35,
-        contactSelfDamage: 2,
-        capOverflow: 4,
-    },
-    scaling: { from: 10, speedPer: 0.03, speedMax: 0.3, burstPer: 0.04, burstMax: 0.3, hpEvery: 4, hpStep: 0.25 },
-    feedback: { flash: 0.06, sparks: 6, explosion: 14, explosionBig: 28 },
-    boss: {
-        enterTime: 1.5,
-        contactDamage: 2,
-        hpPerCycle: 0.35,
-        deathDrops: 2,
-        deathHeal: 1,
-        warden: {
-            hp: 60,
-            radius: 2,
-            score: 500,
-            speedA: 3,
-            speedB: 4,
-            /** Target point: x = playerX * follow, y = hh * bandY. */
-            follow: 0.6,
-            bandY: 0.62,
-            ringCount: 12,
-            ringEveryA: 2.8,
-            ringEveryB: 3.5,
-            ringRotateDeg: 15,
-            ringSpeedA: 7,
-            ringSpeedB: 8,
-            telegraph: 0.5,
-            dronesEvery: 6,
-            drones: 2,
-            fanCount: 5,
-            fanDeg: 24,
-            fanEvery: 1.6,
-            fanSpeed: 8,
-        },
-        hive: {
-            hp: 90,
-            radius: 1.8,
-            score: 800,
-            anchorY: 0.35,
-            bob: 1,
-            plates: 4,
-            plateHp: 6,
-            plateRadius: 0.7,
-            plateOrbit: 3.2,
-            plateSpinA: 0.9,
-            plateSpinB: 1.4,
-            plateRegrow: 10,
-            volleyEvery: 0.15,
-            volleyTime: 2,
-            spiralTurn: 0.35,
-            spiralSpeed: 6.5,
-            armsA: 2,
-            armsB: 3,
-            restA: 2,
-            restB: 1.5,
-            dronesEvery: 5,
-            drones: 3,
-        },
-    },
-    waves: {
-        banner: 1.5,
-        /** Wave 1's banner lasts as long as the controls hint shown at launch. */
-        firstBanner: 3,
-        intermission: 2.5,
-        packetEvery: 1.2,
-        bonusPerWave: 100,
-        flawless: 250,
-        budgetBase: 48,
-        budgetPerWave: 5,
-        cost: { drone: 1, charger: 2, astL: 3, gunship: 4 },
-        weight: { drone: 40, charger: 25, astL: 15, gunship: 20 },
-        maxChargers: 8,
-        unlock: { astL: 2, charger: 3, gunship: 4 },
-        dronePacketMin: 4,
-        dronePacketMax: 6,
-    },
-    power: {
-        drop: { drone: 0.05, charger: 0.1, gunship: 0.2, astS: 0.03, astM: 0.06, astL: 0 },
-        pity: 25,
-        maxOnField: 3,
-        life: 8,
-        blink: 2,
-        radius: 0.6,
-        magnetDist: 2.5,
-        magnetSpeed: 8,
-        score: 50,
-        weights: { spread: 30, rapid: 30, shield: 20, heal: 20 },
-        spreadTime: 10,
-        rapidTime: 10,
-        shieldHits: 2,
-        shieldTime: 12,
-    },
-    combo: { window: 2.5, step: 5, stepMult: 0.5, maxMult: 4 },
-    caps: {
-        desktop: { enemies: 40, playerBullets: 64, enemyBullets: 160, particles: 600 },
-        low: { enemies: 26, playerBullets: 48, enemyBullets: 100, particles: 250 },
-        pickups: 3,
-    },
-});
+// ── Track and ship ───────────────────────────────────────────────────────────────────────────────
 
-export type Tuning = typeof TUNING;
+/** Radius of the flyable disc around the centre line (u). Beyond it is scenery (never collides). */
+export const TRACK_RADIUS = 7;
+/** The ship's collision sphere (u). */
+export const SHIP_RADIUS = 0.85;
+/** The ship's centre is clamped to this radius (TRACK_RADIUS - SHIP_RADIUS). */
+export const SHIP_LIMIT = TRACK_RADIUS - SHIP_RADIUS;
+/** Width of the soft band inside SHIP_LIMIT where outward speed fades to 0 (u). */
+export const EDGE_SOFT = 1;
+
+/** Cross-section steering limits: speed (u/s) and acceleration (u/s^2). */
+export const SHIP_MAX_SPEED = 16;
+export const SHIP_MAX_ACCEL = 60;
+/** "target" mode: natural frequency of the critically damped follow (rad/s). */
+export const SHIP_FOLLOW = 8.5;
+/** "axis" / "none" modes: rate at which the velocity reaches the commanded one (1/s). */
+export const SHIP_RESPONSE = 9;
+/** Visual hints: max bank / pitch (rad) and their smoothing rate (1/s). */
+export const SHIP_BANK_MAX = 0.6;
+export const SHIP_PITCH_MAX = 0.32;
+export const SHIP_TILT_RATE = 7;
+
+// ── Hazards, pickups, score ──────────────────────────────────────────────────────────────────────
+
+export const MAX_SHIELDS = 3;
+/** Invulnerability after a hit (s); the view flickers the ship meanwhile. */
+export const INVULN_TIME = 1.5;
+/** An obstacle passing within this gap of the ship's surface without a hit is a near miss (u). */
+export const NEAR_MISS = 1.2;
+
+/** A pickup is collected when the ship passes it within this lateral distance (centre to centre, u). */
+export const PICKUP_RADIUS = 1.3;
+/** Magnet: duration (s), lateral reach (u) and how far ahead it starts pulling crystals (u). */
+export const MAGNET_TIME = 8;
+export const MAGNET_RADIUS = 7;
+export const MAGNET_AHEAD = 32;
+
+export const CRYSTAL_SCORE = 10;
+/** Score for a shield picked up while the shields are already full. */
+export const SHIELD_FULL_SCORE = 50;
+export const NEAR_MISS_SCORE = 5;
+export const COMPLETE_BONUS = 500;
+/** Bonus per shield left when the voyage completes. */
+export const SHIELD_BONUS = 100;
+
+/** Stars (complete runs only): crystal ratio and max hits for 2 and 3 stars. */
+export const STARS_2 = { crystals: 0.6, hits: 1 } as const;
+export const STARS_3 = { crystals: 0.85, hits: 0 } as const;
+
+// ── View window ──────────────────────────────────────────────────────────────────────────────────
+
+/** How far ahead of the ship the view shows obstacles and pickups (u); the fog ends there. */
+export const VIEW_AHEAD = 260;
+/** How far behind the ship the view keeps them (u). */
+export const VIEW_BEHIND = 30;
+
+/** Size of the pooled event array (events of one step). */
+export const MAX_EVENTS = 32;

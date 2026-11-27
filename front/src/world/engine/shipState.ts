@@ -10,7 +10,7 @@
 //   boarding / boarded -> (exit)       -> exiting     optional jump target kept for afterwards
 //   exiting   -> (k reaches 0)         -> none        effect "exited": engine resets the body on the
 //                                                    pad, re-latches pads, then jumps if asked to
-//   boarded   -> (launch)              -> away        effect "launch": the arena owns the ship now
+//   boarded   -> (launch)              -> away        effect "launch": the space game owns the ship now
 //   away      -> (landed)              -> boarded     effect "boarded" (Launch / Exit available again)
 // The cube world ignores physics while phase !== "none".
 

@@ -12,7 +12,8 @@ const WORLD_PX = 5.8 / 512;
  */
 export function makeLabel(name: string, subtitle: string, scale = 1): THREE.Sprite {
     const NAME_FS = 30;
-    const SUB_FS = 20;
+    // The subtitle stays readable once the label is scaled down on a phone.
+    const SUB_FS = 24;
     const PAD_X = 36;
     const PAD_Y = 14;
 
@@ -56,7 +57,7 @@ export function makeLabel(name: string, subtitle: string, scale = 1): THREE.Spri
     ctx.fillText(name, W / 2, PAD_Y);
 
     if (subtitle) {
-        ctx.fillStyle = "rgba(160, 190, 255, 0.65)";
+        ctx.fillStyle = "rgba(190, 210, 255, 0.88)";
         ctx.font = `${SUB_FS}px sans-serif`;
         ctx.fillText(subtitle, W / 2, PAD_Y + NAME_FS + PAD_Y * 0.5);
     }
