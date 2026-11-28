@@ -226,7 +226,9 @@ const MIN_KEEP = 2;
 const REL_CUTOFF = 0.55;
 const SUMMARY_PATH = "/quick-resume";
 const SUMMARY_CUTOFF = 0.8;
-const OVERVIEW_BOOST = 1.6;
+// Applied only to pure category questions ("what are his projects?"). At 1.6 the margin over a project's
+// own "facts" chunk was under 1% and flipped with unrelated content changes.
+const OVERVIEW_BOOST = 1.8;
 
 /** Language-independent section id: "/experience/suez#en-1" and "#fr-1" are the same section. */
 export function sectionKey(c: KbChunk): string {

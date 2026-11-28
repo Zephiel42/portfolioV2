@@ -14,7 +14,7 @@
    "fr": "Savoir-être"
   },
   "/ai-views": {
-   "en": "My Views on AI",
+   "en": "My views on AI",
    "fr": "Mon regard sur l'IA"
   },
   "/hobbies": {
@@ -239,65 +239,161 @@
    "id": "/ai-views#en-0",
    "path": "/ai-views",
    "lang": "en",
-   "title": "My Views on AI",
-   "heading": "Background",
-   "text": "I've worked with AI long enough to have opinions grounded in practice. I've built systems around it, integrated it into real workflows, and I use it in my day-to-day work, not just for experiments.\nI've tested a range of code assistants and generative models for images and 3D, enough to know where each one performs well and where it falls short. I don't rely on AI for everything, but it's a tool I know how to use and, more importantly, how to evaluate."
+   "title": "My views on AI",
+   "heading": "",
+   "text": "In just a few years, AI went from a research topic to a tool I use every day. I build with it, I have presented it to my colleagues, and it still manages to surprise me. Here is what I have taken from it so far."
   },
   {
    "id": "/ai-views#en-1",
    "path": "/ai-views",
    "lang": "en",
-   "title": "My Views on AI",
-   "heading": "Opinions",
-   "text": "AI is genuinely capable, and ignoring it in technical or creative work is a real disadvantage. The gap between people who use it well and those who don't is growing, and there is enough practical evidence to take that seriously.\nThat said, using it well requires understanding what it actually does. Models don't \"know\" things in any real sense; they retrieve and generate from statistical patterns. RAG makes this concrete: the model pulls in relevant context and generates its answer from it. Once you understand that mechanism, you write prompts differently and stop treating the output as ground truth."
+   "title": "My views on AI",
+   "heading": "How I got into it",
+   "text": "I first worked on AI during my studies, on language understanding: models trained in English, tested in French. It showed me that these models can be impressive and fragile at the same time. Then ChatGPT came out at the end of 2022, and what had been a niche subject became something everyone around me used.\nIn my end-of-studies internship I moved from studying AI to building with it. I connected an internal application to a secure generative-AI platform, looked at whether an assistant that searches internal documents was feasible, and presented Copilot to my colleagues. Along the way I have tried more code assistants and image and 3D generators than I can count, mostly to find out where they break."
   },
   {
    "id": "/ai-views#en-2",
    "path": "/ai-views",
    "lang": "en",
-   "title": "My Views on AI",
-   "heading": "Opinions",
-   "text": "I saw this firsthand when a classmate submitted AI-generated code without reading it, and it contained a security vulnerability. The model wasn't the problem: the prompt was vague and there was no review step. The AI produced exactly what it was asked for. The mistake was using it as a substitute for understanding rather than a complement to it.\nThe environmental cost also deserves attention. Training large models is energy-intensive, and inference at scale adds up significantly. That isn't an argument against using AI, but it is an argument for using it deliberately: choosing the right model size for the task, avoiding unnecessary calls and preferring infrastructure that runs on cleaner energy. These are engineering trade-offs like any other."
+   "title": "My views on AI",
+   "heading": "A bit of history",
+   "text": "The idea is older than most people think. In 1950, Alan Turing asked whether machines can think, and in 1956 a summer workshop at Dartmouth gave the field its name. For decades, AI meant rules written by hand: clever in narrow cases, lost as soon as reality got messy.\nThings changed when we stopped telling machines what to do and let them learn from examples instead. Neural networks had been around for a long time, but they needed a lot of data and computing power. Once both were there, around 2012, deep learning took over image recognition, then speech, then translation. Richard Sutton calls this the “bitter lesson”: methods that learn and grow with computing power end up beating the knowledge experts carefully wrote in by hand."
   },
   {
    "id": "/ai-views#en-3",
    "path": "/ai-views",
    "lang": "en",
-   "title": "My Views on AI",
-   "heading": "Opinions",
-   "text": "One issue doesn't get discussed enough: what happens to the information environment when generating content becomes almost free. Search results are already filling up with low-quality generated text, and it's getting harder to find work that someone actually wrote. Beyond that, the people whose work trained these models (writers, illustrators, musicians) now compete with output built on their own work, at a scale they can't match. These concerns aren't hypothetical; their effects are already measurable."
+   "title": "My views on AI",
+   "heading": "A bit of history",
+   "text": "In 2017 came the transformer, the architecture behind today's language models. Researchers noticed that bigger models got better in a predictable way, so they kept making them bigger, then taught them to follow instructions: that is how we got the assistants we use today. In 2024, the Nobel prize in physics went to John Hopfield and Geoffrey Hinton for their early work on neural networks. Not bad for a field that went through several “AI winters”, when almost nobody believed in it any more."
+  },
+  {
+   "id": "/ai-views#en-4",
+   "path": "/ai-views",
+   "lang": "en",
+   "title": "My views on AI",
+   "heading": "What it changes",
+   "text": "Science is where it impresses me most. AlphaFold predicts the 3D shape of a protein from its sequence, a puzzle biologists had been working on for fifty years, and its creators shared the 2024 Nobel prize in chemistry.\nFor everyday work, the first serious studies are in, and they mostly agree: AI saves time, especially for beginners. Developers using Copilot finished a programming task in a little under half the time, and in a customer-support centre, the least experienced agents were the ones who improved the most.\nWhat changed the most for me is that models no longer have to answer from memory alone. They can first look things up in your own documents (this is called RAG, and it is what I studied during my internship), and they can use tools: run code, query a database, call a service. That is when a chatbot becomes an assistant that does part of the job."
+  },
+  {
+   "id": "/ai-views#en-5",
+   "path": "/ai-views",
+   "lang": "en",
+   "title": "My views on AI",
+   "heading": "How I use it",
+   "text": "AI is brilliant at some tasks and surprisingly bad at others that look just as easy. Researchers who followed consultants working with GPT-4 called this a “jagged frontier”: on tasks inside it, the consultants were faster and better; on a task just outside it, they did worse than colleagues working without AI. Most of the skill is knowing which side of the line you are on.\nIt helps to remember what a model really does: it predicts the most plausible next words, based on patterns in the text it was trained on. It does not “know” anything the way we do. So I give it context, I ask precise questions, and I never take its answer as the truth by default."
+  },
+  {
+   "id": "/ai-views#en-6",
+   "path": "/ai-views",
+   "lang": "en",
+   "title": "My views on AI",
+   "heading": "How I use it",
+   "text": "I saw why that matters when a classmate handed in AI-generated code without reading it, and it had a security flaw. The AI had done exactly what it was asked; the problem was that nobody checked. Ethan Mollick suggests treating it like a co-worker: fast and tireless, but sometimes confidently wrong. My own rule is simple: I only ship code I understand, whoever wrote it."
+  },
+  {
+   "id": "/ai-views#en-7",
+   "path": "/ai-views",
+   "lang": "en",
+   "title": "My views on AI",
+   "heading": "What I keep an eye on",
+   "text": "Before the year 2000, many programs stored years with two digits, and people feared that computers everywhere would fail when “99” turned into “00”. Midnight came, almost nothing happened, and many concluded that the millennium bug had been hype. In fact, nothing happened because thousands of engineers had spent years checking and fixing code. That is the attitude I want to have with AI: no panic, no denial, just the patient work that keeps the risks small.\nEnergy. Large models use a lot of electricity, and general-purpose ones use far more per task than small models built for that task. As an engineer, the answer is simple: use the smallest model that does the job, and do not call it when you do not need to."
+  },
+  {
+   "id": "/ai-views#en-8",
+   "path": "/ai-views",
+   "lang": "en",
+   "title": "My views on AI",
+   "heading": "What I keep an eye on",
+   "text": "Trust. Generated text costs almost nothing, so the web is filling up with it, and models trained on generated content even get worse over time. That is one more reason to value work made by people, starting with the writers, artists and musicians whose work trained these models in the first place.\nRules. Europe adopted the AI Act in 2024, with stricter rules for riskier uses. I think it is the right idea: the question is no longer whether to use AI, but how.\nAI is the most powerful tool I have learnt to use. My job as an engineer is to know when to trust it, when to check it, and when not to use it at all."
   },
   {
    "id": "/ai-views#fr-0",
    "path": "/ai-views",
    "lang": "fr",
    "title": "Mon regard sur l'IA",
-   "heading": "Contexte",
-   "text": "Je travaille avec l'IA depuis assez longtemps pour avoir un avis ancré dans la pratique. J'ai construit des systèmes autour de ces outils, je les ai intégrés à des flux de travail réels et je m'en sers au quotidien, pas seulement pour expérimenter.\nJ'ai testé plusieurs assistants de code et modèles génératifs d'images et de 3D, assez pour savoir où chacun excelle et où il atteint ses limites. Je ne m'appuie pas sur l'IA pour tout, mais c'est un outil que je sais utiliser et, surtout, évaluer."
+   "heading": "",
+   "text": "En quelques années, l'IA est passée du sujet de recherche à un outil que j'utilise tous les jours. Je construis avec, je l'ai présentée à mes collègues, et elle arrive encore à me surprendre. Voici ce que j'en retiens pour l'instant."
   },
   {
    "id": "/ai-views#fr-1",
    "path": "/ai-views",
    "lang": "fr",
    "title": "Mon regard sur l'IA",
-   "heading": "Opinions",
-   "text": "L'IA est réellement performante, et l'ignorer dans un travail technique ou créatif est un vrai handicap. L'écart entre ceux qui l'utilisent bien et les autres se creuse, et les constats concrets sont assez nombreux pour qu'on le prenne au sérieux.\nCela dit, bien l'utiliser suppose de comprendre ce qu'elle fait réellement. Les modèles ne « savent » rien au sens propre : ils récupèrent et génèrent à partir de régularités statistiques. Le RAG rend cela concret : le modèle va chercher un contexte pertinent et génère sa réponse à partir de celui-ci. Une fois ce mécanisme compris, on formule ses requêtes autrement et on cesse de prendre le résultat pour une vérité."
+   "heading": "Comment j'y suis venu",
+   "text": "J'ai d'abord travaillé sur l'IA pendant mes études, sur la compréhension du langage : des modèles entraînés en anglais, testés en français. J'y ai vu que ces modèles pouvaient être à la fois impressionnants et fragiles. Puis ChatGPT est sorti fin 2022, et ce qui était un sujet de niche est devenu un outil que tout le monde autour de moi utilisait.\nPendant mon stage de fin d'études, je suis passé de l'étude à la pratique. J'ai connecté une application interne à une plateforme d'IA générative sécurisée, étudié la faisabilité d'un assistant capable de chercher dans des documents internes, et présenté Copilot à mes collègues. En parallèle, j'ai essayé plus d'assistants de code et de générateurs d'images et de 3D que je ne saurais en compter, surtout pour voir où ils atteignent leurs limites."
   },
   {
    "id": "/ai-views#fr-2",
    "path": "/ai-views",
    "lang": "fr",
    "title": "Mon regard sur l'IA",
-   "heading": "Opinions",
-   "text": "Je l'ai constaté directement : un camarade a rendu du code généré par IA sans le relire, et ce code contenait une faille de sécurité. Le modèle n'était pas en cause : la consigne était vague et il n'y avait aucune relecture. L'IA a produit exactement ce qu'on lui demandait. L'erreur a été de s'en servir comme d'un substitut à la compréhension plutôt que comme d'un complément.\nLe coût environnemental mérite aussi d'être pris en compte. Entraîner de grands modèles consomme beaucoup d'énergie, et l'inférence à grande échelle finit par peser lourd. Ce n'est pas un argument contre l'IA, mais un argument pour l'utiliser de façon réfléchie : choisir une taille de modèle adaptée à la tâche, éviter les appels inutiles et privilégier une infrastructure alimentée par une énergie plus propre. Ce sont des arbitrages d'ingénierie comme les autres."
+   "heading": "Un peu d'histoire",
+   "text": "L'idée est plus ancienne qu'on ne le croit. En 1950, Alan Turing se demandait si les machines peuvent penser, et en 1956 un atelier d'été à Dartmouth donnait son nom au domaine. Pendant des décennies, l'IA a surtout consisté à écrire des règles à la main : habile dans des cas précis, perdue dès que la réalité devenait compliquée."
   },
   {
    "id": "/ai-views#fr-3",
    "path": "/ai-views",
    "lang": "fr",
    "title": "Mon regard sur l'IA",
-   "heading": "Opinions",
-   "text": "Un sujet trop peu abordé : ce que devient l'environnement informationnel quand produire du contenu ne coûte presque plus rien. Les résultats de recherche se remplissent déjà de textes générés de faible qualité, et il devient plus difficile de trouver un travail réellement écrit par quelqu'un. Par ailleurs, les personnes dont le travail a servi à entraîner ces modèles (écrivains, illustrateurs, musiciens) se retrouvent en concurrence avec des contenus construits sur leur propre travail, à une échelle qu'elles ne peuvent pas suivre. Ce ne sont pas des risques hypothétiques : leurs effets sont déjà mesurables."
+   "heading": "Un peu d'histoire",
+   "text": "Tout a changé quand on a arrêté de dire aux machines quoi faire pour les laisser apprendre à partir d'exemples. Les réseaux de neurones existaient depuis longtemps, mais il leur fallait beaucoup de données et de puissance de calcul. Quand les deux ont été réunis, vers 2012, l'apprentissage profond s'est imposé en reconnaissance d'images, puis de la parole, puis en traduction. Richard Sutton appelle ça la « leçon amère » : les méthodes qui apprennent et profitent de la puissance de calcul finissent par battre les connaissances que les experts avaient patiemment codées à la main."
+  },
+  {
+   "id": "/ai-views#fr-4",
+   "path": "/ai-views",
+   "lang": "fr",
+   "title": "Mon regard sur l'IA",
+   "heading": "Un peu d'histoire",
+   "text": "En 2017 est arrivé le Transformer, l'architecture derrière les modèles de langage actuels. Les chercheurs ont constaté que plus ces modèles étaient grands, meilleurs ils étaient, de façon prévisible. Ils ont donc continué à les agrandir, puis leur ont appris à suivre des instructions : c'est ainsi que sont nés les assistants que l'on utilise aujourd'hui. En 2024, le prix Nobel de physique a récompensé John Hopfield et Geoffrey Hinton pour leurs travaux pionniers sur les réseaux de neurones. Pas mal pour un domaine qui a traversé plusieurs « hivers de l'IA », ces périodes où presque plus personne n'y croyait."
+  },
+  {
+   "id": "/ai-views#fr-5",
+   "path": "/ai-views",
+   "lang": "fr",
+   "title": "Mon regard sur l'IA",
+   "heading": "Ce que ça change",
+   "text": "C'est en science qu'elle m'impressionne le plus. AlphaFold prédit la forme 3D d'une protéine à partir de sa séquence, une énigme sur laquelle les biologistes travaillaient depuis cinquante ans, et ses créateurs ont partagé le prix Nobel de chimie 2024.\nPour le travail de tous les jours, les premières études sérieuses sont là, et elles vont plutôt dans le même sens : l'IA fait gagner du temps, surtout aux débutants. Avec Copilot, des développeurs ont terminé une tâche de programmation en un peu moins de la moitié du temps, et dans un centre de support client, ce sont les agents les moins expérimentés qui ont le plus progressé."
+  },
+  {
+   "id": "/ai-views#fr-6",
+   "path": "/ai-views",
+   "lang": "fr",
+   "title": "Mon regard sur l'IA",
+   "heading": "Ce que ça change",
+   "text": "Ce qui a le plus changé pour moi, c'est que les modèles n'ont plus à répondre uniquement de mémoire. Ils peuvent d'abord chercher dans vos propres documents (on parle de RAG, c'est ce que j'ai étudié pendant mon stage) et utiliser des outils : exécuter du code, interroger une base de données, appeler un service. C'est là qu'un chatbot devient un assistant qui fait une partie du travail."
+  },
+  {
+   "id": "/ai-views#fr-7",
+   "path": "/ai-views",
+   "lang": "fr",
+   "title": "Mon regard sur l'IA",
+   "heading": "Comment je m'en sers",
+   "text": "L'IA est brillante sur certaines tâches et étonnamment mauvaise sur d'autres qui semblent tout aussi simples. Des chercheurs qui ont suivi des consultants travaillant avec GPT-4 parlent d'une « frontière en dents de scie » : sur les tâches en deçà, les consultants allaient plus vite et faisaient mieux ; sur une tâche juste au-delà, ils faisaient moins bien que leurs collègues sans IA. L'essentiel du savoir-faire, c'est de savoir de quel côté de la ligne on se trouve.\nIl est utile de se rappeler ce que fait vraiment un modèle : il prédit les mots les plus plausibles, d'après les régularités des textes sur lesquels il a été entraîné. Il ne « sait » rien comme nous le savons. Alors je lui donne du contexte, je pose des questions précises, et je ne prends jamais sa réponse pour la vérité par défaut."
+  },
+  {
+   "id": "/ai-views#fr-8",
+   "path": "/ai-views",
+   "lang": "fr",
+   "title": "Mon regard sur l'IA",
+   "heading": "Comment je m'en sers",
+   "text": "J'ai compris pourquoi c'est important le jour où un camarade a rendu du code généré par IA sans le relire : il contenait une faille de sécurité. L'IA avait fait exactement ce qu'on lui demandait ; le problème, c'est que personne n'avait vérifié. Ethan Mollick propose de la traiter comme un collègue : rapide et infatigable, mais parfois sûr de lui à tort. Ma règle à moi est simple : je ne livre que du code que je comprends, peu importe qui l'a écrit."
+  },
+  {
+   "id": "/ai-views#fr-9",
+   "path": "/ai-views",
+   "lang": "fr",
+   "title": "Mon regard sur l'IA",
+   "heading": "Ce que je surveille",
+   "text": "Avant l'an 2000, beaucoup de programmes stockaient l'année sur deux chiffres, et l'on craignait que les ordinateurs du monde entier tombent en panne quand « 99 » deviendrait « 00 ». Minuit est passé, presque rien ne s'est produit, et beaucoup en ont conclu que le bug de l'an 2000 n'était qu'un fantasme. En réalité, rien ne s'est produit parce que des milliers d'ingénieurs avaient passé des années à vérifier et corriger du code. C'est l'attitude que je veux avoir avec l'IA : ni panique ni déni, mais le travail patient qui garde les risques sous contrôle.\nL'énergie. Les grands modèles consomment beaucoup d'électricité, et les modèles généralistes bien plus par tâche que de petits modèles conçus pour cette tâche. En tant qu'ingénieur, la réponse est simple : le plus petit modèle qui fait l'affaire, et pas d'appel quand on n'en a pas besoin."
+  },
+  {
+   "id": "/ai-views#fr-10",
+   "path": "/ai-views",
+   "lang": "fr",
+   "title": "Mon regard sur l'IA",
+   "heading": "Ce que je surveille",
+   "text": "La confiance. Le texte généré ne coûte presque rien, alors le web s'en remplit, et les modèles entraînés sur du contenu généré finissent même par se dégrader. Raison de plus pour valoriser le travail fait par des personnes, à commencer par les écrivains, artistes et musiciens dont les œuvres ont servi à entraîner ces modèles.\nLes règles. L'Europe a adopté l'AI Act en 2024, avec des règles plus strictes pour les usages les plus risqués. Je pense que c'est la bonne idée : la question n'est plus de savoir s'il faut utiliser l'IA, mais comment.\nL'IA est l'outil le plus puissant que j'aie appris à utiliser. Mon métier d'ingénieur, c'est de savoir quand lui faire confiance, quand la vérifier et quand ne pas l'utiliser du tout."
   },
   {
    "id": "/hobbies#en-0",

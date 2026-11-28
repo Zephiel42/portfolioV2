@@ -37,6 +37,8 @@ const H = "\u0001"; // heading marker in the intermediate text
 export function htmlToLines(html: string): string[] {
     let s = html
         .replace(/<(script|style|svg|noscript)\b[\s\S]*?<\/\1>/gi, " ")
+        // Blocks marked data-kb-skip (e.g. a bibliography) are not knowledge. No nesting of the same tag inside.
+        .replace(/<(\w+)\b[^>]*\bdata-kb-skip\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
         .replace(/<h([1-4])\b[^>]*>([\s\S]*?)<\/h\1>/gi, (_m, lvl: string, inner: string) => `\n${H}${lvl} ${inner}\n`)
         .replace(/<br\s*\/?>/gi, "\n")
         .replace(/<\/(p|div|li|tr|section|article|header|footer|ul|ol|table|blockquote)>/gi, "\n")

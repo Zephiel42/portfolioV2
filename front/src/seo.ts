@@ -45,7 +45,7 @@ export const PAGE_META: Record<string, PageMeta> = {
     "/ai-views": {
         title: "Views on AI — Matys Grangaud",
         description:
-            "A practice-based view of AI: a complement to understanding, not a substitute. Notes on RAG, reviewing generated code, energy cost and the information environment.",
+            "A personal take on AI: how it evolved from Turing to today's language models, what it now makes possible, how I use it and what I keep an eye on, with references.",
     },
     "/hobbies": {
         title: "Hobbies & Sports — Matys Grangaud",
@@ -178,7 +178,7 @@ The visual site is a 3D Three.js cube you rotate by dragging; a small jumping je
 
 - [Skills](${siteUrl}/skills): Programming languages, web, backend and infrastructure, AI, security, tools
 - [Soft skills](${siteUrl}/soft-skills): Problem solving, autonomy, teamwork, adaptability, critical thinking, learning agility
-- [Views on AI](${siteUrl}/ai-views): Practice-based: AI as a complement to understanding, not a substitute
+- [Views on AI](${siteUrl}/ai-views): How AI evolved, what it makes possible and how to use it well (AI as a complement to understanding, not a substitute), with references
 - [Hobbies & sports](${siteUrl}/hobbies): Reading, video games, chess, card games, tennis, swimming
 - [Reading](${siteUrl}/reading): Favourite books and community book recommendations
 - [Info](${siteUrl}/info): Why this portfolio exists, how to navigate it and how it is built
