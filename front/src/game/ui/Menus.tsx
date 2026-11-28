@@ -7,7 +7,7 @@ import { pill, tokens } from "../../components/ui/styles";
 import type { Lang, Translations } from "../../i18n/translations";
 import type { ResultView } from "../host/GameHost";
 import { Dialog, primaryBtn, secondaryBtn } from "./Dialog";
-import { fill, fmtCount, fmtNum, fmtPercent, fmtTime } from "./format";
+import { fill, fmtCount, fmtNum, fmtPercent, fmtTime, starsText } from "./format";
 
 const title = { margin: "0 0 14px", fontSize: 20, fontWeight: 900, letterSpacing: 3, textTransform: "uppercase" as const };
 const col = { display: "flex", flexDirection: "column" as const, gap: 10, alignItems: "stretch" };
@@ -20,9 +20,11 @@ interface PauseProps {
     onRestart(): void;
     onToggleSound(): void;
     onQuit(): void;
+    /** Quit button text (default: Return to the cube). */
+    quitLabel?: string;
 }
 
-export function PauseMenu({ t, muted, onResume, onRestart, onToggleSound, onQuit }: PauseProps) {
+export function PauseMenu({ t, muted, onResume, onRestart, onToggleSound, onQuit, quitLabel }: PauseProps) {
     const g = t.game;
     return (
         <Dialog label={g.paused} width={300}>
@@ -46,7 +48,7 @@ export function PauseMenu({ t, muted, onResume, onRestart, onToggleSound, onQuit
                     <span style={{ color: muted ? tokens.muted : tokens.accentSoft }}>{muted ? g.soundOff : g.soundOn}</span>
                 </button>
                 <button type="button" className="cg-btn" style={secondaryBtn} onClick={onQuit}>
-                    {g.backToCube}
+                    {quitLabel ?? g.backToCube}
                 </button>
             </div>
         </Dialog>
@@ -74,9 +76,10 @@ interface ResultProps {
     r: ResultView;
     onRetry(): void;
     onQuit(): void;
+    quitLabel?: string;
 }
 
-export function ResultScreen({ t, lang, r, onRetry, onQuit }: ResultProps) {
+export function ResultScreen({ t, lang, r, onRetry, onQuit, quitLabel }: ResultProps) {
     const g = t.game;
     const heading = r.complete ? g.complete : fill(g.lost, { p: fmtPercent(r.progress, lang) });
     const row = (k: string, v: string) => (
@@ -89,7 +92,7 @@ export function ResultScreen({ t, lang, r, onRetry, onQuit }: ResultProps) {
         <Dialog label={heading} width={350}>
             <h2 style={title}>{heading}</h2>
             {r.complete && (
-                <div role="img" aria-label={fill(g.stars, { n: r.stars })} style={{ display: "flex", justifyContent: "center", gap: 6, margin: "-4px 0 10px" }}>
+                <div role="img" aria-label={starsText(g, r.stars)} style={{ display: "flex", justifyContent: "center", gap: 6, margin: "-4px 0 10px" }}>
                     {[0, 1, 2].map((i) => (
                         <Star key={i} i={i} on={i < r.stars} />
                     ))}
@@ -114,7 +117,7 @@ export function ResultScreen({ t, lang, r, onRetry, onQuit }: ResultProps) {
                     {g.flyAgain}
                 </button>
                 <button type="button" className="cg-btn" style={secondaryBtn} onClick={onQuit}>
-                    {g.backToCube}
+                    {quitLabel ?? g.backToCube}
                 </button>
             </div>
         </Dialog>

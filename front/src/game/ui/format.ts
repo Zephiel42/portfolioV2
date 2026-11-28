@@ -58,3 +58,8 @@ export function ringDash(frac: number, r: number): [number, number] {
 export function fmtCount(n: number, total: number, lang: Lang): string {
     return `${fmtNum(n, lang)} / ${fmtNum(total, lang)}`;
 }
+
+/** "{n} of 3 stars", in the singular for one star (the French plural otherwise reads "1 étoiles"). */
+export function starsText(g: { stars: string; starsOne: string }, n: number): string {
+    return n === 1 ? g.starsOne : fill(g.stars, { n });
+}

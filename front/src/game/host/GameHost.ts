@@ -43,6 +43,11 @@ export interface GameHostOptions {
     warp: HTMLElement | null;
     /** Debug options (URL params, see pages/Home.tsx). */
     debug?: GameDebug;
+    /**
+     * Launched from the card view: the cube is never shown, so there is no take-off (straight into
+     * the voyage) and the "landing" is a short fade-out instead of the flight back to the deck.
+     */
+    solo?: boolean;
     onDone(): void;
 }
 
@@ -62,6 +67,8 @@ export interface GameDebug {
     quality?: "low" | "high";
 }
 
+/** Card-view launch: fade-out instead of the landing flight (s). */
+const SOLO_FADE = 0.6;
 /** Intro: sector title and hint, flying already (s). */
 const INTRO_TIME = 2.2;
 /** Controls hint: shown at most this long, at least HINT_MIN once the player steers (s). */
@@ -106,6 +113,8 @@ export class GameHost implements EngineTakeover {
     private readonly layout = { width: 1, height: 1 };
     private readonly clock = new StepClock();
     private readonly debug: GameDebug;
+    /** The reduced-motion setting the view was last given. */
+    private viewRm = false;
     private readonly hp = { x: 0, y: 0 };
     private ticks: readonly number[] = [];
     /** Real time (s) since launch, and in the current state. */
@@ -146,7 +155,7 @@ export class GameHost implements EngineTakeover {
     };
 
     constructor(private readonly opts: GameHostOptions) {
-        this.debug = opts.debug ?? {};
+        this.debug = opts.solo ? { ...opts.debug, skipTakeoff: true } : (opts.debug ?? {});
         this.touch = coarsePointer();
         this.devices = new InputDevices(
             opts.layer,
@@ -320,6 +329,11 @@ export class GameHost implements EngineTakeover {
             this.bump();
         }
         this.time += dt;
+        // prefers-reduced-motion can change mid-voyage (the engine follows the media query live).
+        if (this.view && ctx.reducedMotion !== this.viewRm) {
+            this.viewRm = ctx.reducedMotion;
+            this.view.setReducedMotion(ctx.reducedMotion);
+        }
         this.devices.poll();
         if (this.debug.skipTakeoff && (this.state === "takeoff" || this.state === "loading")) this.debugSkip(ctx);
 
@@ -369,6 +383,7 @@ export class GameHost implements EngineTakeover {
         const sim = createSim({ seed: d.seed, startT: SECTOR_TIMES[sector - 1] });
         this.sim = sim;
         this.ticks = sectorTicks(sim.voyage.sectors, sim.voyage.gateS);
+        this.viewRm = ctx.reducedMotion;
         this.view = new GameView({
             renderer: ctx.renderer,
             quality: d.quality ?? ctx.quality,
@@ -604,6 +619,15 @@ export class GameHost implements EngineTakeover {
 
     private landing(dt: number, ctx: TakeoverCtx): void {
         this.phaseT += dt;
+        if (this.opts.solo) {
+            // No cube to land on: the voyage drifts away into the warp light, then the cards return.
+            const k = Math.min(1, this.phaseT / SOLO_FADE);
+            this.setWarp(k);
+            this.view!.setLeaving(k);
+            this.draw(dt);
+            if (k >= 1) this.finish();
+            return;
+        }
         const pose = landingPose(this.phaseT, ctx.reducedMotion);
         this.setWarp(pose.warp);
         if (pose.world) {
@@ -620,7 +644,8 @@ export class GameHost implements EngineTakeover {
     /** Ship parked again: give the canvas back, "away" -> "boarded", tell React. */
     private finish(): void {
         if (!this.go("landed")) return;
-        this.setWarp(0);
+        // Solo (card view): keep the warp light up until React unmounts us, so the hidden cube never flashes.
+        if (!this.opts.solo) this.setWarp(0);
         this.ctx?.setShipFlight(0, 0, 0);
         if (this.installed) {
             this.opts.bridge.installTakeover(null);

@@ -52,6 +52,8 @@ export interface CardsText {
     gameDesc:        string;
     gamePlay:        string;
     gameNote:        string;
+    /** Card view launch animation caption (before the voyage starts). */
+    gameLaunching:   string;
     /** Cube on phones (one-time hint, second line): where the card view is; {icon} = the switch icon. */
     switchCue:       string;
     /** One-line description of each page, keyed by route (<= 90 characters). */
@@ -133,6 +135,8 @@ export interface Translations {
         resume:             string;
         restart:            string;
         backToCube:         string;
+        /** Same button when the voyage was launched from the card view. */
+        backToCards:        string;
         sound:              string;
         soundOn:            string;
         soundOff:           string;
@@ -143,6 +147,8 @@ export interface Translations {
         lost:               string;
         /** Stars, for screen readers: "{n} of 3 stars". */
         stars:              string;
+        /** The same for a single star (French needs the singular). */
+        starsOne:           string;
         score:              string;
         best:               string;
         newBest:            string;
@@ -296,8 +302,9 @@ export const translations: Record<Lang, Translations> = {
             open:            "Open",
             gameTitle:       "Space voyage",
             gameDesc:        "Fly the little ship through space: dodge rocks and debris, catch the crystals.",
-            gamePlay:        "Play in 3D",
-            gameNote:        "Opens the 3D cube and boards the ship.",
+            gamePlay:        "Play",
+            gameNote:        "Opens full screen, straight into space.",
+            gameLaunching:   "Lift-off…",
             switchCue:       "Simpler view: tap {icon} at the top",
             desc: {
                 "/about":              "Who I am: an engineer who builds systems end to end.",
@@ -347,6 +354,7 @@ export const translations: Record<Lang, Translations> = {
             resume:             "Resume",
             restart:            "Restart",
             backToCube:         "Return to the cube",
+            backToCards:        "Back to the portfolio",
             sound:              "Sound",
             soundOn:            "On",
             soundOff:           "Off",
@@ -355,6 +363,7 @@ export const translations: Record<Lang, Translations> = {
             complete:           "Voyage complete",
             lost:               "Ship lost at {p}",
             stars:              "{n} of 3 stars",
+            starsOne:           "1 of 3 stars",
             score:              "Score",
             best:               "Best",
             newBest:            "New best!",
@@ -511,8 +520,9 @@ export const translations: Record<Lang, Translations> = {
             open:            "Ouvrir",
             gameTitle:       "Voyage spatial",
             gameDesc:        "Pilotez le vaisseau dans l'espace : évitez rochers et débris, attrapez les cristaux.",
-            gamePlay:        "Jouer en 3D",
-            gameNote:        "Le cube 3D s'ouvre, directement à bord du vaisseau.",
+            gamePlay:        "Jouer",
+            gameNote:        "En plein écran, directement dans l'espace.",
+            gameLaunching:   "Décollage…",
             switchCue:       "Vue plus simple : touchez {icon} en haut",
             desc: {
                 "/about":              "Qui je suis : un ingénieur qui construit des systèmes de bout en bout.",
@@ -562,6 +572,7 @@ export const translations: Record<Lang, Translations> = {
             resume:             "Reprendre",
             restart:            "Recommencer",
             backToCube:         "Retour au cube",
+            backToCards:        "Retour au portfolio",
             sound:              "Son",
             soundOn:            "Activé",
             soundOff:           "Coupé",
@@ -570,6 +581,7 @@ export const translations: Record<Lang, Translations> = {
             complete:           "Voyage terminé",
             lost:               "Vaisseau perdu à {p}",
             stars:              "{n} étoiles sur 3",
+            starsOne:           "1 étoile sur 3",
             score:              "Score",
             best:               "Record",
             newBest:            "Nouveau record !",

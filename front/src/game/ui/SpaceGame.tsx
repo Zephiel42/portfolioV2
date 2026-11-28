@@ -12,7 +12,7 @@ import type { GameBridge } from "../../world/engine/takeover";
 import { inVoyage } from "../host/flow";
 import { GameHost, type Announcement, type GameDebug, type HudSnapshot } from "../host/GameHost";
 import { focusRing } from "./Dialog";
-import { fill, fmtNum, fmtPercent } from "./format";
+import { fill, fmtNum, fmtPercent, starsText } from "./format";
 import { COLORS, ControlsHint, GameHUD, TouchRing } from "./GameHUD";
 import { PauseMenu, ResultScreen } from "./Menus";
 
@@ -20,6 +20,8 @@ export interface SpaceGameProps {
     bridge: GameBridge;
     /** Debug options (?launch=arena, &sector=N, &demo=S, &autopilot, &seed=N, &quality=). */
     debug?: GameDebug;
+    /** Launched from the card view (no cube take-off / landing: see GameHostOptions.solo). */
+    solo?: boolean;
     onDone(): void;
 }
 
@@ -77,7 +79,7 @@ function announcement(a: Announcement | null | undefined, t: Translations, lang:
         default: {
             const r = a.result;
             text = r.complete
-                ? fill(g.announceComplete, { stars: fill(g.stars, { n: r.stars }), score: fmtNum(r.score, lang) })
+                ? fill(g.announceComplete, { stars: starsText(g, r.stars), score: fmtNum(r.score, lang) })
                 : fill(g.announceLost, { p: fmtPercent(r.progress, lang), score: fmtNum(r.score, lang) });
             if (r.newBest) text += ` ${g.newBest}`;
         }
@@ -86,13 +88,16 @@ function announcement(a: Announcement | null | undefined, t: Translations, lang:
     return a.id % 2 ? text : `${text} `;
 }
 
-export default function SpaceGame({ bridge, debug, onDone }: SpaceGameProps) {
+export default function SpaceGame({ bridge, debug, solo = false, onDone }: SpaceGameProps) {
     const { t, lang } = useLang();
+    const quitLabel = solo ? t.game.backToCards : undefined;
     const narrow = useNarrow("(max-width: 640px)");
     const short = useNarrow("(max-height: 480px)");
     const tiny = useNarrow("(max-width: 359px)");
     const slim = useNarrow("(max-width: 419px)");
     const compact = narrow || short;
+    // Between phones and desktops (tablets, small windows) the centred bar would shrink to ~160 px.
+    const mid = useNarrow("(max-width: 899px)");
     const layerRef = useRef<HTMLDivElement>(null);
     const warpRef = useRef<HTMLDivElement>(null);
     const ringRef = useRef<HTMLDivElement | null>(null);
@@ -103,7 +108,7 @@ export default function SpaceGame({ bridge, debug, onDone }: SpaceGameProps) {
     useEffect(() => {
         const layer = layerRef.current;
         if (!layer) return;
-        const h = new GameHost({ bridge, layer, warp: warpRef.current, debug, onDone: () => doneRef.current() });
+        const h = new GameHost({ bridge, layer, warp: warpRef.current, debug, solo, onDone: () => doneRef.current() });
         h.touchRing = ringRef.current;
         if (!h.start()) {
             h.dispose();
@@ -150,12 +155,12 @@ export default function SpaceGame({ bridge, debug, onDone }: SpaceGameProps) {
 
             {shown && s && host && (
                 <>
-                    <GameHUD s={s} t={t} lang={lang} compact={compact} slim={slim} tiny={tiny} onPause={() => host.pause()} onMute={() => host.toggleMute()} />
+                    <GameHUD s={s} t={t} lang={lang} compact={compact} slim={slim} tiny={tiny} twoRow={compact || mid} onPause={() => host.pause()} onMute={() => host.toggleMute()} />
                     <ControlsHint s={s} t={t} compact={compact} visible={s.hint && flying && !s.autopilot} />
                     {s.state === "paused" && (
-                        <PauseMenu t={t} muted={s.muted} onResume={() => host.resume()} onRestart={() => host.retry()} onToggleSound={() => host.toggleMute()} onQuit={() => host.quit()} />
+                        <PauseMenu t={t} muted={s.muted} onResume={() => host.resume()} onRestart={() => host.retry()} onToggleSound={() => host.toggleMute()} onQuit={() => host.quit()} quitLabel={quitLabel} />
                     )}
-                    {s.state === "over" && s.result && <ResultScreen t={t} lang={lang} r={s.result} onRetry={() => host.retry()} onQuit={() => host.quit()} />}
+                    {s.state === "over" && s.result && <ResultScreen t={t} lang={lang} r={s.result} onRetry={() => host.retry()} onQuit={() => host.quit()} quitLabel={quitLabel} />}
                 </>
             )}
 

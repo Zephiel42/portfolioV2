@@ -10,6 +10,7 @@ import ShipControls from "../components/ShipControls";
 import { CardsIcon } from "../components/ModeSwitch";
 import { glassPanel, iconButton, tokens } from "../components/ui/styles";
 import CardMode from "../cards/CardMode";
+import CardLaunch, { LAUNCH_MIN_MS, LAUNCH_MIN_MS_REDUCED } from "../cards/CardLaunch";
 import CubeLoading from "../cards/CubeLoading";
 import { parseSection } from "../cards/cardModel";
 import { useViewMode } from "../cards/useViewMode";
@@ -135,6 +136,12 @@ const focusSectionTabIfLost = (face: FaceId) =>
         if (focusLost()) document.getElementById(`cm-tab-${face}`)?.focus({ preventScroll: true });
     });
 
+/** Card view "Play": the hidden cube engine sits above the cards (under the game and the lift-off). */
+const SOLO_WORLD: CSSProperties = { zIndex: 25, background: "#060612" };
+
+/** The AI guide's launcher is hidden for now (the assistant code stays; flip to bring it back). */
+const ASSISTANT_VISIBLE = false;
+
 const srOnly: CSSProperties = { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", margin: -1, whiteSpace: "nowrap" };
 
 const zoomBtn = (narrow: boolean): CSSProperties => ({
@@ -196,7 +203,15 @@ export default function Home() {
     // Spaceship on the game face (engine "ship" events). "boarded" shows the Launch / Exit controls.
     const [ship, setShip] = useState<ShipPhase>("none");
     // Space game running (take-off, voyage, landing). The world UI is hidden meanwhile.
-    const [game, setGame] = useState<{ bridge: GameBridge; debug: GameDebug } | null>(null);
+    const [game, setGame] = useState<{ bridge: GameBridge; debug: GameDebug; solo: boolean } | null>(null);
+    // Card view "Play": the voyage straight from the cards. The cube engine mounts hidden under a 2D
+    // lift-off ("launch"), boards at once and starts in space; "flying" fades the lift-off out; when
+    // the voyage ends the engine unmounts and the cards come back. Never shows the cube.
+    const [solo, setSolo] = useState<"launch" | "flying" | null>(null);
+    const soloRef = useRef(solo);
+    soloRef.current = solo;
+    const soloStart = useRef(0);
+    const soloReturn = useRef<HTMLElement | null>(null);
     const [launching, setLaunching] = useState(false);
     const [loadFailed, setLoadFailed] = useState(false);
     const debugLaunch = useRef(debugParams().launch);
@@ -209,7 +224,7 @@ export default function Home() {
 
     // ── 3D chunk: loaded when the cube is shown ────────────────────────────
     useEffect(() => {
-        if (!cube || World) return;
+        if (!(cube || solo) || World) return;
         let alive = true;
         setCubeError(false);
         loadWorld()
@@ -218,12 +233,16 @@ export default function Home() {
             })
             .catch((err: unknown) => {
                 console.warn("[cube-world] the 3D chunk failed to load", err);
-                if (alive) setCubeError(true);
+                if (!alive) return;
+                if (soloRef.current) {
+                    setSolo(null);
+                    showToast(tRef.current.game.loadError);
+                } else setCubeError(true);
             });
         return () => {
             alive = false;
         };
-    }, [cube, World, loadAttempt]);
+    }, [cube, solo, World, loadAttempt, showToast]);
 
     useEffect(() => {
         if (!cube || !World || cubeReady) return;
@@ -269,6 +288,17 @@ export default function Home() {
         setGame(null);
         setLaunching(false);
         setCubeReady(true);
+        if (soloRef.current === "launch") {
+            // Card view Play: straight aboard and away (the lift-off animation covers the cube).
+            worldRef.current?.boardInstantly();
+            setTimeout(() => launchRef.current(), 0);
+            return;
+        }
+        if (soloRef.current === "flying") {
+            // The engine was rebuilt mid-voyage (context loss): the voyage is gone, back to the cards.
+            setSolo(null);
+            return;
+        }
         if (focusCubeOnReady.current) {
             focusCubeOnReady.current = false;
             requestAnimationFrame(() => {
@@ -397,6 +427,7 @@ export default function Home() {
             console.warn("[cube-world] falling back to the card view:", error);
             const target = cubeTarget();
             setSection(target);
+            setSolo(null);
             resetCubeState();
             forceCards();
             focusSectionTabIfLost(target);
@@ -427,21 +458,60 @@ export default function Home() {
             console.warn("[ship] the game chunk failed to load", err);
             setLaunching(false);
             setLoadFailed(true);
+            if (soloRef.current) {
+                setSolo(null);
+                showToast(tRef.current.game.loadError);
+            }
             return;
         }
         setLaunching(false);
         const w = worldRef.current;
-        if (!w || !w.launchShip()) return;
+        if (!w || !w.launchShip()) {
+            if (soloRef.current) setSolo(null);
+            return;
+        }
         setChat({ open: false, sheet: false }); // the launcher unmounts during the game
         setHint(false);
-        setGame({ bridge: w.getGameBridge(), debug: debugParams().game });
-    }, [launching]);
+        setGame({ bridge: w.getGameBridge(), debug: debugParams().game, solo: !!soloRef.current });
+    }, [launching, showToast]);
     const launchRef = useRef(launchGame);
     launchRef.current = launchGame;
     const onGameDone = useCallback(() => {
         setGame(null);
+        if (soloRef.current) {
+            // Back to the cards: the hidden engine unmounts with every cube-only state.
+            setSolo(null);
+            resetCubeState();
+            const back = soloReturn.current;
+            soloReturn.current = null;
+            requestAnimationFrame(() => {
+                if (back?.isConnected) back.focus({ preventScroll: true });
+                else focusSectionTabIfLost(sectionRef.current);
+            });
+            return;
+        }
         requestAnimationFrame(() => worldRef.current?.focus());
+    }, [resetCubeState]);
+
+    /** Card view "Play" (see `solo`). */
+    const playFromCards = useCallback(() => {
+        if (soloRef.current || gameRef.current) return;
+        const a = document.activeElement;
+        soloReturn.current = a instanceof HTMLElement && a !== document.body ? a : null;
+        soloStart.current = performance.now();
+        setCubeReady(false);
+        setCubeError(false);
+        setSolo("launch");
+        loadGame().catch(() => {}); // launchGame awaits the same promise
     }, []);
+    // The voyage is drawing under the lift-off: let the animation finish, then fade it out.
+    useEffect(() => {
+        if (solo !== "launch" || !game) return;
+        const min = prefersReducedMotion() ? LAUNCH_MIN_MS_REDUCED : LAUNCH_MIN_MS;
+        const wait = Math.max(0, min - (performance.now() - soloStart.current)) + 350;
+        const id = window.setTimeout(() => setSolo("flying"), wait);
+        return () => window.clearTimeout(id);
+    }, [solo, game]);
 
     // Prefetch the game once aboard (fire and forget; Launch awaits the same promise).
     useEffect(() => {
@@ -469,6 +539,8 @@ export default function Home() {
     const hintLane: CSSProperties = narrow
         ? { left: "calc(60px + env(safe-area-inset-left, 0px))", right: "calc(60px + env(safe-area-inset-right, 0px))", top: "calc(70px + env(safe-area-inset-top, 0px))" }
         : { left: 336, right: 68, bottom: 24 };
+    // On phones the ship controls get the full width under the top bar (two buttons must fit on 320 px).
+    const shipLane: CSSProperties = { ...hintLane, left: "calc(12px + env(safe-area-inset-left, 0px))", right: "calc(12px + env(safe-area-inset-right, 0px))" };
     // Ship controls take the hint lane's slot; the hint / toast moves out of their way.
     const inGame = !!game;
     const showShipControls = cube && ship === "boarded" && !inGame;
@@ -485,9 +557,9 @@ export default function Home() {
     useEffect(() => {
         const el = backgroundRef.current;
         if (!el) return;
-        if (panel) el.setAttribute("inert", "");
+        if (panel || solo) el.setAttribute("inert", "");
         else el.removeAttribute("inert");
-    }, [panel]);
+    }, [panel, solo]);
 
     // While the assistant's modal sheet is open, the cube UI under it is inert too (the assistant
     // stays outside this wrapper, so it keeps working).
@@ -509,9 +581,10 @@ export default function Home() {
             {/* display: contents keeps the absolutely positioned children relative to <main>. */}
             <div ref={backgroundRef} style={{ display: "contents" }}>
             <div ref={worldUiRef} style={{ display: "contents" }}>
-            {cube && World && (
+            {(cube || solo) && World && (
                 <World
                     ref={worldRef}
+                    style={cube ? undefined : SOLO_WORLD}
                     lang={lang}
                     paused={!!panel}
                     onReady={onReady}
@@ -541,7 +614,7 @@ export default function Home() {
                     narrow={narrow}
                     onLaunch={() => void launchGame()}
                     onExit={exitShip}
-                    style={hintLane}
+                    style={narrow ? shipLane : hintLane}
                     busy={launching}
                     error={loadFailed}
                 />
@@ -575,7 +648,7 @@ export default function Home() {
                     section={section}
                     onSection={setSection}
                     onOpen={openPanel}
-                    onPlay={() => switchMode("cube", { face: "back", board: true })}
+                    onPlay={playFromCards}
                     notice={view.forced ? t.cards.cubeUnavailable : undefined}
                 />
             )}
@@ -656,16 +729,18 @@ export default function Home() {
             </div>
 
             {/* AI guide: inside the panel's inert wrapper, so a page opened from a citation sits on top of it. */}
-            {!inGame && (
+            {ASSISTANT_VISIBLE && !inGame && (
                 <ChatLauncher narrow={narrow} onCite={openPanel} panelOpen={!!panel} onOpenChange={setChat} placement={cube ? "cube" : "cards"} />
             )}
             </div>
 
-            {game && cube && (
+            {game && (cube || solo) && (
                 <Suspense fallback={null}>
-                    <SpaceGame bridge={game.bridge} debug={game.debug} onDone={onGameDone} />
+                    <SpaceGame bridge={game.bridge} debug={game.debug} solo={game.solo} onDone={onGameDone} />
                 </Suspense>
             )}
+
+            {solo && <CardLaunch done={solo === "flying"} />}
 
             {panel && <EmbeddedPanel label={panel.label} path={panel.path} onClose={closePanel} />}
         </main>
