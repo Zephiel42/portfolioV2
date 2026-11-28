@@ -4,9 +4,11 @@
 //     right     crystal count, mute and pause buttons (44 px on touch / compact layouts; on the
 //               narrowest screens the mute button folds into the pause menu, pause stays)
 //   top centre  slim voyage progress bar: six sector ticks, the ship marker, the sector name on a
-//               translucent pill (compact layout: a second row under the top row, never wider than
-//               the screen minus its gutters; below 420 px the label is short: "S3 · Belt")
-//   upper third sector banner, pickup toast, controls hint
+//               translucent pill (below 900 px wide or on short screens: a second row under the top
+//               row, never wider than the screen minus its gutters; below 420 px the label is short:
+//               "S3 · Belt")
+//   upper third sector banner, pickup toast, controls hint (in the two-row layout: never above the
+//               end of the progress row, so they cannot cover it on landscape phones)
 //   edges       a red flash on every hit
 // Nothing is drawn over the ship's area (centre and bottom of the screen). Values are carried by
 // text as well as colour; numbers use tabular figures. Animations are CSS (SpaceGame's stylesheet),
@@ -44,6 +46,8 @@ interface HudProps {
     slim?: boolean;
     /** The narrowest screens: no mute button in the bar (sound stays in the pause menu and on M). */
     tiny?: boolean;
+    /** The progress bar on its own row under the top row (compact layouts and screens < 900 px). */
+    twoRow?: boolean;
     onPause(): void;
     onMute(): void;
 }
@@ -62,7 +66,8 @@ function ShieldPip({ on, size }: { on: boolean; size: number }) {
     );
 }
 
-function MagnetRing({ frac, text, panel }: { frac: number; text: string; panel: CSSProperties }) {
+/** The magnet's timer. Compact: the ring alone (with its word it wrapped onto the progress row). */
+function MagnetRing({ frac, text, panel, iconOnly }: { frac: number; text: string; panel: CSSProperties; iconOnly: boolean }) {
     const r = 9;
     const [dash, off] = ringDash(frac, r);
     return (
@@ -84,7 +89,7 @@ function MagnetRing({ frac, text, panel }: { frac: number; text: string; panel: 
                 />
                 <path d="M8.5 8v4a3.5 3.5 0 007 0V8" fill="none" stroke={COLORS.magnet} strokeWidth="1.8" strokeLinecap="round" />
             </svg>
-            <span style={{ ...label, color: "#ead5ff" }}>{text}</span>
+            {!iconOnly && <span style={{ ...label, color: "#ead5ff" }}>{text}</span>}
         </div>
     );
 }
@@ -98,13 +103,13 @@ function Crystal({ size = 14 }: { size?: number }) {
     );
 }
 
-function HudButton({ size, label: text, onClick, pressed, children }: { size: number; label: string; onClick(): void; pressed?: boolean; children: ReactNode }) {
+/** A HUD icon button. Its label says what a press does (no aria-pressed: with a changing label it contradicted it). */
+function HudButton({ size, label: text, onClick, children }: { size: number; label: string; onClick(): void; children: ReactNode }) {
     return (
         <button
             type="button"
             className="cg-btn"
             aria-label={text}
-            aria-pressed={pressed}
             title={text}
             onClick={onClick}
             style={{ ...iconButton(size), ...glassPanel, borderRadius: 12, pointerEvents: "auto", touchAction: "manipulation" }}
@@ -178,7 +183,7 @@ function Progress({ s, t, lang, width, slim }: { s: HudSnapshot; t: Translations
     );
 }
 
-export function GameHUD({ s, t, lang, compact, slim = false, tiny = false, onPause, onMute }: HudProps) {
+export function GameHUD({ s, t, lang, compact, slim = false, tiny = false, twoRow = compact, onPause, onMute }: HudProps) {
     const g = t.game;
     const gutter = 16;
     const top = `calc(${compact ? 10 : 16}px + env(safe-area-inset-top, 0px))`;
@@ -190,14 +195,14 @@ export function GameHUD({ s, t, lang, compact, slim = false, tiny = false, onPau
     const lowShield = s.shields === 1;
 
     const shields = (
-        <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0, flexWrap: "nowrap" }}>
             <div style={{ ...panel, border: `1px solid ${lowShield ? alpha(COLORS.hit, 0.7) : tokens.line}` }}>
                 {!compact && <span style={pillLabel}>{g.shields}</span>}
                 <span role="img" aria-label={`${g.shields}: ${fill(g.shieldsOf, { n: s.shields, max: s.maxShields })}`} style={{ display: "flex", gap: 3 }} className={lowShield ? "cg-low" : undefined}>
                     {pips}
                 </span>
             </div>
-            {s.magnet > 0 && <MagnetRing frac={s.magnet} text={g.magnet} panel={panel} />}
+            {s.magnet > 0 && <MagnetRing frac={s.magnet} text={g.magnet} panel={panel} iconOnly={compact} />}
         </div>
     );
 
@@ -209,7 +214,7 @@ export function GameHUD({ s, t, lang, compact, slim = false, tiny = false, onPau
                 {!compact && <span style={{ fontSize: 12.5, fontWeight: 600, color: pillText, ...num }}>/ {fmtNum(s.crystalsTotal, lang)}</span>}
             </div>
             {!tiny && (
-                <HudButton size={btn} label={s.muted ? g.unmute : g.mute} pressed={s.muted} onClick={onMute}>
+                <HudButton size={btn} label={s.muted ? g.unmute : g.mute} onClick={onMute}>
                     <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke={tokens.ink} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M2.5 7h3l4-3.5v11l-4-3.5h-3z" fill={alpha(tokens.ink, 0.15)} />
                         {s.muted ? <path d="M12.5 6.5l4 5M16.5 6.5l-4 5" /> : <path d="M12.5 6.2a4 4 0 010 5.6M14.6 4.2a7 7 0 010 9.6" />}
@@ -250,7 +255,7 @@ export function GameHUD({ s, t, lang, compact, slim = false, tiny = false, onPau
                 {shields}
                 {right}
             </div>
-            {compact ? (
+            {twoRow ? (
                 <div style={{ position: "absolute", left: sideL, right: sideR, top: `calc(${btn + 18}px + env(safe-area-inset-top, 0px))`, display: "flex", justifyContent: "center" }}>
                     <Progress s={s} t={t} lang={lang} width="min(100%, 420px)" slim={slim} />
                 </div>
@@ -260,18 +265,18 @@ export function GameHUD({ s, t, lang, compact, slim = false, tiny = false, onPau
                 </div>
             )}
 
-            <SectorBannerView s={s} t={t} compact={compact} />
-            <ToastView s={s} t={t} compact={compact} />
+            <SectorBannerView s={s} t={t} compact={compact} top={twoRow ? `max(21%, calc(${btn + 66}px + env(safe-area-inset-top, 0px)))` : "17%"} />
+            <ToastView s={s} t={t} top={twoRow ? `max(31%, calc(${btn + 122}px + env(safe-area-inset-top, 0px)))` : "29%"} />
         </div>
     );
 }
 
-function SectorBannerView({ s, t, compact }: { s: HudSnapshot; t: Translations; compact: boolean }) {
+function SectorBannerView({ s, t, compact, top }: { s: HudSnapshot; t: Translations; compact: boolean; top: string }) {
     const b = s.banner;
     if (!b) return null;
     const g = t.game;
     return (
-        <div aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top: compact ? "21%" : "17%", display: "flex", justifyContent: "center", padding: "0 16px" }}>
+        <div aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top, display: "flex", justifyContent: "center", padding: "0 16px" }}>
             <div key={b.id} className="cg-banner" style={{ textAlign: "center", textShadow: "0 0 18px rgba(0,0,0,0.85), 0 0 2px rgba(0,0,0,0.9)" }}>
                 <div style={{ ...label, color: tokens.accentSoft, letterSpacing: 4, fontSize: 11 }}>{fill(g.sector, { n: b.index + 1 })}</div>
                 <div style={{ fontSize: compact ? 24 : 32, fontWeight: 900, letterSpacing: compact ? 3 : 5, textTransform: "uppercase", marginTop: 4 }}>{g.sectors[b.sector]}</div>
@@ -280,14 +285,14 @@ function SectorBannerView({ s, t, compact }: { s: HudSnapshot; t: Translations; 
     );
 }
 
-function ToastView({ s, t, compact }: { s: HudSnapshot; t: Translations; compact: boolean }) {
+function ToastView({ s, t, top }: { s: HudSnapshot; t: Translations; top: string }) {
     const x = s.toast;
     if (!x) return null;
     const g = t.game;
     const text = x.kind === "shield" ? g.toastShield : x.kind === "shieldFull" ? g.toastShieldFull : g.toastMagnet;
     const c = x.kind === "magnet" ? COLORS.magnet : COLORS.shield;
     return (
-        <div aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top: compact ? "31%" : "29%", display: "flex", justifyContent: "center", padding: "0 16px" }}>
+        <div aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top, display: "flex", justifyContent: "center", padding: "0 16px" }}>
             <div key={x.id} className="cg-toast" style={{ ...glassPanel, borderRadius: 999, padding: "7px 16px", fontSize: 13, fontWeight: 800, letterSpacing: 1.6, textTransform: "uppercase", color: c, border: `1px solid ${alpha(c, 0.6)}`, boxShadow: `0 0 18px ${alpha(c, 0.35)}` }}>
                 {text}
             </div>
@@ -300,7 +305,7 @@ export function ControlsHint({ s, t, visible, compact }: { s: HudSnapshot; t: Tr
     const g = t.game;
     const text = s.kind === "touch" ? g.hintTouch : s.kind === "pad" ? g.hintPad : g.hintMouse;
     return (
-        <div aria-hidden={!visible} style={{ position: "absolute", left: 16, right: 16, top: compact ? "38%" : "36%", display: "flex", justifyContent: "center", pointerEvents: "none" }}>
+        <div aria-hidden={!visible} style={{ position: "absolute", left: 16, right: 16, top: compact ? "max(38%, calc(166px + env(safe-area-inset-top, 0px)))" : "36%", display: "flex", justifyContent: "center", pointerEvents: "none" }}>
             <div className="cg-fade" style={{ ...glassPanel, padding: "10px 18px", maxWidth: 520, textAlign: "center", opacity: visible ? 1 : 0, border: `1px solid ${alpha(tokens.accent, 0.45)}` }}>
                 <div style={{ fontSize: 14, fontWeight: 700 }}>{text}</div>
                 <div style={{ fontSize: 12, color: tokens.muted, marginTop: 3 }}>{g.hintGoal}</div>

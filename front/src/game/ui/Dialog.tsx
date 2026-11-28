@@ -1,5 +1,7 @@
 // Modal dialog shell shared by the Voyage's pause menu and result screen: role="dialog", aria-modal,
-// focus trap (Tab cycles inside), initial focus on the element marked data-autofocus.
+// focus trap (Tab cycles inside, and brings focus back in if a click on the backdrop dropped it),
+// initial focus on the element marked data-autofocus. Taller than a short (landscape phone) screen,
+// the panel scrolls instead of running off the edges.
 // Escape is handled by the game's input layer (it toggles pause), not here.
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
@@ -11,7 +13,8 @@ const backdrop: CSSProperties = {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    padding: 16,
+    padding: "max(12px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))",
+    boxSizing: "border-box",
     background: "rgba(6,6,18,0.55)",
     pointerEvents: "auto",
     zIndex: 5,
@@ -29,14 +32,16 @@ export function Dialog({ label, children, width = 360 }: { label: string; childr
             if (e.key !== "Tab") return;
             const items = Array.from(el.querySelectorAll<HTMLElement>("button:not([disabled])"));
             if (!items.length) return;
+            // Focus outside the dialog (e.g. on <body> after a click on the backdrop): -1 restarts the cycle.
             const i = items.indexOf(document.activeElement as HTMLElement);
             const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : i >= items.length - 1 ? 0 : i + 1;
             e.preventDefault();
             items[next].focus();
         };
-        el.addEventListener("keydown", onKey);
+        // On the document, not the dialog: Tab must be caught even when focus has left the dialog.
+        document.addEventListener("keydown", onKey);
         return () => {
-            el.removeEventListener("keydown", onKey);
+            document.removeEventListener("keydown", onKey);
             if (prev && prev.isConnected) prev.focus({ preventScroll: true });
         };
     }, []);
@@ -47,7 +52,7 @@ export function Dialog({ label, children, width = 360 }: { label: string; childr
                 role="dialog"
                 aria-modal="true"
                 aria-label={label}
-                style={{ ...glassPanel, width, maxWidth: "100%", boxSizing: "border-box", padding: "22px 22px 20px", textAlign: "center", color: tokens.ink }}
+                style={{ ...glassPanel, width, maxWidth: "100%", maxHeight: "100%", overflowY: "auto", overscrollBehavior: "contain", boxSizing: "border-box", padding: "22px 22px 20px", textAlign: "center", color: tokens.ink }}
             >
                 {children}
             </div>
