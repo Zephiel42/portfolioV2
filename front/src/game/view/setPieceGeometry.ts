@@ -18,6 +18,8 @@
 //   ferrisBody / ferrisClaw   Ferris, the Rust crab (body, legs and eye stalks; a raised claw)
 //   jellyfish        a glowing bell with tentacles and frilled arms (its own shader: aPart, aT)
 //   haskellLogo      the Haskell mark (>, lambda, =) on a luminous disc (its own shader: color only)
+//   gopherBody / gopherArm   the Go gopher in a space suit (easter egg)
+//   whaleBody / whaleTail    a whale carrying containers (easter egg)
 
 import * as THREE from "three";
 import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
@@ -787,4 +789,105 @@ export function haskellLogo(disc: number, rim: number, glow: number): THREE.Buff
     if (!g) throw new Error("voyage geometry: logo merge failed");
     g.computeBoundingSphere();
     return g;
+}
+
+// ── The Go gopher, adrift in a space suit (easter egg) ────────────────────────────────────────────
+// A tribute to the Go gopher (designed by Renée French, CC BY 4.0), built from primitives: about
+// 4.5 units from feet to ears, local x right, y up, z towards the viewer, centred near the belly.
+// Go is the back end of the portfolio's 3D game project.
+
+/** Gopher blue and tan (linear): the mascot's light cyan and its hands / feet / snout. */
+export const GOPHER_BLUE: RGB = [0.13, 0.6, 0.76];
+const GOPHER_TAN: RGB = [0.86, 0.58, 0.3];
+const SUIT_WHITE: RGB = [0.86, 0.87, 0.9];
+/** Pivot of the waving right arm (local). */
+export const GOPHER_SHOULDER: readonly [number, number, number] = [1.15, 0.45, 0.25];
+
+/** The gopher's body: tall round body, ears, big eyes, snout with buck teeth, feet, helmet rim, backpack. */
+export function gopherBody(segments: number): THREE.BufferGeometry {
+    const p: THREE.BufferGeometry[] = [];
+    const seg = segments;
+    const glow = 0.14;
+    p.push(part(new THREE.SphereGeometry(1, seg, seg / 2), GOPHER_BLUE, glow, M(0, 0.2, 0, 0, 0, 0, 1.35, 1.95, 1.2)));
+    for (const sx of [-1, 1]) {
+        // Ears, eyes (big, white, protruding), pupils looking a little inwards, a highlight.
+        p.push(part(new THREE.SphereGeometry(0.32, 12, 8), GOPHER_BLUE, glow, M(sx * 0.95, 1.95, -0.1)));
+        p.push(part(new THREE.SphereGeometry(0.56, 16, 12), [0.95, 0.95, 0.97], 0.35, M(sx * 0.56, 1.15, 0.8)));
+        p.push(part(new THREE.SphereGeometry(0.21, 10, 8), [0.01, 0.01, 0.015], 0, M(sx * 0.44, 1.12, 1.3)));
+        p.push(part(new THREE.SphereGeometry(0.06, 6, 4), [1, 1, 1], 1, M(sx * 0.48, 1.24, 1.48)));
+        // Feet.
+        p.push(part(new THREE.SphereGeometry(1, 12, 8), GOPHER_TAN, glow, M(sx * 0.62, -1.72, 0.35, 0, 0, 0, 0.4, 0.22, 0.52)));
+    }
+    // Snout, nose, two buck teeth.
+    p.push(part(new THREE.SphereGeometry(1, 14, 10), GOPHER_TAN, glow, M(0, 0.55, 1.06, 0, 0, 0, 0.52, 0.32, 0.32)));
+    p.push(part(new THREE.SphereGeometry(1, 10, 8), [0.03, 0.02, 0.02], 0, M(0, 0.78, 1.3, 0, 0, 0, 0.2, 0.12, 0.12)));
+    p.push(part(new THREE.BoxGeometry(0.16, 0.26, 0.06), [0.97, 0.97, 0.95], 0.3, M(-0.09, 0.27, 1.32)));
+    p.push(part(new THREE.BoxGeometry(0.16, 0.26, 0.06), [0.97, 0.97, 0.95], 0.3, M(0.09, 0.27, 1.32)));
+    // Left arm, resting on the belly.
+    p.push(part(new THREE.SphereGeometry(1, 12, 8), GOPHER_TAN, glow, M(-1.3, 0.05, 0.45, 0, 0, -0.5, 0.2, 0.48, 0.2)));
+    // Space suit: the helmet's rim framing the face, a belt, a backpack with an antenna and a red light.
+    p.push(part(new THREE.TorusGeometry(1.78, 0.1, 8, 44), SUIT_WHITE, 0.25, M(0, 0.85, 0.25)));
+    p.push(part(new THREE.TorusGeometry(1.22, 0.12, 8, 36), SUIT_WHITE, 0.15, M(0, -0.85, 0, Math.PI / 2, 0, 0)));
+    p.push(part(new THREE.BoxGeometry(1.5, 1.8, 0.6), SUIT_WHITE, 0.12, M(0, 0.3, -1.3)));
+    p.push(rod(0.45, 1.2, -1.35, 0.62, 2.75, -1.45, 0.04, [0.7, 0.7, 0.72]));
+    p.push(part(new THREE.SphereGeometry(0.12, 8, 6), [1, 0.15, 0.1], 1, M(0.62, 2.8, -1.45)));
+    return merge(p);
+}
+
+/** The gopher's right arm (tan), its shoulder at the origin, raised to wave (the view rotates it about z). */
+export function gopherArm(segments: number): THREE.BufferGeometry {
+    return part(new THREE.SphereGeometry(1, segments / 2, segments / 4), GOPHER_TAN, 0.14, M(0.3, 0.55, 0, 0, 0, -0.5, 0.2, 0.55, 0.2));
+}
+
+// ── A whale carrying containers (easter egg) ─────────────────────────────────────────────────────
+// A nod to the whale that carries containers (the portfolio is deployed with Docker Compose): a
+// round blue whale, head to -x, with a stack of shipping containers on its back. About 9 units long,
+// local x along the body, y up, z towards the viewer (it shows its side, like the logo).
+
+export const WHALE_BLUE: RGB = [0.02, 0.26, 0.82];
+const CONTAINER_LIGHT: RGB = [0.16, 0.48, 0.95];
+const CONTAINER_PALE: RGB = [0.62, 0.78, 0.96];
+/** Where the tail flukes hinge (local). */
+export const WHALE_TAIL: readonly [number, number, number] = [4.1, 1.05, 0];
+
+/** The whale's body, eyes and the stack of containers on its back. */
+export function whaleBody(segments: number): THREE.BufferGeometry {
+    const p: THREE.BufferGeometry[] = [];
+    const seg = segments;
+    const glow = 0.12;
+    // Body (flat-ish back, where the containers sit) and the tail stock curving up.
+    p.push(part(new THREE.SphereGeometry(1, seg, seg / 2), WHALE_BLUE, glow, M(0, 0, 0, 0, 0, 0, 3.4, 1.3, 1.4)));
+    p.push(part(new THREE.SphereGeometry(1, seg, seg / 2), WHALE_BLUE, glow, M(3.1, 0.45, 0, 0, 0, 0.55, 1.25, 0.5, 0.6)));
+    // A paler belly line.
+    p.push(part(new THREE.SphereGeometry(1, seg, seg / 2), [0.5, 0.68, 0.92], glow, M(-0.3, -0.55, 0, 0, 0, 0, 2.9, 0.75, 1.15)));
+    for (const sz of [-1, 1]) {
+        p.push(part(new THREE.SphereGeometry(0.24, 12, 8), [0.95, 0.95, 0.97], 0.5, M(-2.35, 0.2, sz * 1.02)));
+        p.push(part(new THREE.SphereGeometry(0.11, 8, 6), [0.01, 0.01, 0.02], 0, M(-2.45, 0.2, sz * 1.22)));
+        // Flippers.
+        p.push(part(new THREE.SphereGeometry(1, 12, 8), WHALE_BLUE, glow, M(-1.1, -0.75, sz * 1.25, sz * 0.5, 0, -0.4, 0.75, 0.14, 0.38)));
+    }
+    // Containers: five on the deck, three above, one on top (alternating blues).
+    const rows: [number, number, number][] = [
+        [5, 1.32, 0.82],
+        [3, 1.94, 0.82],
+        [1, 2.56, 0.82],
+    ];
+    let k = 0;
+    for (const [n, y, w] of rows) {
+        for (let i = 0; i < n; i++) {
+            const x = (i - (n - 1) / 2) * w - 0.3;
+            const c = k++ % 2 ? CONTAINER_PALE : CONTAINER_LIGHT;
+            p.push(part(new THREE.BoxGeometry(w * 0.9, 0.56, 1.1), c, 0.18, M(x, y, 0)));
+            // Corrugation: two dark ribs on each long face.
+            for (const sz of [-1, 1]) for (const dx of [-0.17, 0.17]) p.push(part(new THREE.BoxGeometry(0.05, 0.46, 0.02), [0.02, 0.08, 0.22], 0, M(x + dx, y, sz * 0.56)));
+        }
+    }
+    return merge(p);
+}
+
+/** The tail flukes, hinged at the origin (the view flaps them about z). */
+export function whaleTail(segments: number): THREE.BufferGeometry {
+    const p: THREE.BufferGeometry[] = [];
+    for (const sz of [-1, 1]) p.push(part(new THREE.SphereGeometry(1, segments, segments / 2), WHALE_BLUE, 0.12, M(0.35, 0.15, sz * 0.7, 0, sz * 0.35, 0.3, 0.6, 0.12, 0.85)));
+    return merge(p);
 }

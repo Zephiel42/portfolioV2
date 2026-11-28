@@ -216,10 +216,11 @@ describe("the Haskell comet", () => {
             minA = Math.min(minA, P.ahead);
             maxA = Math.max(maxA, P.ahead);
         }
-        expect(turnsA).toBeGreaterThanOrEqual(8);
-        expect(turnsS).toBeGreaterThanOrEqual(8);
-        // At least two full loops' worth of turning around the track, and big darts along it.
-        expect(travelled).toBeGreaterThan(4 * Math.PI);
+        // An 8 s show: still several reversals both ways in its few seconds of play.
+        expect(turnsA).toBeGreaterThanOrEqual(4);
+        expect(turnsS).toBeGreaterThanOrEqual(4);
+        // At least a full loop's worth of turning around the track, and big darts along it.
+        expect(travelled).toBeGreaterThan(2 * Math.PI);
         expect(maxA - minA).toBeGreaterThan(60);
     });
 });
@@ -308,7 +309,7 @@ describe("set pieces and the comet over a whole voyage (no WebGL)", () => {
             }
             expect(maxVisible).toBeGreaterThanOrEqual(2);
             expect(maxVisible).toBeLessThanOrEqual(5);
-            expect(cometFrames).toBeGreaterThan(40);
+            expect(cometFrames).toBeGreaterThan(20);
             expect(seenFerris).toBe(true);
             // A jump back (Retry) is fine.
             sp.reset();

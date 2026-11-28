@@ -1,6 +1,6 @@
 // The flight of the Haskell comet (easter egg; pure, no three): once per voyage, in the comet tail, a
 // small purple comet carrying the Haskell logo (HaskellComet.ts draws it) dives in out of the fog and
-// plays around the track for a quarter of a minute, unlike anything else in the voyage: it darts
+// plays around the track for a few seconds, unlike anything else in the voyage: it darts
 // forward and back, zig-zags, loops right around the track and changes its distance at random, then
 // shoots off ahead into the fog.
 //
@@ -16,7 +16,7 @@ import { valueNoise3 } from "./noise";
 
 /** Voyage time window of the comet (s): the comets sector runs from 122 to 152 s. */
 export const COMET_T0 = 126;
-export const COMET_T1 = 142;
+export const COMET_T1 = 134;
 /** Distance range from the centre line (u): always outside the flyable disc. */
 export const COMET_MIN_R = TRACK_RADIUS + 5;
 export const COMET_MAX_R = 30;
@@ -26,7 +26,7 @@ export const COMET_MIN_AHEAD = 34;
 export const COMET_FAR = 300;
 /** Entry dive and exit dash durations (s). */
 const ENTRY = 1.6;
-const EXIT = 1.8;
+const EXIT = 1.2;
 
 export interface CometPose {
     /** Inside the comet's window (the other fields are meaningful). */

@@ -13,11 +13,13 @@
 //              in and lower, where a tall screen has room, so he is not cut by its left edge
 //   nebula     three glowing jellyfish-like creatures adrift in the gas, an ancient stone ring the
 //              track passes through (runes, a lambda keystone), a black monolith beside it
-//   belt       two crystal-encrusted asteroids
+//   belt       two crystal-encrusted asteroids, and the Go gopher adrift in a space suit, waving
+//              (easter egg)
 //   wreck      two broken derelict cruisers (one bow-on, the other broadside, sparking at the break),
 //              a dead satellite with its solar wings, a sheared segment of a ring station, and
 //              drifting cargo containers (scatterContainers)
 //   comets     an icy comet nucleus venting geysers (the Haskell comet is cometPath.ts)
+//   arrival    a blue whale gliding past with shipping containers on its back (easter egg)
 //
 // Every function here runs once at load (no per-frame work).
 
@@ -40,11 +42,13 @@ export type SetPieceId =
     | "monolith"
     | "crystalA"
     | "crystalB"
+    | "gopher"
     | "cruiser"
     | "cruiserB"
     | "satellite"
     | "ringSegment"
-    | "nucleus";
+    | "nucleus"
+    | "whale";
 
 export interface SetPieceSpec {
     readonly id: SetPieceId;
@@ -62,6 +66,9 @@ export interface SetPieceSpec {
 /** Size of Ferris's moon (u) and of Ferris standing on top of it (feet to raised claws, u). */
 export const MOON_R = 13;
 export const FERRIS_H = 8;
+/** Bounding radii of the gopher (about 9 u tall) and of the whale with its containers (about 28 u long). */
+export const GOPHER_R = 6.5;
+export const WHALE_R = 16;
 
 export const SET_PIECES: readonly SetPieceSpec[] = [
     // Departure: the moon is below and left of the track (beside the ship on screen, not behind it),
@@ -76,6 +83,8 @@ export const SET_PIECES: readonly SetPieceSpec[] = [
     // Belt.
     { id: "crystalA", t: 71, x: -56, y: 6, radius: 25 },
     { id: "crystalB", t: 83, x: 36, y: -22, radius: 16 },
+    // The gopher: up and right of the lane, between the two crystal asteroids.
+    { id: "gopher", t: 77, x: 17, y: 12, radius: GOPHER_R },
     // Wreck.
     // The hero wrecks, one at a time through the middle of the sector (the ship flies close past the
     // first one's flank), then the satellite and the ring segment between them.
@@ -85,6 +94,8 @@ export const SET_PIECES: readonly SetPieceSpec[] = [
     { id: "cruiserB", t: 117, x: -70, y: 34, radius: 82 },
     // Comets.
     { id: "nucleus", t: 137, x: -52, y: 40, radius: 30 },
+    // Arrival: the whale, up and left, showing its side (before the planet and the gate fill the view).
+    { id: "whale", t: 160, x: -40, y: 20, radius: WHALE_R },
 ];
 
 /**

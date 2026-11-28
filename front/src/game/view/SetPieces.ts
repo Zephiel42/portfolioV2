@@ -7,13 +7,15 @@
 //   nebula     cyan-glowing jellyfish-like creatures pulsing in the gas (additive shader, tentacles waving
 //              in the vertex shader), an ancient stone ring turning slowly around the track with
 //              glowing gold runes and a lambda keystone, a black monolith beside it with motes of light
-//   belt       crystal-encrusted asteroids tumbling slowly (crystals glow in their own colours)
+//   belt       crystal-encrusted asteroids tumbling slowly (crystals glow in their own colours), and
+//              the Go gopher in a space suit (easter egg), drifting and turning, waving an arm
 //   wreck      two derelict cruisers, the hero wrecks (amber running lights, flickering windows and
 //              lit decks, failing red beacons, white emergency strobes, electrical arcs at the torn
 //              break: the second one seen broadside), a dead satellite
 //              tumbling with its blinking light, a sheared ring-station segment sparking at its torn
 //              ends, and cargo containers drifting and tumbling (instanced)
 //   comets     an icy nucleus venting geysers (glow puffs streaming out of its vents) inside a faint coma
+//   arrival    a blue whale carrying shipping containers (easter egg), flapping its tail as it glides
 //
 // Each piece is one merged mesh (Ferris: a body and two claws), drawn only while the ship is within its
 // stretch of the voyage; the lit materials use a reduced fog scale so the big pieces loom out of the
@@ -29,6 +31,8 @@ import { Instanced } from "./Instanced";
 import { FERRIS_CLEARANCE, FERRIS_PORTRAIT, MOON_R, FERRIS_H, placePiece, planSetPieces, scatterContainers, type ContainerField, type PlacedPiece, type SetPieceId } from "./setPlan";
 import {
     FERRIS_SHOULDER,
+    GOPHER_SHOULDER,
+    WHALE_TAIL,
     cargoContainer,
     cometNucleus,
     crystalAsteroid,
@@ -37,12 +41,16 @@ import {
     ferrisBody,
     ferrisClaw,
     ferrisFlag,
+    gopherArm,
+    gopherBody,
     jellyfish,
     markers,
     monolith,
     planetoid,
     ringSegment,
     stoneRing,
+    whaleBody,
+    whaleTail,
 } from "./setPieceGeometry";
 import { FOG_PARS, patchLit, type VoyageUniforms } from "./shaders";
 import { ViewWindow, maxInWindow } from "./windowing";
@@ -62,6 +70,9 @@ const SHOW_BEHIND = 90;
 const RING_R = 22;
 /** Ferris's scale (model units to u): the model is about 4.6 units from feet to claws. */
 const FERRIS_SCALE = FERRIS_H / 4.6;
+/** Easter-egg scales (model units to u): the gopher about 9 u tall, the whale about 28 u long. */
+const GOPHER_SCALE = 1.9;
+const WHALE_SCALE = 3;
 
 /** Container paints (linear albedo over the light grey model). */
 const CONTAINER_PAINT: readonly (readonly [number, number, number])[] = [
@@ -219,6 +230,9 @@ export class SetPieces {
     /** Ferris's moon: its landscape and portrait positions (world xyz, xyz), and its group. */
     private readonly ferrisAt = new Float64Array(6);
     private ferrisGroup: THREE.Object3D | null = null;
+    /** Easter eggs' moving parts (set when built). */
+    private gopherWave: THREE.Mesh | null = null;
+    private whaleFlukes: THREE.Mesh | null = null;
 
     private readonly m = new THREE.Matrix4();
     private readonly q = new THREE.Quaternion();
@@ -226,6 +240,7 @@ export class SetPieces {
     private readonly w = new THREE.Vector3();
     private readonly sc = new THREE.Vector3();
     private readonly c = new THREE.Color();
+    private readonly eul = new THREE.Euler();
 
     constructor(
         tracker: ResourceTracker,
@@ -465,6 +480,30 @@ export class SetPieces {
                     spin = 0.012;
                     break;
                 }
+                case "gopher": {
+                    const body = new THREE.Mesh(tracker.track(gopherBody(sph)), toy);
+                    const arm = new THREE.Mesh(tracker.track(gopherArm(sph)), toy);
+                    arm.position.set(GOPHER_SHOULDER[0], GOPHER_SHOULDER[1], GOPHER_SHOULDER[2]);
+                    body.add(arm);
+                    this.gopherWave = arm;
+                    body.scale.setScalar(GOPHER_SCALE);
+                    obj = body;
+                    // Facing the ship, turned a little towards the lane (on his left), leaning back.
+                    q0.multiply(this.q.setFromEuler(new THREE.Euler(-0.15, -0.35, 0.12)));
+                    break;
+                }
+                case "whale": {
+                    const body = new THREE.Mesh(tracker.track(whaleBody(sph)), toy);
+                    const tail = new THREE.Mesh(tracker.track(whaleTail(sph)), toy);
+                    tail.position.set(WHALE_TAIL[0], WHALE_TAIL[1], WHALE_TAIL[2]);
+                    body.add(tail);
+                    this.whaleFlukes = tail;
+                    body.scale.setScalar(WHALE_SCALE);
+                    obj = body;
+                    // Its side towards the ship (three-quarters), head towards the lane.
+                    q0.multiply(this.q.setFromEuler(new THREE.Euler(0.12, 0.5, -0.06)));
+                    break;
+                }
                 case "nucleus": {
                     const R = 22;
                     obj = new THREE.Mesh(tracker.track(cometNucleus(seed ^ 0xc0e7, R, high ? 4 : 3)), ice);
@@ -640,6 +679,36 @@ export class SetPieces {
             case "nucleus":
                 this.geysers(o, time, rm, bb);
                 break;
+            case "gopher": {
+                // Waving, drifting and slowly turning in zero g (reduced motion: a gentle wave only).
+                const k = rm ? 0.3 : 1;
+                if (this.gopherWave) this.gopherWave.rotation.z = -0.2 + 0.55 * Math.sin(time * (rm ? 2 : 5.5));
+                this.q.setFromEuler(this.eul.set(0.12 * k * Math.sin(time * 0.7), 0.35 * k * Math.sin(time * 0.45), 0.25 * k * Math.sin(time * 0.6)));
+                o.quaternion.multiplyQuaternions(p.q0, this.q);
+                const pl = p.place;
+                const f = pl.frame;
+                const bob = 0.8 * k * Math.sin(time * 0.9);
+                o.position.set(pl.px + f.ux * bob, pl.py + f.uy * bob, pl.pz + f.uz * bob);
+                // A soft cyan halo and the backpack's blinking red light.
+                bb.glow(o.position.x, o.position.y, o.position.z, 7.5, 0.03, 0.1, 0.13, FOG_SCALE);
+                const on = rm ? 0.6 : (time * 1.2) % 1 < 0.3 ? 1 : 0.08;
+                const w = this.worldOf(o, 0.62, 2.8, -1.45, this.v);
+                bb.glow(w.x, w.y, w.z, 0.9, 2.2 * on, 0.2 * on, 0.1 * on, FOG_SCALE);
+                break;
+            }
+            case "whale": {
+                // Tail strokes and a slow rise and fall of the whole body.
+                const k = rm ? 0.35 : 1;
+                if (this.whaleFlukes) this.whaleFlukes.rotation.z = 0.3 * k * Math.sin(time * 1.6);
+                this.q.setFromEuler(this.eul.set(0, 0, 0.05 * k * Math.sin(time * 0.8 + 1)));
+                o.quaternion.multiplyQuaternions(p.q0, this.q);
+                const pl = p.place;
+                const f = pl.frame;
+                const bob = 1.5 * k * Math.sin(time * 0.8);
+                o.position.set(pl.px + f.ux * bob, pl.py + f.uy * bob, pl.pz + f.uz * bob);
+                bb.glow(o.position.x, o.position.y, o.position.z, 30, 0.01, 0.04, 0.12, FOG_SCALE);
+                break;
+            }
             default:
                 break;
         }
