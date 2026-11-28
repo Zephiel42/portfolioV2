@@ -1,6 +1,6 @@
 // Cube-world top bar, styled like the /welcome splash: a diamond avatar with name + role on the
 // left (opens the quick resume), and the Cube / Cards switch, Quick Resume / About this site /
-// language on the right. Stays mounted in the same place in both modes (focus survives a switch).
+// language on the right. On phones there is no separate Quick Resume button: the identity is it. Stays mounted in the same place in both modes (focus survives a switch).
 import type { CSSProperties } from "react";
 import { useLang } from "../context/LangContext";
 import { useNarrow } from "../hooks/useNarrow";
@@ -68,6 +68,7 @@ export default function TopBar({ narrow, onResume, onInfo, mode, onMode, hideSwi
             type="button"
             onClick={onResume}
             title={t.ui.quickResume}
+            aria-label={`Matys Grangaud · ${t.ui.quickResume}`}
             style={{ display: "flex", alignItems: "center", gap: tiny ? 6 : narrow ? 8 : 12, background: "none", border: "none", padding: 0, cursor: "pointer", minWidth: 0, flex: narrow ? 1 : undefined, textAlign: "left", fontFamily: tokens.font }}
         >
             <AvatarDiamond size={tiny ? 34 : narrow ? 38 : 46} />
@@ -118,12 +119,7 @@ export default function TopBar({ narrow, onResume, onInfo, mode, onMode, hideSwi
     const actions = (
         <div style={{ display: "flex", alignItems: "center", gap: tiny ? 4 : 8, flexShrink: 0 }}>
             {narrow ? (
-                <>
-                    <button type="button" onClick={onResume} aria-label={t.ui.quickResume} title={t.ui.quickResume} style={{ ...iconButton(btn), color: tokens.accentSoft }}>
-                        {resumeIcon}
-                    </button>
-                    {!hideSwitch && <ModeSwitch variant="toggle" size={btn} mode={mode} onMode={onMode} onCubeIntent={onCubeIntent} />}
-                </>
+                !hideSwitch && <ModeSwitch variant="toggle" size={btn} mode={mode} onMode={onMode} onCubeIntent={onCubeIntent} />
             ) : (
                 <>
                     {!hideSwitch && (

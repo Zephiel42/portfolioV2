@@ -38,7 +38,7 @@ import { Trackball, applyRotationVector } from "../input/trackball";
 import { BigCubeView } from "../render/BigCubeView";
 import { createRenderer, type RendererHandle } from "../render/createRenderer";
 import { LittleCubeView } from "../render/LittleCubeView";
-import { PadsView, type PadLabelResolver } from "../render/PadsView";
+import { labelBoostFor, PadsView, type PadLabelResolver } from "../render/PadsView";
 import { PreviewView } from "../render/PreviewView";
 import { ResourceTracker } from "../render/ResourceTracker";
 import { FaceArtView } from "../render/FaceArtView";
@@ -644,6 +644,7 @@ export class WorldEngine {
         this.fitDistance = FIT_RADIUS / Math.sin(Math.min(half, halfH));
         this.applyCamera();
         this.bg.resize(w, h);
+        this.pads.setLabelBoost(labelBoostFor(w));
         this.trackball.resize(w, h);
         this.takeover?.resize(w, h);
         this.dirty = true;

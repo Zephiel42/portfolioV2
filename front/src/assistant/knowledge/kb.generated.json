@@ -505,15 +505,7 @@
    "lang": "en",
    "title": "This portfolio",
    "heading": "",
-   "text": "Beyond the cube, a Cube / Cards switch in the top bar shows the same pages as simple cards, and the card view also takes over when 3D isn't available on the device. The back face holds Voyage, a space mini-game: the little ship flies a three-minute course through a procedural nebula, an asteroid belt, a station wreck and a comet tail at a fixed pace, and the player only steers it across its trail to dodge obstacles and catch crystals, with the mouse, the keyboard or a finger, and an “Ask AI” guide helps visitors find their way around the portfolio. Visitors can also recommend books and upvote each other's suggestions; the recommendations are stored in PostgreSQL through a FastAPI backend."
-  },
-  {
-   "id": "/projects/portfolio#en-2",
-   "path": "/projects/portfolio",
-   "lang": "en",
-   "title": "This portfolio",
-   "heading": "",
-   "text": "The site opens on a welcome screen and loads the 3D scene lazily, so the content pages stay light. Each of them is prerendered for search engines. The project was also a way to experiment with AI-assisted development, using agents for code generation and iteration."
+   "text": "Beyond the cube, a Cube / Cards switch in the top bar shows the same pages as simple cards, and the card view also takes over when 3D isn't available on the device. The back face holds Voyage, a space mini-game: the little ship flies a three-minute course through a procedural nebula, an asteroid belt, a station wreck and a comet tail at a fixed pace, and the player only steers it across its trail to dodge obstacles and catch crystals, with the mouse, the keyboard or a finger. Visitors can also recommend books and upvote each other's suggestions; the recommendations are stored in PostgreSQL through a FastAPI backend.\nThe site opens on a welcome screen and loads the 3D scene lazily, so the content pages stay light. Each of them is prerendered for search engines. The project was also a way to experiment with AI-assisted development, using agents for code generation and iteration."
   },
   {
    "id": "/projects/portfolio#fr-0",
@@ -537,7 +529,7 @@
    "lang": "fr",
    "title": "Ce portfolio",
    "heading": "",
-   "text": "Au-delà du cube, un sélecteur Cube / Cartes dans la barre du haut présente les mêmes pages sous forme de cartes, et cette vue prend aussi le relais quand la 3D n'est pas disponible sur l'appareil. La face arrière abrite Voyage, un mini-jeu spatial : le petit vaisseau parcourt à vitesse imposée trois minutes d'espace procédural (nébuleuse, ceinture d'astéroïdes, épave de station, queue de comète), et le joueur le déplace seulement autour de sa trajectoire pour éviter les obstacles et attraper des cristaux, à la souris, au clavier ou au doigt, et un guide « Demander à l'IA » aide le visiteur à s'orienter dans le portfolio. Les visiteurs peuvent aussi recommander des livres et voter pour les suggestions des autres ; ces recommandations sont stockées dans PostgreSQL via un backend FastAPI."
+   "text": "Au-delà du cube, un sélecteur Cube / Cartes dans la barre du haut présente les mêmes pages sous forme de cartes, et cette vue prend aussi le relais quand la 3D n'est pas disponible sur l'appareil. La face arrière abrite Voyage, un mini-jeu spatial : le petit vaisseau parcourt à vitesse imposée trois minutes d'espace procédural (nébuleuse, ceinture d'astéroïdes, épave de station, queue de comète), et le joueur le déplace seulement autour de sa trajectoire pour éviter les obstacles et attraper des cristaux, à la souris, au clavier ou au doigt. Les visiteurs peuvent aussi recommander des livres et voter pour les suggestions des autres ; ces recommandations sont stockées dans PostgreSQL via un backend FastAPI."
   },
   {
    "id": "/projects/portfolio#fr-3",

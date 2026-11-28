@@ -29,6 +29,14 @@ const BOARD_LABEL_SCALE = 1.3;
 const LABEL_FACING_MIN = 0.45;
 const LABEL_FACING_RAMP = 0.15;
 
+/**
+ * Label size multiplier for the viewport width (CSS px). On a phone the whole cube is zoomed out to
+ * fit, so world-sized labels would shrink to an unreadable few pixels: they grow there instead.
+ */
+export function labelBoostFor(width: number): number {
+    return width < 480 ? 1.5 : width < 760 ? 1.25 : 1;
+}
+
 interface PadEntry {
     pad: PadVisual;
     group: THREE.Group;
@@ -38,6 +46,9 @@ interface PadEntry {
     fill: THREE.Mesh;
     fillGeo: THREE.RingGeometry;
     label: THREE.Sprite | null;
+    /** Label sprite size at boost 1. */
+    labelW: number;
+    labelH: number;
     normal: THREE.Vector3;
     progress: number;
     phase: number;
@@ -58,6 +69,7 @@ function faceOrientation(face: FaceId): THREE.Quaternion {
 export class PadsView {
     readonly group = new THREE.Group();
     private readonly entries: PadEntry[] = [];
+    private labelBoost = 1;
     private readonly byId = new Map<string, PadEntry>();
     private readonly tmpN = new THREE.Vector3();
 
@@ -111,6 +123,8 @@ export class PadsView {
                 fill: fillMesh,
                 fillGeo,
                 label: null,
+                labelW: 0,
+                labelH: 0,
                 normal: new THREE.Vector3(n.x, n.y, n.z),
                 progress: 0,
                 phase: i * 0.7,
@@ -139,9 +153,19 @@ export class PadsView {
                 n.z * k + U.z * u + V.z * e.pad.v,
             );
             s.renderOrder = 10;
+            e.labelW = s.scale.x;
+            e.labelH = s.scale.y;
+            s.scale.set(e.labelW * this.labelBoost, e.labelH * this.labelBoost, 1);
             e.label = s;
             this.group.add(s);
         }
+    }
+
+    /** Scale every label by k (see labelBoostFor); kept across setLabels. */
+    setLabelBoost(k: number): void {
+        if (k === this.labelBoost) return;
+        this.labelBoost = k;
+        for (const e of this.entries) e.label?.scale.set(e.labelW * k, e.labelH * k, 1);
     }
 
     /** Dwell progress 0..1 for a pad (progress fill ring). */
