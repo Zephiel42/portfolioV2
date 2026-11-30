@@ -4,9 +4,9 @@ import TagList from "../../components/TagList";
 const T = {
     en: {
         meta: "Internship · 6 months · May – Nov 2026",
-        sub: "Nanterre, France · International Division",
-        tags: ["Angular", "Node.js", "MongoDB", "Power BI", "LLM integration", "AI presentations", "Requirements gathering"],
-        p1: <>End-of-studies internship at <strong style={{color:"#eee"}}>SUEZ Consulting</strong>, the consulting and engineering arm of the SUEZ group. I joined the International Division's small team, which builds internal tools for the business teams.</>,
+        sub: "Nanterre, France · International Division · Working language: English",
+        tags: ["Angular", "Node.js", "MongoDB", "Power BI", "LLM integration", "AI presentations", "Requirements gathering", "Working in English"],
+        p1: <>End-of-studies internship at <strong style={{color:"#eee"}}>SUEZ Consulting</strong>, the consulting and engineering arm of the SUEZ group. I joined the International Division's small team, which builds internal tools for the business teams. <strong style={{color:"#eee"}}>The team worked in English</strong>, so English was my everyday working language.</>,
         p2: <>I extended an <strong style={{color:"#eee"}}>internal bid-tracking web app used daily by about 60 people</strong> (Angular, Node.js, MongoDB): filters and search, PowerPoint generation from the official template, Excel exports (monthly, weekly and finance), and euro conversion from ECB rates with a daily cache.</>,
         p3: <>I built its successor, an <strong style={{color:"#eee"}}>end-to-end project-tracking platform</strong>: a stricter data model, a REST API, an Angular frontend built from Figma mockups, key figures, audit logs and a read-only link to another internal app.</>,
         p4: <><strong style={{color:"#eee"}}>AI and data</strong>: I connected the app to the group's secure generative-AI platform, ran a feasibility study for a RAG assistant and built a first chat window in which the LLM queries the database through a tool call. I also delivered two Power BI dashboards (freelancers and international HR).</>,
@@ -15,9 +15,9 @@ const T = {
     },
     fr: {
         meta: "Stage · 6 mois · Mai – nov. 2026",
-        sub: "Nanterre, France · Direction internationale",
-        tags: ["Angular", "Node.js", "MongoDB", "Power BI", "Intégration de LLM", "Présentations IA", "Recueil de besoins"],
-        p1: <>Stage de fin d'études chez <strong style={{color:"#eee"}}>SUEZ Consulting</strong>, la branche conseil et ingénierie du groupe SUEZ. J'ai rejoint la petite équipe de la Direction internationale, qui développe les outils internes des équipes métier.</>,
+        sub: "Nanterre, France · Direction internationale · Langue de travail : anglais",
+        tags: ["Angular", "Node.js", "MongoDB", "Power BI", "Intégration de LLM", "Présentations IA", "Recueil de besoins", "Travail en anglais"],
+        p1: <>Stage de fin d'études chez <strong style={{color:"#eee"}}>SUEZ Consulting</strong>, la branche conseil et ingénierie du groupe SUEZ. J'ai rejoint la petite équipe de la Direction internationale, qui développe les outils internes des équipes métier. <strong style={{color:"#eee"}}>L'équipe travaillait en anglais</strong> : c'était ma langue de travail au quotidien.</>,
         p2: <>J'ai fait évoluer une <strong style={{color:"#eee"}}>application web interne de suivi des appels d'offres, utilisée chaque jour par une soixantaine de personnes</strong> (Angular, Node.js, MongoDB) : filtres et recherche, génération de présentations PowerPoint au format du modèle officiel, exports Excel (mensuels, hebdomadaires et financiers) et conversion en euros à partir des taux de la BCE, avec un cache journalier.</>,
         p3: <>J'ai construit son successeur, une <strong style={{color:"#eee"}}>plateforme de suivi de projets de bout en bout</strong> : modèle de données plus strict, API REST, frontend Angular conçu à partir de maquettes Figma, chiffres clés, journaux d'audit et connexion en lecture seule à une autre application interne.</>,
         p4: <><strong style={{color:"#eee"}}>IA et données</strong> : j'ai connecté l'application à la plateforme d'IA générative sécurisée du groupe, mené une étude de faisabilité pour un assistant RAG et réalisé une première fenêtre de conversation dans laquelle le LLM interroge la base de données via un appel d'outil. J'ai aussi livré deux tableaux de bord Power BI (freelances et RH international).</>,

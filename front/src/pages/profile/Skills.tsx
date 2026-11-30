@@ -50,7 +50,7 @@ const SKILL_CARDS = [
 
 const LANGUAGES = [
     { fi: "fr", name: "Français",  en: "Native",                     fr: "Natif"                      },
-    { fi: "gb", name: "English",   en: "Bilingual · TOEIC 980 / 990", fr: "Bilingue · TOEIC 980 / 990" },
+    { fi: "gb", name: "English",   en: "Bilingual · TOEIC 980 / 990 · used daily at work", fr: "Bilingue · TOEIC 980 / 990 · pratiqué au quotidien au travail" },
     { fi: "jp", name: "日本語",    en: "A2",                  fr: "A2"                 },
     { fi: "de", name: "Deutsch",   en: "A2",                  fr: "A2"                 },
 ];

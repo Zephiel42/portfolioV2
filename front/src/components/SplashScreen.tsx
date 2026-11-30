@@ -229,6 +229,14 @@ const CSS = `
     background: var(--hue); opacity: .85;
 }
 .wl-points strong { color: #eef2ff; font-weight: 600; }
+.wl-stack { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.wl-stack li {
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; letter-spacing: .2px;
+    color: color-mix(in srgb, var(--hue) 70%, #fff);
+    background: color-mix(in srgb, var(--hue) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--hue) 32%, transparent);
+}
 .wl-links {
     margin-top: 18px; padding-top: 14px; border-top: 1px solid ${tokens.line};
     display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px;
@@ -277,7 +285,12 @@ const CSS = `
     .wl-card-hint svg { display: none; }
     .wl-sheet { padding: 24px 20px 20px; }
     .wl-sheet-hook { font-size: 15px; }
-    .wl-points li { font-size: 14px; }
+    .wl-points { gap: 8px; }
+    .wl-points li { font-size: 13.5px; line-height: 1.55; }
+    .wl-sheet-hook { margin: 12px 0 14px; }
+    .wl-stack { margin-top: 14px; gap: 5px; }
+    .wl-stack li { font-size: 11.5px; }
+    .wl-links { margin-top: 14px; padding-top: 12px; }
 }
 @media (max-width: 560px) {
     .wl-main { padding-top: calc(60px + env(safe-area-inset-top, 0px)); }
@@ -376,6 +389,9 @@ function Sheet({ domain, mode, onClose }: { domain: WelcomeDomain; mode: "peek" 
                     {domain.bullets.map(([lead, rest]) => (
                         <li key={lead}><strong>{lead}</strong> {rest}</li>
                     ))}
+                </ul>
+                <ul className="wl-stack" aria-label={w.stackLabel}>
+                    {domain.stack.map(s => <li key={s}>{s}</li>)}
                 </ul>
                 <div className="wl-links">
                     <span className="wl-links-label">{w.linksLabel}</span>

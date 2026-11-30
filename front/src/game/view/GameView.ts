@@ -112,6 +112,12 @@ export class GameView {
     private readonly params = newPostParams();
     private readonly fx = { thrust: 0.7, invuln: 0, magnet: 0, reducedMotion: false };
     private reducedMotion: boolean;
+    /** The quality the view was built with; the governor can only lower it (setPerf). */
+    private readonly baseQuality: "high" | "low";
+    /** Shaders compiled ahead of time: for the starting pipeline, and for the low one. */
+    private warmed = false;
+    private warmedLow = false;
+    private wantWarmLow = false;
     private aspect = 1;
     private lastS = NaN;
     private warp = 0;
@@ -144,6 +150,7 @@ export class GameView {
         this.voyage = opts.voyage;
         this.track = opts.track;
         this.reducedMotion = opts.reducedMotion;
+        this.baseQuality = opts.quality;
         const high = opts.quality === "high";
 
         this.sky = new Sky(T, U, opts.quality, opts.voyage.seed);
@@ -176,6 +183,52 @@ export class GameView {
 
     setQuality(q: "high" | "low"): void {
         this.post.setQuality(q);
+    }
+
+    /**
+     * Follow the frame-rate governor (TakeoverCtx.perf): drop MSAA, then switch to the low pipeline.
+     * Never raises the quality above the one the view was built with. Cheap when nothing changes.
+     */
+    /** The high pipeline (HDR target, bloom) is in use. */
+    get highPipeline(): boolean {
+        return this.post.isHigh;
+    }
+
+    setPerf(msaa: boolean, low: boolean): void {
+        this.post.setMsaa(msaa);
+        const q = low ? "low" : this.baseQuality;
+        if (q === "low" && this.post.isHigh) this.post.setQuality("low");
+        // The first step down (MSAA off) warns that "low" may follow: compile its shaders early.
+        if (!msaa && this.post.isHigh && !this.warmedLow) this.wantWarmLow = true;
+    }
+
+    /**
+     * Compile every shader the voyage can need, hidden objects included (three's compile walks every
+     * mesh; set pieces, the comet and the gate appear later), so nothing stalls when it first shows
+     * up. `toScreen` compiles the variants drawn straight to the screen (the low pipeline); otherwise
+     * those for this frame's target. Programs are created synchronously; compileAsync lets the
+     * driver finish linking in parallel (KHR_parallel_shader_compile) instead of blocking a frame.
+     */
+    private precompile(renderer: THREE.WebGLRenderer, toScreen: boolean, exposure: number): void {
+        if (typeof renderer.compile !== "function") return; // test stubs
+        const prevTarget = renderer.getRenderTarget();
+        const prevTone = renderer.toneMapping;
+        const prevExposure = renderer.toneMappingExposure;
+        const prevSpace = renderer.outputColorSpace;
+        try {
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = exposure;
+            renderer.outputColorSpace = THREE.SRGBColorSpace;
+            renderer.setRenderTarget(toScreen ? prevTarget : this.post.sceneTarget(renderer) ?? prevTarget);
+            // Without the parallel-compile extension compileAsync only adds a warning: plain compile.
+            if (renderer.extensions?.has("KHR_parallel_shader_compile")) void renderer.compileAsync(this.scene, this.camera).catch(() => undefined);
+            else renderer.compile(this.scene, this.camera);
+        } finally {
+            renderer.setRenderTarget(prevTarget);
+            renderer.toneMapping = prevTone;
+            renderer.toneMappingExposure = prevExposure;
+            renderer.outputColorSpace = prevSpace;
+        }
     }
 
     setReducedMotion(rm: boolean): void {
@@ -445,6 +498,16 @@ export class GameView {
         p.flash = this.flashK * this.flashK;
         p.warp = this.warp;
         p.time = time;
+
+        // Shader warm-up (needs this frame's environment map: it is part of every lit shader).
+        if (!this.warmed) {
+            this.warmed = true;
+            this.precompile(renderer, !this.post.isHigh, look.exposure);
+            if (!this.post.isHigh) this.warmedLow = true;
+        } else if (this.wantWarmLow && !this.warmedLow) {
+            this.warmedLow = true;
+            this.precompile(renderer, true, look.exposure);
+        }
 
         // Draw, restoring every renderer state we touch.
         const prevTarget = renderer.getRenderTarget();

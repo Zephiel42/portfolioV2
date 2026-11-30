@@ -170,4 +170,21 @@ describe("GameView without WebGL", () => {
         }
         expect(VIEW_AHEAD).toBeGreaterThan(0);
     });
+
+    it("follows the frame-rate governor down, never above the quality it was built with", () => {
+        const sim = createSim();
+        const high = new GameView({ renderer: stubRenderer, quality: "high", reducedMotion: false, touch: false, ship: null, voyage: sim.voyage, track: sim.track });
+        high.setPerf(true, false);
+        expect(high.highPipeline).toBe(true);
+        high.setPerf(false, false); // MSAA off: still the high pipeline
+        expect(high.highPipeline).toBe(true);
+        high.setPerf(false, true);
+        expect(high.highPipeline).toBe(false);
+        high.dispose();
+
+        const low = new GameView({ renderer: stubRenderer, quality: "low", reducedMotion: false, touch: false, ship: null, voyage: sim.voyage, track: sim.track });
+        low.setPerf(true, false);
+        expect(low.highPipeline).toBe(false);
+        low.dispose();
+    });
 });

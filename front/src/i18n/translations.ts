@@ -7,8 +7,10 @@ export interface WelcomeDomain {
     /** Short tag shown under the name (also the card's heading). */
     tag:     string;
     hook:    string;
-    /** [bold lead, rest of the sentence]. */
+    /** What I can do in this area: [bold lead, how / where it is proven]. */
     bullets: [string, string][];
+    /** Tools and technologies, shown as chips in the expanded view. */
+    stack:   string[];
     links:   { to: string; label: string }[];
 }
 
@@ -20,6 +22,7 @@ export interface WelcomeText {
     enter:        string;
     cardsHeading: string;
     linksLabel:   string;
+    stackLabel:   string;
     /** Under each compact card: hold to see it full screen (a tap opens it too). */
     holdHint:     string;
     /** Shown in the full-screen view while it is held open. */
@@ -237,36 +240,25 @@ export const translations: Record<Lang, Translations> = {
             enter:        "Enter",
             cardsHeading: "What I work on",
             linksLabel:   "Read more:",
+            stackLabel:   "Tools",
             holdHint:     "Hold to expand",
             releaseHint:  "Release to close",
             close:        "Close",
             domains: [
                 {
-                    id: "infra",
-                    tag: "Infrastructure",
-                    hook: "Applications built end to end, from the API to deployment.",
-                    bullets: [
-                        ["SUEZ Consulting:", "extended a bid-tracking app used daily by about 60 people, then built its successor, a project-tracking platform."],
-                        ["3D game:", "real-time multiplayer, split into four services with a Go backend and deployed with Docker Compose."],
-                        ["This site:", "FastAPI and PostgreSQL in Docker, behind an nginx reverse proxy."],
-                    ],
-                    links: [
-                        { to: "/experience/suez", label: "SUEZ internship" },
-                        { to: "/projects/game-3d", label: "3D game" },
-                    ],
-                },
-                {
                     id: "secperf",
                     tag: "Security & Performance",
-                    hook: "Breaking systems to learn how to protect them, and making them fast.",
+                    hook: "Security and speed built in from the start, then tested from the attacker's side.",
                     bullets: [
-                        ["Pentest:", "a full HackTheBox machine in a team of three, from reconnaissance to root, with four remediation recommendations."],
-                        ["Hardened apps:", "nginx and Anubis bot protection in front, JWT authentication in the Eco App and the 3D game."],
-                        ["Performance:", "5th-year high-performance track (HPC, CUDA, distributed algorithms) and, in the 3D game, a Go backend chosen for its performance."],
+                        ["Secure by design:", "least privilege and defence in depth: services isolated on private networks, containers running as non-root, read-only mounts, JWT authentication and secrets kept out of Git."],
+                        ["Hardening:", "on this site, a strict Content-Security-Policy and HSTS, modern TLS only, per-route rate limiting, and Anubis filtering bots before they reach the backend."],
+                        ["Performance:", "a 5th-year HPC track (parallel programming, CUDA, distributed algorithms) and, on this site, a 3D world that runs on phones: on-demand loading under a size budget, prerendered pages, GPU instancing."],
+                        ["Penetration testing:", "checking it all from the attacker's side, from reconnaissance (Nmap, ffuf) to exploitation (SSTI, RCE) and privilege escalation, mapped to MITRE ATT&CK, with remediation steps."],
                     ],
+                    stack: ["CSP / HSTS", "JWT", "Anubis", "CUDA", "C / C++", "Kali Linux", "Nmap", "ffuf", "MITRE ATT&CK"],
                     links: [
-                        { to: "/projects/cybersec", label: "Cyber audit" },
                         { to: "/education/polytech", label: "Polytech track" },
+                        { to: "/projects/cybersec", label: "Cyber audit" },
                     ],
                 },
                 {
@@ -274,13 +266,31 @@ export const translations: Record<Lang, Translations> = {
                     tag: "AI",
                     hook: "From training models to putting LLMs to work in real tools.",
                     bullets: [
-                        ["Multilingual NLU:", "zero-shot from English to French, three models compared, best slot F1 of 0.88."],
-                        ["SUEZ Consulting:", "a first chat window where the LLM queries the database, plus presentations on Copilot and generative AI."],
-                        ["VISC, Sweden:", "backend development for a research project combining AI with interactive visualisation of complex data."],
+                        ["Training & evaluation:", "multilingual language understanding in PyTorch: three models compared on zero-shot transfer from English to French, best slot F1 of 0.88."],
+                        ["LLMs in real tools:", "at SUEZ Consulting, a chat window where the LLM queries the database, a feasibility study for a document-search assistant (RAG), and talks on Copilot and generative AI."],
+                        ["On-device AI:", "a guide for this site that runs an open model directly in the visitor's browser (WebGPU) and answers from the site's own pages."],
+                        ["Research:", "at VISC in Sweden, backend development for a research project combining AI with interactive visualisation of complex data."],
                     ],
+                    stack: ["PyTorch", "Transformers", "XLM-RoBERTa", "FastText", "RAG", "WebGPU", "Spark"],
                     links: [
                         { to: "/projects/nlu", label: "NLU project" },
                         { to: "/experience/visc", label: "VISC internship" },
+                        { to: "/ai-views", label: "My views on AI" },
+                    ],
+                },
+                {
+                    id: "infra",
+                    tag: "Infrastructure",
+                    hook: "I design, deploy and run services myself, from a single container to a full self-hosted stack.",
+                    bullets: [
+                        ["Containers & orchestration:", "multi-service apps packaged with Docker and wired with Docker Compose (isolated networks, health checks, start-up order), like my real-time multiplayer 3D game split into four services; Kubernetes when one machine is no longer enough."],
+                        ["Self-hosting & networking:", "this site runs on my own Linux server: nginx reverse proxy, TLS certificates issued and renewed automatically with Let's Encrypt, and a database on a private network the internet cannot reach."],
+                        ["Backends & data:", "REST APIs in FastAPI, Node.js or Go, on PostgreSQL or MongoDB, from the schema to deployment."],
+                    ],
+                    stack: ["Docker", "Docker Compose", "Kubernetes", "nginx", "Linux", "Let's Encrypt", "FastAPI", "Go", "Node.js", "PostgreSQL", "MongoDB"],
+                    links: [
+                        { to: "/projects/game-3d", label: "3D game" },
+                        { to: "/info", label: "How this site is built" },
                     ],
                 },
             ],
@@ -458,33 +468,22 @@ export const translations: Record<Lang, Translations> = {
             releaseHint:  "Relâcher pour fermer",
             close:        "Fermer",
             linksLabel:   "En savoir plus :",
+            stackLabel:   "Outils",
             domains: [
-                {
-                    id: "infra",
-                    tag: "Infrastructure",
-                    hook: "Des applications construites de bout en bout, de l'API au déploiement.",
-                    bullets: [
-                        ["SUEZ Consulting :", "évolution d'une application de suivi des appels d'offres utilisée chaque jour par une soixantaine de personnes, puis développement de son successeur, une plateforme de suivi de projets."],
-                        ["Jeu 3D :", "multijoueur en temps réel, découpé en quatre services avec un backend Go et déployé avec Docker Compose."],
-                        ["Ce site :", "FastAPI et PostgreSQL sous Docker, derrière un proxy inverse nginx."],
-                    ],
-                    links: [
-                        { to: "/experience/suez", label: "Stage SUEZ" },
-                        { to: "/projects/game-3d", label: "Jeu 3D" },
-                    ],
-                },
                 {
                     id: "secperf",
                     tag: "Sécurité et performance",
-                    hook: "Casser des systèmes pour apprendre à les protéger, et les rendre rapides.",
+                    hook: "La sécurité et la rapidité pensées dès la conception, puis éprouvées du côté de l'attaquant.",
                     bullets: [
-                        ["Test d'intrusion :", "une machine HackTheBox complète en équipe de trois, de la reconnaissance au root, avec quatre recommandations de remédiation."],
-                        ["Applications protégées :", "nginx et l'anti-bot Anubis en frontal, authentification JWT dans l'Éco App et le jeu 3D."],
-                        ["Performance :", "parcours haute performance en 5ᵉ année (HPC, CUDA, algorithmes distribués) et, dans le jeu 3D, un backend Go choisi pour ses performances."],
+                        ["Sécurité dès la conception :", "moindre privilège et défense en profondeur : services isolés sur des réseaux privés, conteneurs sans droits root, montages en lecture seule, authentification JWT et secrets tenus hors de Git."],
+                        ["Durcissement :", "sur ce site, une Content-Security-Policy stricte et HSTS, TLS moderne uniquement, limitation de débit par route, et Anubis qui filtre les bots avant le backend."],
+                        ["Performance :", "un parcours HPC en 5ᵉ année (programmation parallèle, CUDA, algorithmes distribués) et, sur ce site, un monde 3D qui tourne sur téléphone : chargement à la demande sous budget de taille, pages pré-rendues, instanciation GPU."],
+                        ["Test d'intrusion :", "tout vérifier du côté de l'attaquant, de la reconnaissance (Nmap, ffuf) à l'exploitation (SSTI, RCE) et à l'élévation de privilèges, relié à MITRE ATT&CK, avec des recommandations de remédiation."],
                     ],
+                    stack: ["CSP / HSTS", "JWT", "Anubis", "CUDA", "C / C++", "Kali Linux", "Nmap", "ffuf", "MITRE ATT&CK"],
                     links: [
-                        { to: "/projects/cybersec", label: "Audit cyber" },
                         { to: "/education/polytech", label: "Parcours Polytech" },
+                        { to: "/projects/cybersec", label: "Audit cyber" },
                     ],
                 },
                 {
@@ -492,13 +491,31 @@ export const translations: Record<Lang, Translations> = {
                     tag: "IA",
                     hook: "De l'entraînement de modèles à l'intégration de LLM dans de vrais outils.",
                     bullets: [
-                        ["NLU multilingue :", "zero-shot de l'anglais vers le français, trois modèles comparés ; meilleur F1 sur les slots : 0,88."],
-                        ["SUEZ Consulting :", "une première fenêtre de conversation où le LLM interroge la base de données, et des présentations sur Copilot et l'IA générative."],
-                        ["VISC, Suède :", "développement backend d'un projet de recherche associant l'IA et la visualisation interactive de données complexes."],
+                        ["Entraînement et évaluation :", "compréhension du langage multilingue avec PyTorch : trois modèles comparés en transfert zero-shot de l'anglais vers le français ; meilleur F1 sur les slots : 0,88."],
+                        ["Des LLM dans de vrais outils :", "chez SUEZ Consulting, une fenêtre de conversation où le LLM interroge la base de données, une étude de faisabilité d'un assistant de recherche documentaire (RAG) et des présentations sur Copilot et l'IA générative."],
+                        ["IA embarquée :", "un guide pour ce site qui fait tourner un modèle ouvert directement dans le navigateur du visiteur (WebGPU) et répond à partir des pages du site."],
+                        ["Recherche :", "chez VISC, en Suède, développement backend d'un projet de recherche associant l'IA et la visualisation interactive de données complexes."],
                     ],
+                    stack: ["PyTorch", "Transformers", "XLM-RoBERTa", "FastText", "RAG", "WebGPU", "Spark"],
                     links: [
                         { to: "/projects/nlu", label: "Projet NLU" },
                         { to: "/experience/visc", label: "Stage VISC" },
+                        { to: "/ai-views", label: "Mon regard sur l'IA" },
+                    ],
+                },
+                {
+                    id: "infra",
+                    tag: "Infrastructure",
+                    hook: "Je conçois, déploie et fais tourner des services moi-même, du simple conteneur à une infrastructure auto-hébergée complète.",
+                    bullets: [
+                        ["Conteneurs et orchestration :", "applications multi-services empaquetées avec Docker et assemblées avec Docker Compose (réseaux isolés, contrôles de santé, ordre de démarrage), comme mon jeu 3D multijoueur en temps réel découpé en quatre services ; Kubernetes quand une seule machine ne suffit plus."],
+                        ["Auto-hébergement et réseau :", "ce site tourne sur mon propre serveur Linux : proxy inverse nginx, certificats TLS émis et renouvelés automatiquement avec Let's Encrypt, et une base de données sur un réseau privé inaccessible depuis Internet."],
+                        ["Backends et données :", "API REST en FastAPI, Node.js ou Go, sur PostgreSQL ou MongoDB, du schéma au déploiement."],
+                    ],
+                    stack: ["Docker", "Docker Compose", "Kubernetes", "nginx", "Linux", "Let's Encrypt", "FastAPI", "Go", "Node.js", "PostgreSQL", "MongoDB"],
+                    links: [
+                        { to: "/projects/game-3d", label: "Jeu 3D" },
+                        { to: "/info", label: "Comment ce site est construit" },
                     ],
                 },
             ],

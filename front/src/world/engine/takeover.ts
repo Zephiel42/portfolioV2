@@ -22,7 +22,13 @@ export interface TakeoverCtx {
     readonly width: number;
     readonly height: number;
     readonly reducedMotion: boolean;
+    /** Starting quality (from the device). */
     readonly quality: "high" | "low";
+    /**
+     * Live performance step from the frame-rate governor: `msaa` false drops MSAA, `low` true switches
+     * to the low pipeline. Changes while flying when frames are too slow.
+     */
+    readonly perf: { readonly msaa: boolean; readonly low: boolean };
     /** Coarse pointer device. */
     readonly touch: boolean;
     /** The cube is still turning to show the game face. */

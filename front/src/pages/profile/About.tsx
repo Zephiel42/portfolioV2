@@ -19,7 +19,7 @@ const T = {
         languages: "Languages",
         langList: [
             { fi: "fr", label: "French", level: "Native" },
-            { fi: "gb", label: "English", level: "Bilingual · TOEIC 980 / 990" },
+            { fi: "gb", label: "English", level: "Bilingual · TOEIC 980 / 990 · used daily at work" },
             { fi: "jp", label: "Japanese", level: "A2" },
             { fi: "de", label: "German", level: "A2" },
         ],
@@ -42,7 +42,7 @@ const T = {
         languages: "Langues",
         langList: [
             { fi: "fr", label: "Français", level: "Natif" },
-            { fi: "gb", label: "Anglais", level: "Bilingue · TOEIC 980 / 990" },
+            { fi: "gb", label: "Anglais", level: "Bilingue · TOEIC 980 / 990 · pratiqué au quotidien au travail" },
             { fi: "jp", label: "Japonais", level: "A2" },
             { fi: "de", label: "Allemand", level: "A2" },
         ],

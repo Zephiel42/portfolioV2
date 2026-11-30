@@ -184,7 +184,8 @@ export class WorldEngine {
         const touch = typeof window !== "undefined" && !!window.matchMedia?.("(pointer: coarse)").matches;
         this.touch = touch;
         try {
-            this.rh = createRenderer(canvas, { touch });
+            const perfLog = typeof location !== "undefined" && new URLSearchParams(location.search).get("debug") === "perf";
+            this.rh = createRenderer(canvas, { touch, log: perfLog });
         } catch (err) {
             canvas.remove();
             throw err;
@@ -592,6 +593,9 @@ export class WorldEngine {
             },
             get quality() {
                 return self.rh.quality;
+            },
+            get perf() {
+                return self.rh.perf;
             },
             get touch() {
                 return self.touch;

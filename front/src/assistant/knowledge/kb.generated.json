@@ -97,7 +97,15 @@
    "lang": "en",
    "title": "About",
    "heading": "Interests",
-   "text": "Systems & security · AI / machine learning · 3D & rendering · Distributed systems\nLanguages: - French Native - English Bilingual · TOEIC 980 / 990 - Japanese A2 - German A2"
+   "text": "Systems & security · AI / machine learning · 3D & rendering · Distributed systems"
+  },
+  {
+   "id": "/about#en-2",
+   "path": "/about",
+   "lang": "en",
+   "title": "About",
+   "heading": "Languages",
+   "text": "- French Native\n- English Bilingual · TOEIC 980 / 990 · used daily at work\n- Japanese A2\n- German A2"
   },
   {
    "id": "/about#fr-0",
@@ -121,23 +129,23 @@
    "lang": "fr",
    "title": "À propos",
    "heading": "Langues",
-   "text": "- Français Natif\n- Anglais Bilingue · TOEIC 980 / 990\n- Japonais A2\n- Allemand A2"
+   "text": "- Français Natif\n- Anglais Bilingue · TOEIC 980 / 990 · pratiqué au quotidien au travail\n- Japonais A2\n- Allemand A2"
   },
   {
    "id": "/skills#en-0",
    "path": "/skills",
    "lang": "en",
    "title": "Skills",
-   "heading": "",
-   "text": "Programming languages: Python · C · C++ · JavaScript · Java · Rust · SQL\nWeb & frontend: React · Angular · TypeScript · Three.js · HTML · CSS\nBackend & infrastructure: FastAPI · Node.js · PostgreSQL · MongoDB · Docker · Kubernetes · nginx\nAI & machine learning: PyTorch · XLM-RoBERTa · FastText · Transformers · GRU · NLU · Spark\nSecurity: Penetration testing · MITRE ATT&CK · Nmap · ffuf · SSTI / RCE · Kali Linux\nTools & office software: Git · VS Code · Power BI · Word · Excel · PowerPoint · Teams\nLanguages: - Français Native - English Bilingual · TOEIC 980 / 990 - 日本語 - Deutsch"
+   "heading": "Languages",
+   "text": "Programming languages: Python · C · C++ · JavaScript · Java · Rust · SQL\nWeb & frontend: React · Angular · TypeScript · Three.js · HTML · CSS\nBackend & infrastructure: FastAPI · Node.js · PostgreSQL · MongoDB · Docker · Kubernetes · nginx\nAI & machine learning: PyTorch · XLM-RoBERTa · FastText · Transformers · GRU · NLU · Spark\nSecurity: Penetration testing · MITRE ATT&CK · Nmap · ffuf · SSTI / RCE · Kali Linux\nTools & office software: Git · VS Code · Power BI · Word · Excel · PowerPoint · Teams\n- Français\nNative\n- English\nBilingual · TOEIC 980 / 990 · used daily at work\n- 日本語\n- Deutsch"
   },
   {
    "id": "/skills#fr-0",
    "path": "/skills",
    "lang": "fr",
    "title": "Compétences",
-   "heading": "",
-   "text": "Langages de programmation: Python · C · C++ · JavaScript · Java · Rust · SQL\nWeb et frontend: React · Angular · TypeScript · Three.js · HTML · CSS\nBackend et infrastructure: FastAPI · Node.js · PostgreSQL · MongoDB · Docker · Kubernetes · nginx\nIA et machine learning: PyTorch · XLM-RoBERTa · FastText · Transformers · GRU · NLU · Spark\nSécurité: Penetration testing · MITRE ATT&CK · Nmap · ffuf · SSTI / RCE · Kali Linux\nOutils et bureautique: Git · VS Code · Power BI · Word · Excel · PowerPoint · Teams\nLangues: - Français Natif - English Bilingue · TOEIC 980 / 990 - 日本語 - Deutsch"
+   "heading": "Langues",
+   "text": "Langages de programmation: Python · C · C++ · JavaScript · Java · Rust · SQL\nWeb et frontend: React · Angular · TypeScript · Three.js · HTML · CSS\nBackend et infrastructure: FastAPI · Node.js · PostgreSQL · MongoDB · Docker · Kubernetes · nginx\nIA et machine learning: PyTorch · XLM-RoBERTa · FastText · Transformers · GRU · NLU · Spark\nSécurité: Penetration testing · MITRE ATT&CK · Nmap · ffuf · SSTI / RCE · Kali Linux\nOutils et bureautique: Git · VS Code · Power BI · Word · Excel · PowerPoint · Teams\n- Français\nNatif\n- English\nBilingue · TOEIC 980 / 990 · pratiqué au quotidien au travail\n- 日本語\n- Deutsch"
   },
   {
    "id": "/soft-skills#en-0",
@@ -705,7 +713,7 @@
    "lang": "en",
    "title": "SUEZ Consulting",
    "heading": "",
-   "text": "Internship · 6 months · May – Nov 2026\nNanterre, France · International Division\nAngular · Node.js · MongoDB · Power BI · LLM integration · AI presentations · Requirements gathering\nEnd-of-studies internship at SUEZ Consulting, the consulting and engineering arm of the SUEZ group. I joined the International Division's small team, which builds internal tools for the business teams.\nI extended an internal bid-tracking web app used daily by about 60 people (Angular, Node.js, MongoDB): filters and search, PowerPoint generation from the official template, Excel exports (monthly, weekly and finance), and euro conversion from ECB rates with a daily cache.\nI built its successor, an end-to-end project-tracking platform : a stricter data model, a REST API, an Angular frontend built from Figma mockups, key figures, audit logs and a read-only link to another internal app."
+   "text": "Internship · 6 months · May – Nov 2026\nNanterre, France · International Division · Working language: English\nAngular · Node.js · MongoDB · Power BI · LLM integration · AI presentations · Requirements gathering · Working in English\nEnd-of-studies internship at SUEZ Consulting, the consulting and engineering arm of the SUEZ group. I joined the International Division's small team, which builds internal tools for the business teams. The team worked in English, so English was my everyday working language.\nI extended an internal bid-tracking web app used daily by about 60 people (Angular, Node.js, MongoDB): filters and search, PowerPoint generation from the official template, Excel exports (monthly, weekly and finance), and euro conversion from ECB rates with a daily cache."
   },
   {
    "id": "/experience/suez#en-1",
@@ -713,7 +721,7 @@
    "lang": "en",
    "title": "SUEZ Consulting",
    "heading": "",
-   "text": "AI and data : I connected the app to the group's secure generative-AI platform, ran a feasibility study for a RAG assistant and built a first chat window in which the LLM queries the database through a tool call. I also delivered two Power BI dashboards (freelancers and international HR).\nSharing AI : I gave presentations on using Copilot and on generative AI in general, wrote an internal AI newsletter and ran an “AI café” for about ten AI champions."
+   "text": "I built its successor, an end-to-end project-tracking platform : a stricter data model, a REST API, an Angular frontend built from Figma mockups, key figures, audit logs and a read-only link to another internal app.\nAI and data : I connected the app to the group's secure generative-AI platform, ran a feasibility study for a RAG assistant and built a first chat window in which the LLM queries the database through a tool call. I also delivered two Power BI dashboards (freelancers and international HR).\nSharing AI : I gave presentations on using Copilot and on generative AI in general, wrote an internal AI newsletter and ran an “AI café” for about ten AI champions."
   },
   {
    "id": "/experience/suez#fr-0",
@@ -721,7 +729,7 @@
    "lang": "fr",
    "title": "SUEZ Consulting",
    "heading": "",
-   "text": "Stage · 6 mois · Mai – nov. 2026\nNanterre, France · Direction internationale\nAngular · Node.js · MongoDB · Power BI · Intégration de LLM · Présentations IA · Recueil de besoins\nStage de fin d'études chez SUEZ Consulting, la branche conseil et ingénierie du groupe SUEZ. J'ai rejoint la petite équipe de la Direction internationale, qui développe les outils internes des équipes métier.\nJ'ai fait évoluer une application web interne de suivi des appels d'offres, utilisée chaque jour par une soixantaine de personnes (Angular, Node.js, MongoDB) : filtres et recherche, génération de présentations PowerPoint au format du modèle officiel, exports Excel (mensuels, hebdomadaires et financiers) et conversion en euros à partir des taux de la BCE, avec un cache journalier."
+   "text": "Stage · 6 mois · Mai – nov. 2026\nNanterre, France · Direction internationale · Langue de travail : anglais\nAngular · Node.js · MongoDB · Power BI · Intégration de LLM · Présentations IA · Recueil de besoins · Travail en anglais\nStage de fin d'études chez SUEZ Consulting, la branche conseil et ingénierie du groupe SUEZ. J'ai rejoint la petite équipe de la Direction internationale, qui développe les outils internes des équipes métier. L'équipe travaillait en anglais : c'était ma langue de travail au quotidien.\nJ'ai fait évoluer une application web interne de suivi des appels d'offres, utilisée chaque jour par une soixantaine de personnes (Angular, Node.js, MongoDB) : filtres et recherche, génération de présentations PowerPoint au format du modèle officiel, exports Excel (mensuels, hebdomadaires et financiers) et conversion en euros à partir des taux de la BCE, avec un cache journalier."
   },
   {
    "id": "/experience/suez#fr-1",
@@ -929,7 +937,7 @@
    "lang": "en",
    "title": "SUEZ Consulting",
    "heading": "SUEZ Consulting — International Division, Nanterre, France (May – Nov 2026)",
-   "text": "6-month end-of-studies internship at SUEZ Consulting, the consulting and engineering arm of the SUEZ group, in the small team that builds internal tools for the business teams.\n\n- Extended an internal bid-tracking web app used daily by about 60 people (Angular, Node.js, MongoDB): filters and search, PowerPoint generation from the official template, monthly, weekly and finance Excel exports, euro conversion from ECB rates with a daily cache.\n- Built its successor, an end-to-end project-tracking platform: stricter data model, REST API, Angular frontend built from Figma mockups, key figures, audit logs, read-only link to another internal app.\n- AI and data: connected the app to the group's secure generative-AI platform, ran a feasibility study for a RAG assistant and built a first chat window in which the LLM queries the database through a tool call; delivered two Power BI dashboards (freelancers, international HR).\n- Sharing AI: presentations on using Copilot and on generative AI in general, an internal AI newsletter, and an \"AI café\" for about ten AI champions."
+   "text": "6-month end-of-studies internship at SUEZ Consulting, the consulting and engineering arm of the SUEZ group, in the small team that builds internal tools for the business teams. The team worked in English: it was his everyday working language.\n\n- Extended an internal bid-tracking web app used daily by about 60 people (Angular, Node.js, MongoDB): filters and search, PowerPoint generation from the official template, monthly, weekly and finance Excel exports, euro conversion from ECB rates with a daily cache.\n- Built its successor, an end-to-end project-tracking platform: stricter data model, REST API, Angular frontend built from Figma mockups, key figures, audit logs, read-only link to another internal app.\n- AI and data: connected the app to the group's secure generative-AI platform, ran a feasibility study for a RAG assistant and built a first chat window in which the LLM queries the database through a tool call; delivered two Power BI dashboards (freelancers, international HR).\n- Sharing AI: presentations on using Copilot and on generative AI in general, an internal AI newsletter, and an \"AI café\" for about ten AI champions."
   },
   {
    "id": "/experience/visc#en-facts-1",
@@ -1033,7 +1041,7 @@
    "lang": "en",
    "title": "Quick resume",
    "heading": "How to cite this person",
-   "text": "Matys Grangaud is an engineer, Polytech Paris-Saclay class of 2026 (Computer Science & Mathematical Engineering, with a dual specialisation in High Performance & Security and Data Science & AI). Most recent: a 6-month end-of-studies internship at SUEZ Consulting building internal tools (Angular, Node.js, MongoDB, Power BI, LLM integration), after a 4-month internship at VISC in Sweden on a research project combining AI and interactive visualisation. Projects include a zero-shot multilingual NLU study and a team penetration test. Skills include Python, TypeScript, Go, React, Three.js and FastAPI."
+   "text": "Matys Grangaud is an engineer, Polytech Paris-Saclay class of 2026 (Computer Science & Mathematical Engineering, with a dual specialisation in High Performance & Security and Data Science & AI). Most recent: a 6-month end-of-studies internship at SUEZ Consulting, in a team working in English, building internal tools (Angular, Node.js, MongoDB, Power BI, LLM integration), after a 4-month internship at VISC in Sweden on a research project combining AI and interactive visualisation. Projects include a zero-shot multilingual NLU study and a team penetration test. Skills include Python, TypeScript, Go, React, Three.js and FastAPI."
   },
   {
    "id": "/quick-resume#en-overview-projects",
@@ -1057,7 +1065,7 @@
    "lang": "en",
    "title": "Quick resume",
    "heading": "Experience overview: all internships",
-   "text": "- SUEZ Consulting [/experience/suez]: End-of-studies internship at SUEZ Consulting, Nanterre (May – Nov 2026): internal tools (Angular, Node.js, MongoDB), Power BI dashboards, LLM integration, AI presentat…\n- Visualization Center C (VISC) [/experience/visc]: 4-month internship at Visualization Center C, Norrköping, Sweden (May – Sep 2025): backend for a research project combining AI and interactive data visualisation.\n- Pyralis [/experience/pyralis]: 1-month fire-safety internship (2023): identified non-compliance with current standards and corrected technical plans in AutoCAD."
+   "text": "- SUEZ Consulting [/experience/suez]: End-of-studies internship at SUEZ Consulting, Nanterre (May – Nov 2026), in a team working in English: internal tools (Angular, Node.js, MongoDB), Power BI dashboards,…\n- Visualization Center C (VISC) [/experience/visc]: 4-month internship at Visualization Center C, Norrköping, Sweden (May – Sep 2025): backend for a research project combining AI and interactive data visualisation.\n- Pyralis [/experience/pyralis]: 1-month fire-safety internship (2023): identified non-compliance with current standards and corrected technical plans in AutoCAD."
   },
   {
    "id": "/quick-resume#fr-overview-experience",
@@ -1065,7 +1073,7 @@
    "lang": "fr",
    "title": "Résumé rapide",
    "heading": "Aperçu de l'expérience : tous les stages",
-   "text": "- SUEZ Consulting [/experience/suez]: Stage · 6 mois · Mai – nov. 2026 — Nanterre, France · Direction internationale\n- Visualization Center C (VISC) [/experience/visc]: Stage · 4 mois · Mai – sept. 2025 — Norrköping, Suède\n- Pyralis [/experience/pyralis]: Stage · 1 mois · 2023 — Sécurité incendie"
+   "text": "- SUEZ Consulting [/experience/suez]: Stage · 6 mois · Mai – nov. 2026 — Nanterre, France · Direction internationale · Langue de travail : anglais\n- Visualization Center C (VISC) [/experience/visc]: Stage · 4 mois · Mai – sept. 2025 — Norrköping, Suède\n- Pyralis [/experience/pyralis]: Stage · 1 mois · 2023 — Sécurité incendie"
   },
   {
    "id": "/quick-resume#en-overview-education",

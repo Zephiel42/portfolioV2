@@ -334,6 +334,8 @@ export class GameHost implements EngineTakeover {
             this.viewRm = ctx.reducedMotion;
             this.view.setReducedMotion(ctx.reducedMotion);
         }
+        // Slow frames: the engine's governor drops MSAA, then the high pipeline (?quality= pins it).
+        if (this.view && !this.debug.quality) this.view.setPerf(ctx.perf.msaa, ctx.perf.low);
         this.devices.poll();
         if (this.debug.skipTakeoff && (this.state === "takeoff" || this.state === "loading")) this.debugSkip(ctx);
 

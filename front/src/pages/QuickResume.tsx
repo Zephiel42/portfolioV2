@@ -120,7 +120,7 @@ const T = {
             {
                 date: "May – Nov 2026",
                 place: "SUEZ Consulting — Nanterre",
-                desc: "6-month end-of-studies internship, International Division. Extended a bid-tracking app used daily by about 60 people, then built its successor, an end-to-end project-tracking platform (Angular, Node.js, MongoDB). Also integrated an LLM through a first chat window that queries the database, delivered two Power BI dashboards and gave presentations on Copilot and generative AI.",
+                desc: "6-month end-of-studies internship, International Division, in a team working in English. Extended a bid-tracking app used daily by about 60 people, then built its successor, an end-to-end project-tracking platform (Angular, Node.js, MongoDB). Also integrated an LLM through a first chat window that queries the database, delivered two Power BI dashboards and gave presentations on Copilot and generative AI.",
             },
             {
                 date: "May – Sep 2025",
@@ -217,7 +217,7 @@ const T = {
         langTitle: "Languages",
         langs: [
             { fi: "fr", name: "French", level: "Native" },
-            { fi: "gb", name: "English", level: "Bilingual · TOEIC 980 / 990" },
+            { fi: "gb", name: "English", level: "Bilingual · TOEIC 980 / 990 · used daily at work" },
             { fi: "jp", name: "Japanese", level: "A2" },
             { fi: "de", name: "German", level: "A2" },
         ],
@@ -232,7 +232,7 @@ const T = {
             {
                 date: "Mai – nov. 2026",
                 place: "SUEZ Consulting — Nanterre",
-                desc: "Stage de fin d'études de 6 mois, Direction internationale. Évolution d'une application de suivi des appels d'offres utilisée chaque jour par une soixantaine de personnes, puis développement de son successeur, une plateforme de suivi de projets de bout en bout (Angular, Node.js, MongoDB). Également : intégration d'un LLM via une première fenêtre de conversation qui interroge la base de données, deux tableaux de bord Power BI et des présentations sur Copilot et l'IA générative.",
+                desc: "Stage de fin d'études de 6 mois, Direction internationale, dans une équipe qui travaillait en anglais. Évolution d'une application de suivi des appels d'offres utilisée chaque jour par une soixantaine de personnes, puis développement de son successeur, une plateforme de suivi de projets de bout en bout (Angular, Node.js, MongoDB). Également : intégration d'un LLM via une première fenêtre de conversation qui interroge la base de données, deux tableaux de bord Power BI et des présentations sur Copilot et l'IA générative.",
             },
             {
                 date: "Mai – sept. 2025",
@@ -329,7 +329,7 @@ const T = {
         langTitle: "Langues",
         langs: [
             { fi: "fr", name: "Français", level: "Natif" },
-            { fi: "gb", name: "Anglais", level: "Bilingue · TOEIC 980 / 990" },
+            { fi: "gb", name: "Anglais", level: "Bilingue · TOEIC 980 / 990 · pratiqué au quotidien au travail" },
             { fi: "jp", name: "Japonais", level: "A2" },
             { fi: "de", name: "Allemand", level: "A2" },
         ],

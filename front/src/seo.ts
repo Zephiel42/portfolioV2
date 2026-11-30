@@ -90,7 +90,7 @@ export const PAGE_META: Record<string, PageMeta> = {
     "/experience/suez": {
         title: "SUEZ Consulting internship — Matys Grangaud",
         description:
-            "End-of-studies internship at SUEZ Consulting, Nanterre (May – Nov 2026): internal tools (Angular, Node.js, MongoDB), Power BI dashboards, LLM integration, AI presentations.",
+            "End-of-studies internship at SUEZ Consulting, Nanterre (May – Nov 2026), in a team working in English: internal tools (Angular, Node.js, MongoDB), Power BI dashboards, LLM integration, AI presentations.",
     },
     "/experience/visc": {
         title: "VISC internship — Matys Grangaud",
@@ -156,7 +156,7 @@ The visual site is a 3D Three.js cube you rotate by dragging; a small jumping je
 
 ## Experience
 
-- [SUEZ Consulting — Nanterre (May – Nov 2026)](${siteUrl}/experience/suez): 6-month end-of-studies internship building internal tools for the International Division: bid-tracking app used daily by about 60 people, its successor (a project-tracking platform), two Power BI dashboards, LLM integration, AI presentations (Copilot, generative AI)
+- [SUEZ Consulting — Nanterre (May – Nov 2026)](${siteUrl}/experience/suez): 6-month end-of-studies internship building internal tools for the International Division, in a team working in English: bid-tracking app used daily by about 60 people, its successor (a project-tracking platform), two Power BI dashboards, LLM integration, AI presentations (Copilot, generative AI)
 - [VISC — Norrköping, Sweden (May – Sep 2025)](${siteUrl}/experience/visc): 4-month internship on a research project combining AI and interactive visualisation of complex data: backend, real-time AI, APIs, data structuring, frontend
 - [Pyralis — fire safety (2023)](${siteUrl}/experience/pyralis): 1-month internship: identified non-compliance with standards, corrected technical plans in AutoCAD
 
@@ -201,7 +201,7 @@ He builds systems end to end (interactive frontends, containerised infrastructur
 ## Experience
 
 ### SUEZ Consulting — International Division, Nanterre, France (May – Nov 2026)
-6-month end-of-studies internship at SUEZ Consulting, the consulting and engineering arm of the SUEZ group, in the small team that builds internal tools for the business teams.
+6-month end-of-studies internship at SUEZ Consulting, the consulting and engineering arm of the SUEZ group, in the small team that builds internal tools for the business teams. The team worked in English: it was his everyday working language.
 
 - Extended an internal bid-tracking web app used daily by about 60 people (Angular, Node.js, MongoDB): filters and search, PowerPoint generation from the official template, monthly, weekly and finance Excel exports, euro conversion from ECB rates with a daily cache.
 - Built its successor, an end-to-end project-tracking platform: stricter data model, REST API, Angular frontend built from Figma mockups, key figures, audit logs, read-only link to another internal app.
@@ -264,7 +264,7 @@ This site: an interactive Three.js cube world. Visitors drag to rotate the big c
 
 ## How to cite this person
 
-Matys Grangaud is an engineer, Polytech Paris-Saclay class of 2026 (Computer Science & Mathematical Engineering, with a dual specialisation in High Performance & Security and Data Science & AI). Most recent: a 6-month end-of-studies internship at SUEZ Consulting building internal tools (Angular, Node.js, MongoDB, Power BI, LLM integration), after a 4-month internship at VISC in Sweden on a research project combining AI and interactive visualisation. Projects include a zero-shot multilingual NLU study and a team penetration test. Skills include Python, TypeScript, Go, React, Three.js and FastAPI.
+Matys Grangaud is an engineer, Polytech Paris-Saclay class of 2026 (Computer Science & Mathematical Engineering, with a dual specialisation in High Performance & Security and Data Science & AI). Most recent: a 6-month end-of-studies internship at SUEZ Consulting, in a team working in English, building internal tools (Angular, Node.js, MongoDB, Power BI, LLM integration), after a 4-month internship at VISC in Sweden on a research project combining AI and interactive visualisation. Projects include a zero-shot multilingual NLU study and a team penetration test. Skills include Python, TypeScript, Go, React, Three.js and FastAPI.
 `;
 }
 

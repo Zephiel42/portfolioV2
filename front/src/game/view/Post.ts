@@ -1,6 +1,7 @@
 // Post-processing of the voyage frame.
 //
-// HIGH: the scene renders into a half-float HDR target (4x MSAA on desktop), then a cheap mip bloom:
+// HIGH: the scene renders into a half-float HDR target (4x MSAA on desktop, until the frame-rate
+// governor drops it: setMsaa), then a cheap mip bloom:
 // a soft-knee threshold into half resolution (each pixel's brightness clamped first, so the sun's
 // core blooms into a halo, not a blown-out blob), four dual-filter (Kawase) downsamples and additive
 // upsamples back, about ten tiny full-screen passes. The composite antialiases the scene (FXAA, in
@@ -197,7 +198,9 @@ void main() {
 
 export class Post {
     private high: boolean;
-    private readonly msaa: number;
+    /** MSAA samples the device allows (0 on touch), and whether the governor still allows them. */
+    private readonly maxMsaa: number;
+    private msaa: number;
     private hdr: THREE.WebGLRenderTarget | null = null;
     private readonly mips: THREE.WebGLRenderTarget[] = [];
     private readonly quadScene = new THREE.Scene();
@@ -218,7 +221,8 @@ export class Post {
         touch: boolean,
     ) {
         this.high = quality === "high";
-        this.msaa = touch ? 0 : 4;
+        this.maxMsaa = touch ? 0 : 4;
+        this.msaa = this.maxMsaa;
         const tri = tracker.track(fullscreenTriangle());
         const mk = (frag: string, uniforms: Record<string, THREE.IUniform>, extra: Partial<THREE.ShaderMaterialParameters> = {}) =>
             tracker.track(new THREE.ShaderMaterial({ vertexShader: FULLSCREEN_VERT, fragmentShader: frag, uniforms, depthTest: false, depthWrite: false, toneMapped: false, ...extra }));
@@ -242,6 +246,25 @@ export class Post {
         if (high === this.high) return;
         this.high = high;
         if (!high) this.freeTargets();
+    }
+
+    /** Allow MSAA on the HDR target (when the device has it). The target is rebuilt on the next frame. */
+    setMsaa(on: boolean): void {
+        const samples = on ? this.maxMsaa : 0;
+        if (samples === this.msaa) return;
+        this.msaa = samples;
+        this.w = this.h = 0; // ensureTargets compares sizes first: force the sample check
+    }
+
+    /**
+     * The target the scene is drawn into this frame (the HDR target on the high path, else the
+     * screen: null). Used to compile shaders ahead of time for the right output.
+     */
+    sceneTarget(renderer: THREE.WebGLRenderer): THREE.WebGLRenderTarget | null {
+        if (!this.high) return null;
+        renderer.getDrawingBufferSize(this.size);
+        this.ensureTargets(Math.max(1, Math.floor(this.size.x)), Math.max(1, Math.floor(this.size.y)));
+        return this.hdr;
     }
 
     private freeTargets(): void {
