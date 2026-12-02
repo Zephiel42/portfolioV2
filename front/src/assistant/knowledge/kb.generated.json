@@ -136,16 +136,80 @@
    "path": "/skills",
    "lang": "en",
    "title": "Skills",
+   "heading": "",
+   "text": "Grouped by how well I know them. Each skill links to the project or experience where I used it."
+  },
+  {
+   "id": "/skills#en-1",
+   "path": "/skills",
+   "lang": "en",
+   "title": "Skills",
+   "heading": "Proficient",
+   "text": "●●● Tools I'm comfortable using on the job.\nPython Language · TypeScript Language · C++ Language · Node.js Backend / ops · Docker Backend / ops · PyTorch AI / data · LLM integration AI / data\n- Recon & web exploitation (Kali) Security\n- Git Tooling"
+  },
+  {
+   "id": "/skills#en-2",
+   "path": "/skills",
+   "lang": "en",
+   "title": "Skills",
+   "heading": "Used in a project",
+   "text": "●●○ I've built something real with these.\nGo Language · C · CUDA Language · Java Language · SQL Language · React Front / graphics · Angular Front / graphics · SolidJS Front / graphics\n- Three.js · WebGL Front / graphics\nOpenGL Front / graphics · PostgreSQL Backend / ops · MongoDB Backend / ops · nginx Backend / ops · NLP · Transformers AI / data · scikit-learn AI / data · Penetration testing Security · Power BI Tooling · Vitest Tooling"
+  },
+  {
+   "id": "/skills#en-3",
+   "path": "/skills",
+   "lang": "en",
+   "title": "Skills",
+   "heading": "Familiar",
+   "text": "●○○ Coursework, side experiments or a small part of a project.\nRust Language · Next.js Front / graphics · FastAPI Backend / ops\n- WebSocket · Protobuf Backend / ops\nKubernetes Backend / ops · Terraform Backend / ops · Spark AI / data · MITRE ATT&CK Security"
+  },
+  {
+   "id": "/skills#en-4",
+   "path": "/skills",
+   "lang": "en",
+   "title": "Skills",
    "heading": "Languages",
-   "text": "Programming languages: Python · C · C++ · JavaScript · Java · Rust · SQL\nWeb & frontend: React · Angular · TypeScript · Three.js · HTML · CSS\nBackend & infrastructure: FastAPI · Node.js · PostgreSQL · MongoDB · Docker · Kubernetes · nginx\nAI & machine learning: PyTorch · XLM-RoBERTa · FastText · Transformers · GRU · NLU · Spark\nSecurity: Penetration testing · MITRE ATT&CK · Nmap · ffuf · SSTI / RCE · Kali Linux\nTools & office software: Git · VS Code · Power BI · Word · Excel · PowerPoint · Teams\n- Français\nNative\n- English\nBilingual · TOEIC 980 / 990 · used daily at work\n- 日本語\n- Deutsch"
+   "text": "- Français\nNative\n- English\nBilingual · TOEIC 980 / 990 · used daily at work\n- 日本語\n- Deutsch"
   },
   {
    "id": "/skills#fr-0",
    "path": "/skills",
    "lang": "fr",
    "title": "Compétences",
+   "heading": "",
+   "text": "Classées selon mon niveau. Chaque compétence renvoie au projet ou à l'expérience où je l'ai utilisée."
+  },
+  {
+   "id": "/skills#fr-1",
+   "path": "/skills",
+   "lang": "fr",
+   "title": "Compétences",
+   "heading": "Maîtrise",
+   "text": "●●● Des outils que je suis à l'aise d'utiliser au quotidien.\nPython Langage · TypeScript Langage · C++ Langage · Node.js Backend / ops · Docker Backend / ops · PyTorch IA / données\n- Intégration de LLM IA / données\n- Reconnaissance et exploitation web (Kali) Sécurité\n- Git Outillage"
+  },
+  {
+   "id": "/skills#fr-2",
+   "path": "/skills",
+   "lang": "fr",
+   "title": "Compétences",
+   "heading": "Utilisé en projet",
+   "text": "●●○ J'ai construit quelque chose de concret avec.\nGo Langage · C · CUDA Langage · Java Langage · SQL Langage · React Front / graphisme · Angular Front / graphisme · SolidJS Front / graphisme\n- Three.js · WebGL Front / graphisme\nOpenGL Front / graphisme · PostgreSQL Backend / ops · MongoDB Backend / ops · nginx Backend / ops\n- NLP · Transformers IA / données\nscikit-learn IA / données · Tests d'intrusion Sécurité · Power BI Outillage · Vitest Outillage"
+  },
+  {
+   "id": "/skills#fr-3",
+   "path": "/skills",
+   "lang": "fr",
+   "title": "Compétences",
+   "heading": "Notions",
+   "text": "●○○ Cours, expérimentations ou petite partie d'un projet.\nRust Langage · Next.js Front / graphisme · FastAPI Backend / ops\n- WebSocket · Protobuf Backend / ops\nKubernetes Backend / ops · Terraform Backend / ops · Spark IA / données · MITRE ATT&CK Sécurité"
+  },
+  {
+   "id": "/skills#fr-4",
+   "path": "/skills",
+   "lang": "fr",
+   "title": "Compétences",
    "heading": "Langues",
-   "text": "Langages de programmation: Python · C · C++ · JavaScript · Java · Rust · SQL\nWeb et frontend: React · Angular · TypeScript · Three.js · HTML · CSS\nBackend et infrastructure: FastAPI · Node.js · PostgreSQL · MongoDB · Docker · Kubernetes · nginx\nIA et machine learning: PyTorch · XLM-RoBERTa · FastText · Transformers · GRU · NLU · Spark\nSécurité: Penetration testing · MITRE ATT&CK · Nmap · ffuf · SSTI / RCE · Kali Linux\nOutils et bureautique: Git · VS Code · Power BI · Word · Excel · PowerPoint · Teams\n- Français\nNatif\n- English\nBilingue · TOEIC 980 / 990 · pratiqué au quotidien au travail\n- 日本語\n- Deutsch"
+   "text": "- Français\nNatif\n- English\nBilingue · TOEIC 980 / 990 · pratiqué au quotidien au travail\n- 日本語\n- Deutsch"
   },
   {
    "id": "/soft-skills#en-0",

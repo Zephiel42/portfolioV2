@@ -176,7 +176,7 @@ The visual site is a 3D Three.js cube you rotate by dragging; a small jumping je
 
 ## More
 
-- [Skills](${siteUrl}/skills): Programming languages, web, backend and infrastructure, AI, security, tools
+- [Skills](${siteUrl}/skills): Technical skills by level (proficient, used in a project, familiar), each linked to the project or experience that shows it; spoken languages
 - [Soft skills](${siteUrl}/soft-skills): Problem solving, autonomy, teamwork, adaptability, critical thinking, learning agility
 - [Views on AI](${siteUrl}/ai-views): How AI evolved, what it makes possible and how to use it well (AI as a complement to understanding, not a substitute), with references
 - [Hobbies & sports](${siteUrl}/hobbies): Reading, video games, chess, card games, tennis, swimming
