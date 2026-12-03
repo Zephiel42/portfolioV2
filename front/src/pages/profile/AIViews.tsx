@@ -5,6 +5,7 @@
 // French typography (non-breaking spaces before : ; ? ! % and inside « ») is applied by `nb`.
 import type { CSSProperties } from "react";
 import { useLang } from "../../context/LangContext";
+import BackHint from "../../components/BackHint";
 
 interface Reference {
     authors: string;
@@ -257,7 +258,7 @@ export default function AIViews() {
             </section>
 
             <hr style={{ border: "none", borderTop: "1px solid rgba(255,255,255,0.06)", margin: "32px 0" }} />
-            <p style={{ color: "#8f9bbd", fontSize: 13 }}>{c.hint}</p>
+            <BackHint style={{ color: "#8f9bbd", fontSize: 13 }}>{c.hint}</BackHint>
         </div>
     );
 }

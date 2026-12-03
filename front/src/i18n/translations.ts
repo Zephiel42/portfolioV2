@@ -65,7 +65,7 @@ export interface CardsText {
 
 export interface Translations {
     faces:    Record<"right" | "left" | "top" | "bottom" | "front" | "back", string>;
-    /** One-line description of each face (HUD + painted under the face title). */
+    /** One-line description of each face (HUD and card headers; not painted on the cube). */
     faceHints: Record<"right" | "left" | "top" | "bottom" | "front" | "back", string>;
     labels:   Record<string, string>;
     subtitles: Record<string, string>;

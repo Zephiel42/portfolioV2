@@ -1,5 +1,6 @@
 import { useLang } from "../../context/LangContext";
 import TagList from "../../components/TagList";
+import BackHint from "../../components/BackHint";
 
 const T = {
     en: {
@@ -60,7 +61,7 @@ export default function Dominion() {
             <img src="/projects/Dominion/lobby.png" alt="Dominion lobby screen" style={{ width:"100%", maxWidth:580, borderRadius:6, margin:"20px 0 8px", border:"1px solid rgba(255,255,255,0.08)" }} />
             <p style={{ color: "#888", fontSize: 13, fontStyle: "italic", marginTop: 20 }}>{t.team}</p>
             <hr style={S.hr} />
-            <p style={S.hint}>{t.hint}</p>
+            <BackHint style={S.hint}>{t.hint}</BackHint>
         </div>
     );
 }

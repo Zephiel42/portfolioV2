@@ -1,4 +1,5 @@
 import { useLang } from "../../context/LangContext";
+import BackHint from "../../components/BackHint";
 
 const T = {
     en: {
@@ -141,7 +142,7 @@ export default function Hobbies() {
             </div>
 
             <hr style={{ ...S.hr, marginTop: 4 }} />
-            <p style={S.hint}>{t.hint}</p>
+            <BackHint style={S.hint}>{t.hint}</BackHint>
         </div>
     );
 }

@@ -1,5 +1,6 @@
 import { useLang } from "../../context/LangContext";
 import TagList from "../../components/TagList";
+import BackHint from "../../components/BackHint";
 
 const T = {
     en: {
@@ -174,7 +175,7 @@ export default function About() {
             </ul>
 
             <hr style={S.hr} />
-            <p style={S.hint}>{t.hint}</p>
+            <BackHint style={S.hint}>{t.hint}</BackHint>
         </div>
     );
 }

@@ -1,4 +1,5 @@
 import { useLang } from "../../context/LangContext";
+import BackHint from "../../components/BackHint";
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 // Every skill points to the pages that show it in use. A skill with no proof stays
@@ -265,7 +266,7 @@ export default function Skills() {
             </ul>
 
             <hr style={S.hr} />
-            <p style={S.hint}>{isEn ? "← Close this panel to return to the portfolio." : "← Fermez ce panneau pour revenir au portfolio."}</p>
+            <BackHint style={S.hint}>{isEn ? "← Close this panel to return to the portfolio." : "← Fermez ce panneau pour revenir au portfolio."}</BackHint>
         </div>
     );
 }

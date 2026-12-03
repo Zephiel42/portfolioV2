@@ -1,5 +1,6 @@
 import { useLang } from "../../context/LangContext";
 import { CONTACT_CARDS } from "../../config/links";
+import BackHint from "../../components/BackHint";
 
 const T = {
     en: {
@@ -140,7 +141,7 @@ export default function Contact() {
             ))}
 
             <hr style={S.hr} />
-            <p style={S.hint}>{t.hint}</p>
+            <BackHint style={S.hint}>{t.hint}</BackHint>
         </div>
     );
 }

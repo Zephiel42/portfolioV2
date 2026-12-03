@@ -1,5 +1,6 @@
 import { useLang } from "../../context/LangContext";
 import TagList from "../../components/TagList";
+import BackHint from "../../components/BackHint";
 
 const T = {
     en: {
@@ -50,7 +51,7 @@ export default function Game3D() {
             <img src="/projects/3DGame/spaceWar.png"  alt="Space War gameplay"      style={S.img} />
             <img src="/projects/3DGame/services.png"  alt="Services architecture"   style={S.img} />
             <hr style={S.hr} />
-            <p style={S.hint}>{t.hint}</p>
+            <BackHint style={S.hint}>{t.hint}</BackHint>
         </div>
     );
 }

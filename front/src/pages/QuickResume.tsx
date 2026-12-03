@@ -1,6 +1,7 @@
 import { useLang } from "../context/LangContext";
 import { CONTACT_LINKS } from "../config/links";
 import TagList from "../components/TagList";
+import BackHint from "../components/BackHint";
 
 const A = "#4488ff";
 
@@ -445,7 +446,7 @@ export default function QuickResume() {
                 ))}
             </ul>
 
-            <p style={S.hint}>{t.hint}</p>
+            <BackHint style={S.hint}>{t.hint}</BackHint>
         </div>
     );
 }

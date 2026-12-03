@@ -77,7 +77,7 @@ export class FaceArtView {
         for (const e of this.entries) {
             const ctx = e.canvas.getContext("2d");
             if (!ctx) continue;
-            drawFace(ctx, e.layout, t.faces[e.face], t.faceHints[e.face], t.ui.shipHint);
+            drawFace(ctx, e.layout, t.faces[e.face], t.ui.shipHint);
             e.texture.needsUpdate = true;
         }
     }
@@ -101,7 +101,7 @@ function rng(seed: number): () => number {
     };
 }
 
-function drawFace(ctx: CanvasRenderingContext2D, layout: FaceLayout, title: string, hint: string, shipHint: string): void {
+function drawFace(ctx: CanvasRenderingContext2D, layout: FaceLayout, title: string, shipHint: string): void {
     const face = layout.face;
     const accent = FACE_META[face].bg;
     ctx.clearRect(0, 0, SIZE, SIZE);
@@ -154,7 +154,7 @@ function drawFace(ctx: CanvasRenderingContext2D, layout: FaceLayout, title: stri
         ctx.setLineDash([]);
     }
 
-    drawTitle(ctx, face, accent, title, hint);
+    drawTitle(ctx, face, accent, title);
 }
 
 function drawFrame(ctx: CanvasRenderingContext2D, accent: string): void {
@@ -182,7 +182,7 @@ function drawFrame(ctx: CanvasRenderingContext2D, accent: string): void {
     }
 }
 
-function drawTitle(ctx: CanvasRenderingContext2D, face: FaceId, accent: string, title: string, hint: string): void {
+function drawTitle(ctx: CanvasRenderingContext2D, face: FaceId, accent: string, title: string): void {
     const cy = py(-4.1);
     const text = title.toUpperCase();
     ctx.font = "800 70px system-ui, 'Segoe UI', sans-serif";
@@ -199,23 +199,17 @@ function drawTitle(ctx: CanvasRenderingContext2D, face: FaceId, accent: string, 
     band.addColorStop(0.5, rgba(accent, 0.2));
     band.addColorStop(1, rgba(accent, 0));
     ctx.fillStyle = band;
-    ctx.fillRect(40, cy - 66, SIZE - 80, 132);
+    ctx.fillRect(40, cy - 56, SIZE - 80, 112);
 
-    drawEmblem(ctx, FACE_EMBLEM[face], x0 + icon / 2, cy - 8, icon, rgba(accent, 0.95), 2.1);
+    drawEmblem(ctx, FACE_EMBLEM[face], x0 + icon / 2, cy, icon, rgba(accent, 0.95), 2.1);
 
     ctx.save();
     ctx.shadowColor = rgba(accent, 0.9);
     ctx.shadowBlur = 22;
     ctx.fillStyle = "#ffffff";
     ctx.textBaseline = "middle";
-    drawSpaced(ctx, text, x0 + icon + gap, cy - 10, spacing);
+    drawSpaced(ctx, text, x0 + icon + gap, cy - 2, spacing);
     ctx.restore();
-
-    ctx.font = "500 30px system-ui, 'Segoe UI', sans-serif";
-    ctx.fillStyle = rgba("#dbe6ff", 0.7);
-    ctx.textBaseline = "middle";
-    const hw = spacedWidth(ctx, hint, 3);
-    drawSpaced(ctx, hint, (SIZE - hw) / 2, cy + 46, 3);
 }
 
 function drawEmblem(

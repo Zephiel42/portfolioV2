@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "../../context/LangContext";
+import BackHint from "../../components/BackHint";
 
 // ---------------------------------------------------------------------------
 // i18n
@@ -450,7 +451,7 @@ export default function Reading() {
             </div>
 
             <hr style={S.hr} />
-            <p style={S.hint}>{t.hint}</p>
+            <BackHint style={S.hint}>{t.hint}</BackHint>
         </div>
     );
 }

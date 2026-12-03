@@ -4,6 +4,7 @@ import type { GameBridge, ShipPhase, WorldCanvasHandle } from "../world/react/Wo
 import { START, type PadLayout } from "../world/layout/worldLayout";
 import type { FaceId } from "../world/layout/faceFrames";
 import EmbeddedPanel from "../components/EmbeddedPanel";
+import { CLOSE_PANEL_MESSAGE } from "../components/BackHint";
 import FaceHud, { FaceList, padLabel } from "../components/FaceHud";
 import TopBar from "../components/TopBar";
 import ShipControls from "../components/ShipControls";
@@ -276,8 +277,16 @@ export default function Home() {
                 closePanel();
             }
         };
+        // The "← back to the portfolio" link inside the panel's page asks to close it (BackHint).
+        const onMessage = (e: MessageEvent) => {
+            if (e.origin === window.location.origin && e.data?.type === CLOSE_PANEL_MESSAGE) closePanel();
+        };
         window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
+        window.addEventListener("message", onMessage);
+        return () => {
+            window.removeEventListener("keydown", onKey);
+            window.removeEventListener("message", onMessage);
+        };
     }, [panel, closePanel]);
 
     // ── Engine ready: pending turn / boarding, else the one-time hint ──────

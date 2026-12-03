@@ -1,6 +1,7 @@
 import { useLang } from "../../context/LangContext";
 import { GITHUB_PORTFOLIO } from "../../config/links";
 import TagList from "../../components/TagList";
+import BackHint from "../../components/BackHint";
 
 const T = {
     en: {
@@ -130,7 +131,7 @@ export default function Portfolio() {
                 <span style={{ fontWeight: 700 }}>⌥</span> github.com/Zephiel42/portfolio ↗
             </a>
             <br />
-            <p style={S.hint}>{t.hint}</p>
+            <BackHint style={S.hint}>{t.hint}</BackHint>
         </div>
     );
 }

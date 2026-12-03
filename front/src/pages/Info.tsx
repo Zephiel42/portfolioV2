@@ -1,4 +1,5 @@
 import { useLang } from "../context/LangContext";
+import BackHint from "../components/BackHint";
 
 const STACK = [
     {
@@ -233,11 +234,11 @@ export default function Info() {
             ))}
 
             <hr style={S.hr} />
-            <p style={S.hint}>
+            <BackHint style={S.hint}>
                 {isEn
                     ? "← Close this panel to return to the portfolio."
                     : "← Fermez ce panneau pour revenir au portfolio."}
-            </p>
+            </BackHint>
         </div>
     );
 }

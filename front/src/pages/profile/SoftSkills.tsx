@@ -1,4 +1,5 @@
 import { useLang } from "../../context/LangContext";
+import BackHint from "../../components/BackHint";
 
 const CARDS = [
     {
@@ -127,7 +128,7 @@ export default function SoftSkills() {
                 })}
             </div>
             <hr style={S.hr} />
-            <p style={S.hint}>{isEn ? "← Close this panel to return to the portfolio." : "← Fermez ce panneau pour revenir au portfolio."}</p>
+            <BackHint style={S.hint}>{isEn ? "← Close this panel to return to the portfolio." : "← Fermez ce panneau pour revenir au portfolio."}</BackHint>
         </div>
     );
 }
